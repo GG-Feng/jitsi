@@ -341,9 +341,9 @@ public class OperationSetServerStoredAccountInfoJabberImpl
         VCard vCard = new VCard();
         for (GenericDetail detail : details)
         {
-            if (detail instanceof ImageDetail)
+            if (detail instanceof ImageDetail imageDetail)
             {
-                byte[] avatar = ((ImageDetail) detail).getBytes();
+                byte[] avatar = imageDetail.getBytes();
                 if (avatar == null) vCard.setAvatar(new byte[0]);
                 else vCard.setAvatar(avatar);
                 fireServerStoredDetailsChangeEvent(

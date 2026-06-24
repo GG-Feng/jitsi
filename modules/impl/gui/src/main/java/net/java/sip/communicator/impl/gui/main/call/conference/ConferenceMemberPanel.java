@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.call.conference;
 
 import java.awt.*;
 import java.beans.*;
+import java.io.Serial;
 
 import net.java.sip.communicator.impl.gui.*;
 import net.java.sip.communicator.impl.gui.main.call.*;
@@ -39,6 +40,7 @@ public class ConferenceMemberPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

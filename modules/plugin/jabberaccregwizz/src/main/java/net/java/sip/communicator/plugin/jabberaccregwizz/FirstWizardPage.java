@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.jabberaccregwizz;
 
 import java.awt.*;
+import java.io.Serial;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
 import net.java.sip.communicator.service.gui.*;
@@ -37,6 +38,7 @@ public class FirstWizardPage
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

@@ -265,10 +265,8 @@ public class ConferenceChatManager
                 boolean isPresent = false;
                 for (Object o : c)
                 {
-                    if (o instanceof ChatRoomMessageDeliveredEvent)
+                    if (o instanceof ChatRoomMessageDeliveredEvent ev)
                     {
-                        ChatRoomMessageDeliveredEvent ev =
-                            (ChatRoomMessageDeliveredEvent) o;
                         if (evt.getTimestamp() != null
                             && evt.getTimestamp().equals(ev.getTimestamp()))
                         {
@@ -276,10 +274,8 @@ public class ConferenceChatManager
                             break;
                         }
                     }
-                    else if(o instanceof ChatRoomMessageReceivedEvent)
+                    else if(o instanceof ChatRoomMessageReceivedEvent ev)
                     {
-                        ChatRoomMessageReceivedEvent ev =
-                            (ChatRoomMessageReceivedEvent) o;
                         if (evt.getTimestamp() != null
                             && evt.getTimestamp().equals(ev.getTimestamp()))
                         {

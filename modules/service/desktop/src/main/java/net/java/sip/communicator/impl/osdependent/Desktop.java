@@ -209,16 +209,16 @@ public class Desktop
                 Throwable cause = ex.getCause();
                 if (cause == null)
                     throw new UndeclaredThrowableException(ex);
-                else if (cause instanceof NullPointerException)
-                    throw (NullPointerException) cause;
-                else if (cause instanceof IllegalArgumentException)
-                    throw (IllegalArgumentException) cause;
-                else if (cause instanceof UnsupportedOperationException)
-                    throw (UnsupportedOperationException) cause;
-                else if (cause instanceof IOException)
-                    throw (IOException) cause;
-                else if (cause instanceof SecurityException)
-                    throw (SecurityException) cause;
+                else if (cause instanceof NullPointerException exception4)
+                    throw exception4;
+                else if (cause instanceof IllegalArgumentException exception3)
+                    throw exception3;
+                else if (cause instanceof UnsupportedOperationException exception2)
+                    throw exception2;
+                else if (cause instanceof IOException exception1)
+                    throw exception1;
+                else if (cause instanceof SecurityException exception)
+                    throw exception;
                 else
                     throw new UndeclaredThrowableException(cause);
             }
@@ -242,16 +242,16 @@ public class Desktop
                 Throwable cause = ex.getCause();
                 if (cause == null)
                     throw new UndeclaredThrowableException(ex);
-                else if (cause instanceof NullPointerException)
-                    throw (NullPointerException) cause;
-                else if (cause instanceof IllegalArgumentException)
-                    throw (IllegalArgumentException) cause;
-                else if (cause instanceof UnsupportedOperationException)
-                    throw (UnsupportedOperationException) cause;
-                else if (cause instanceof IOException)
-                    throw (IOException) cause;
-                else if (cause instanceof SecurityException)
-                    throw (SecurityException) cause;
+                else if (cause instanceof NullPointerException exception4)
+                    throw exception4;
+                else if (cause instanceof IllegalArgumentException exception3)
+                    throw exception3;
+                else if (cause instanceof UnsupportedOperationException exception2)
+                    throw exception2;
+                else if (cause instanceof IOException exception1)
+                    throw exception1;
+                else if (cause instanceof SecurityException exception)
+                    throw exception;
                 else
                     throw new UndeclaredThrowableException(cause);
             }
@@ -275,16 +275,16 @@ public class Desktop
                 Throwable cause = ex.getCause();
                 if (cause == null)
                     throw new UndeclaredThrowableException(ex);
-                else if (cause instanceof NullPointerException)
-                    throw (NullPointerException) cause;
-                else if (cause instanceof IllegalArgumentException)
-                    throw (IllegalArgumentException) cause;
-                else if (cause instanceof UnsupportedOperationException)
-                    throw (UnsupportedOperationException) cause;
-                else if (cause instanceof IOException)
-                    throw (IOException) cause;
-                else if (cause instanceof SecurityException)
-                    throw (SecurityException) cause;
+                else if (cause instanceof NullPointerException exception4)
+                    throw exception4;
+                else if (cause instanceof IllegalArgumentException exception3)
+                    throw exception3;
+                else if (cause instanceof UnsupportedOperationException exception2)
+                    throw exception2;
+                else if (cause instanceof IOException exception1)
+                    throw exception1;
+                else if (cause instanceof SecurityException exception)
+                    throw exception;
                 else
                     throw new UndeclaredThrowableException(cause);
             }
@@ -308,16 +308,16 @@ public class Desktop
                 Throwable cause = ex.getCause();
                 if (cause == null)
                     throw new UndeclaredThrowableException(ex);
-                else if (cause instanceof NullPointerException)
-                    throw (NullPointerException) cause;
-                else if (cause instanceof IllegalArgumentException)
-                    throw (IllegalArgumentException) cause;
-                else if (cause instanceof UnsupportedOperationException)
-                    throw (UnsupportedOperationException) cause;
-                else if (cause instanceof IOException)
-                    throw (IOException) cause;
-                else if (cause instanceof SecurityException)
-                    throw (SecurityException) cause;
+                else if (cause instanceof NullPointerException exception4)
+                    throw exception4;
+                else if (cause instanceof IllegalArgumentException exception3)
+                    throw exception3;
+                else if (cause instanceof UnsupportedOperationException exception2)
+                    throw exception2;
+                else if (cause instanceof IOException exception1)
+                    throw exception1;
+                else if (cause instanceof SecurityException exception)
+                    throw exception;
                 else
                     throw new UndeclaredThrowableException(cause);
             }

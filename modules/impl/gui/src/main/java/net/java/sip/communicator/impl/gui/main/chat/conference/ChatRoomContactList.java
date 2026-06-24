@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.chat.conference;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -42,6 +43,7 @@ public class ChatRoomContactList
     extends JList<ChatContact<?>>
     implements Skinnable
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -136,9 +138,8 @@ public class ChatRoomContactList
 
         SwingExtendedTooltip tip = new SwingExtendedTooltip(true);
 
-        if (element instanceof MetaContact)
+        if (element instanceof MetaContact metaContact)
         {
-            MetaContact metaContact = (MetaContact) element;
 
             byte[] avatarImage = metaContact.getAvatar();
 
@@ -174,15 +175,13 @@ public class ChatRoomContactList
             if (statusMessage != null)
                 tip.setBottomText(statusMessage);
         }
-        else if (element instanceof MetaContactGroup)
+        else if (element instanceof MetaContactGroup metaGroup)
         {
-            MetaContactGroup metaGroup = (MetaContactGroup) element;
 
             tip.setTitle(metaGroup.getGroupName());
         }
-        else if (element instanceof ChatContact<?>)
+        else if (element instanceof ChatContact<?> chatContact)
         {
-            ChatContact<?> chatContact = (ChatContact<?>) element;
 
             ImageIcon avatarImage = chatContact.getAvatar();
 
@@ -193,9 +192,8 @@ public class ChatRoomContactList
 
             Object descriptor = chatContact.getDescriptor();
 
-            if(descriptor instanceof ChatRoomMember)
+            if(descriptor instanceof ChatRoomMember member)
             {
-                ChatRoomMember member = (ChatRoomMember)descriptor;
                 String roleName =
                     GuiActivator.getResources().getI18NString(
                         member.getRole().getLocalizedRoleName());
@@ -241,21 +239,18 @@ public class ChatRoomContactList
          * different list elements. But the displayName property value doesn't
          * cut it because it isn't unique across the elements.
          */
-        if (element instanceof MetaContact)
+        if (element instanceof MetaContact metaContact)
         {
-            MetaContact metaContact = (MetaContact) element;
 
             return metaContact.getMetaUID();
         }
-        else if (element instanceof MetaContactGroup)
+        else if (element instanceof MetaContactGroup metaGroup)
         {
-            MetaContactGroup metaGroup = (MetaContactGroup) element;
 
             return metaGroup.getMetaUID();
         }
-        else if (element instanceof ChatContact<?>)
+        else if (element instanceof ChatContact<?> chatContact)
         {
-            ChatContact<?> chatContact = (ChatContact<?>) element;
 
             return chatContact.getUID();
         }
@@ -295,14 +290,14 @@ public class ChatRoomContactList
             {
                 String contactName = null;
 
-                if (o instanceof MetaContact)
+                if (o instanceof MetaContact contact1)
                 {
-                    contactName = ((MetaContact) o).getDisplayName()
+                    contactName = contact1.getDisplayName()
                         .toUpperCase();
                 }
-                else if(o instanceof ConferenceChatContact)
+                else if(o instanceof ConferenceChatContact contact)
                 {
-                    contactName = ((ConferenceChatContact) o).getName()
+                    contactName = contact.getName()
                         .toUpperCase();
                 }
 

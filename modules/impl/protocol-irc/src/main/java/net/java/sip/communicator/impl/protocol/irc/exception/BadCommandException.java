@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.protocol.irc.exception;
 
+import java.io.Serial;
+
 import net.java.sip.communicator.impl.protocol.irc.*;
 
 /**
@@ -30,6 +32,7 @@ public class BadCommandException
     /**
      * Serialization id.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

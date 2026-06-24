@@ -512,8 +512,8 @@ public class OperationSetBasicTelephonyJabberImpl
              * method, it is important that it be rethrown so that the thread
              * actually dies.
              */
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 ProtocolProviderServiceJabberImpl.throwOperationFailedException(
@@ -695,8 +695,8 @@ public class OperationSetBasicTelephonyJabberImpl
     private void putOnHold(CallPeer peer, boolean on)
         throws OperationFailedException
     {
-        if(peer instanceof CallPeerJabberImpl)
-            ((CallPeerJabberImpl) peer).putOnHold(on);
+        if(peer instanceof CallPeerJabberImpl impl)
+            impl.putOnHold(on);
     }
 
     /**
@@ -749,11 +749,11 @@ public class OperationSetBasicTelephonyJabberImpl
         }
 
         // XXX maybe add answer/hangup abstract method to MediaAwareCallPeer
-        if(peer instanceof CallPeerJabberImpl)
+        if(peer instanceof CallPeerJabberImpl impl)
         {
             try
             {
-                ((CallPeerJabberImpl) peer).hangup(
+                impl.hangup(
                         failed,
                         reasonText,
                         reasonPacketExt);
@@ -801,8 +801,8 @@ public class OperationSetBasicTelephonyJabberImpl
         throws OperationFailedException
     {
         // XXX maybe add answer/hangup abstract method to MediaAwareCallPeer
-        if(peer instanceof CallPeerJabberImpl)
-            ((CallPeerJabberImpl) peer).answer();
+        if(peer instanceof CallPeerJabberImpl impl)
+            impl.answer();
     }
 
     /**
@@ -958,9 +958,9 @@ public class OperationSetBasicTelephonyJabberImpl
          */
         try
         {
-            if (iq instanceof JingleIQ)
+            if (iq instanceof JingleIQ iQ)
             {
-                processJingleIQError((JingleIQ) iq);
+                processJingleIQError(iQ);
             }
         }
         catch(Exception t)

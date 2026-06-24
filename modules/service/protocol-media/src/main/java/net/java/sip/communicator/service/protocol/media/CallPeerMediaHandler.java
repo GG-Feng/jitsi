@@ -411,15 +411,15 @@ public abstract class CallPeerMediaHandler<T extends MediaAwareCallPeer<?,?,?>>
                      */
                     MediaDevice oldValue
                         = (!callConferenceChange
-                                && (oldDevice instanceof MediaDeviceWrapper))
-                            ? ((MediaDeviceWrapper) oldDevice)
+                                && (oldDevice instanceof MediaDeviceWrapper mdw))
+                            ? mdw
                                 .getWrappedDevice()
                             : oldDevice;
                     MediaDevice newDevice = getDefaultDevice(mediaType);
                     MediaDevice newValue
                         = (!callConferenceChange
-                                && (newDevice instanceof MediaDeviceWrapper))
-                            ? ((MediaDeviceWrapper) newDevice)
+                                && (newDevice instanceof MediaDeviceWrapper mdw))
+                            ? mdw
                                 .getWrappedDevice()
                             : newDevice;
 

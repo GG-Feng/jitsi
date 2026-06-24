@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.call;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import net.java.sip.communicator.impl.gui.utils.*;
 
@@ -34,6 +35,7 @@ public class CloseLocalVisualComponentButton
     extends Button
     implements MouseListener
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final Image image;

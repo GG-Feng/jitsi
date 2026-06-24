@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.contactlist.event;
 
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.service.contactlist.*;
@@ -32,6 +33,7 @@ public class MetaContactGroupEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

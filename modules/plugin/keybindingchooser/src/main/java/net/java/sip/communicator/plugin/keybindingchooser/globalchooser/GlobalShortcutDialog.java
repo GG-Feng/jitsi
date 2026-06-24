@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.keybindingchooser.globalchooser;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -31,6 +32,7 @@ import net.java.sip.communicator.service.globalshortcut.*;
 import net.java.sip.communicator.util.skin.*;
 
 import org.jitsi.util.*;
+
 // disambiguation
 
 /**
@@ -46,6 +48,7 @@ public class GlobalShortcutDialog
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -390,6 +393,7 @@ public class GlobalShortcutDialog
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**

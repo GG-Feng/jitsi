@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.neomedia.codec.video.h264;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -43,6 +44,7 @@ public class ConfigurationPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private final static long serialVersionUID = 0L;
 
     /**

@@ -45,10 +45,10 @@ public class ExtendedTreeUI
         Object lastComponent = path.getLastPathComponent();
 
         // Open right button menu when right mouse is pressed.
-        if (lastComponent instanceof ContactNode)
+        if (lastComponent instanceof ContactNode node)
         {
             UIContact uiContact
-                = ((ContactNode) lastComponent).getContactDescriptor();
+                = node.getContactDescriptor();
 
             if (!(uiContact instanceof ShowMoreContact))
             {

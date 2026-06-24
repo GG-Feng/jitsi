@@ -518,7 +518,7 @@ public class SingleCallInProgressPolicy
     {
         Object service = bundleContext.getService(ev.getServiceReference());
 
-        if (service instanceof ProtocolProviderService)
+        if (service instanceof ProtocolProviderService providerService)
         {
             if(logger.isTraceEnabled())
             {
@@ -526,7 +526,7 @@ public class SingleCallInProgressPolicy
             }
 
             OperationSetBasicTelephony<?> telephony
-                = ((ProtocolProviderService) service).getOperationSet(
+                = providerService.getOperationSet(
                         OperationSetBasicTelephony.class);
 
             if (telephony != null)
@@ -720,8 +720,8 @@ public class SingleCallInProgressPolicy
             {
                 if (t instanceof InterruptedException)
                     Thread.currentThread().interrupt();
-                else if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
+                else if (t instanceof ThreadDeath death)
+                    throw death;
             }
         }
 

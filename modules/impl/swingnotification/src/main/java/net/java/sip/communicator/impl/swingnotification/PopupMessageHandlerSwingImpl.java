@@ -132,8 +132,8 @@ public class PopupMessageHandlerSwingImpl
     private void registerMouseListener(Component content, MouseAdapter adapter)
     {
         content.addMouseListener(adapter);
-        if(content instanceof JComponent)
-            for(Component c : ((JComponent) content).getComponents())
+        if(content instanceof JComponent component)
+            for(Component c : component.getComponents())
                 registerMouseListener(c, adapter);
     }
 

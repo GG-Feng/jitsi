@@ -68,7 +68,7 @@ public class SIPCommChatSelectorMenuUI
         super.paintBackground(g, menuItem, bgColor);
 
         boolean isToolBarExtended =
-            new Boolean(GuiActivator.getResources().getSettingsString(
+            Boolean.valueOf(GuiActivator.getResources().getSettingsString(
                 "impl.gui.IS_TOOLBAR_EXTENDED")).booleanValue();
 
         if (!isToolBarExtended)

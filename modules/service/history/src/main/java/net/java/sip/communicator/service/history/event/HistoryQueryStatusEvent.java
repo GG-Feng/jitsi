@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.history.event;
 
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.service.history.*;
@@ -34,6 +35,7 @@ public class HistoryQueryStatusEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

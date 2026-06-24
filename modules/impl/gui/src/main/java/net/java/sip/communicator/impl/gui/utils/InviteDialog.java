@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.utils;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -32,6 +33,7 @@ import net.java.sip.communicator.util.skin.*;
 
 import java.util.*;
 import java.util.List;
+
 /**
  * The invite dialog is a widget that shows a list of contacts, from which the
  * user could pick in order to create a conference chat or call.
@@ -44,6 +46,7 @@ public class InviteDialog
     implements  Skinnable,
                 ContactListContainer
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

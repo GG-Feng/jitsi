@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.protocol.event;
 
+import java.io.Serial;
 import java.util.*;
 
 /**
@@ -32,6 +33,7 @@ public class CallPeerSecurityMessageEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

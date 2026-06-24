@@ -154,9 +154,8 @@ public class HistoryWindow
 
         this.pack();
 
-        if (historyContact instanceof MetaContact)
+        if (historyContact instanceof MetaContact metaContact)
         {
-            MetaContact metaContact = (MetaContact) historyContact;
 
             this.setTitle(GuiActivator.getResources().getI18NString(
                     "service.gui.HISTORY_CONTACT",
@@ -183,9 +182,9 @@ public class HistoryWindow
                 }
             }
         }
-        else if (historyContact instanceof ChatRoomWrapper)
+        else if (historyContact instanceof ChatRoomWrapper wrapper)
         {
-            chatRoom = ((ChatRoomWrapper) historyContact).getChatRoom();
+            chatRoom = wrapper.getChatRoom();
             chatRoom.addMessageListener(this);
         }
     }
@@ -277,9 +276,8 @@ public class HistoryWindow
                 ChatMessage chatMessage = null;
                 ProtocolProviderService protocolProvider = null;
 
-                if(o instanceof MessageDeliveredEvent)
+                if(o instanceof MessageDeliveredEvent evt)
                 {
-                    MessageDeliveredEvent evt = (MessageDeliveredEvent) o;
 
                     protocolProvider
                         = evt.getDestinationContact().getProtocolProvider();
@@ -297,9 +295,8 @@ public class HistoryWindow
                             evt.getSourceMessage().getMessageUID(),
                             null);
                 }
-                else if(o instanceof MessageReceivedEvent)
+                else if(o instanceof MessageReceivedEvent evt)
                 {
-                    MessageReceivedEvent evt = (MessageReceivedEvent) o;
 
                     protocolProvider
                         = evt.getSourceContact().getProtocolProvider();
@@ -315,10 +312,8 @@ public class HistoryWindow
                         evt.getSourceMessage().getMessageUID(),
                         null);
                 }
-                else if(o instanceof ChatRoomMessageReceivedEvent)
+                else if(o instanceof ChatRoomMessageReceivedEvent evt)
                 {
-                    ChatRoomMessageReceivedEvent evt
-                        = (ChatRoomMessageReceivedEvent) o;
 
                     protocolProvider
                         = evt.getSourceChatRoom().getParentProvider();
@@ -329,10 +324,8 @@ public class HistoryWindow
                         evt.getMessage().getContent(),
                         evt.getMessage().getContentType());
                 }
-                else if(o instanceof ChatRoomMessageDeliveredEvent)
+                else if(o instanceof ChatRoomMessageDeliveredEvent evt)
                 {
-                    ChatRoomMessageDeliveredEvent evt
-                        = (ChatRoomMessageDeliveredEvent) o;
 
                     protocolProvider
                         = evt.getSourceChatRoom().getParentProvider();
@@ -344,9 +337,8 @@ public class HistoryWindow
                         evt.getMessage().getContent(),
                         evt.getMessage().getContentType());
                 }
-                else if (o instanceof FileRecord)
+                else if (o instanceof FileRecord fileRecord)
                 {
-                    FileRecord fileRecord = (FileRecord) o;
 
                     protocolProvider
                         = fileRecord.getContact().getProtocolProvider();
@@ -471,10 +463,8 @@ public class HistoryWindow
                     historyContact,
                     new Date(System.currentTimeMillis()));
             }
-            else if(historyContact instanceof ChatRoomWrapper)
+            else if(historyContact instanceof ChatRoomWrapper chatRoomWrapper)
             {
-                ChatRoomWrapper chatRoomWrapper
-                    = (ChatRoomWrapper) historyContact;
 
                 if(chatRoomWrapper.getChatRoom() == null)
                     return;
@@ -490,31 +480,24 @@ public class HistoryWindow
             {
                 Date date = new Date(0);
 
-                if (o instanceof MessageDeliveredEvent)
+                if (o instanceof MessageDeliveredEvent evt)
                 {
-                    MessageDeliveredEvent evt = (MessageDeliveredEvent)o;
                     date = evt.getTimestamp();
                 }
-                else if (o instanceof MessageReceivedEvent)
+                else if (o instanceof MessageReceivedEvent evt)
                 {
-                    MessageReceivedEvent evt = (MessageReceivedEvent)o;
                     date = evt.getTimestamp();
                 }
-                else if (o instanceof ChatRoomMessageReceivedEvent)
+                else if (o instanceof ChatRoomMessageReceivedEvent evt)
                 {
-                    ChatRoomMessageReceivedEvent
-                        evt = (ChatRoomMessageReceivedEvent) o;
                     date = evt.getTimestamp();
                 }
-                else if (o instanceof ChatRoomMessageDeliveredEvent)
+                else if (o instanceof ChatRoomMessageDeliveredEvent evt)
                 {
-                    ChatRoomMessageDeliveredEvent
-                        evt = (ChatRoomMessageDeliveredEvent) o;
                     date = evt.getTimestamp();
                 }
-                else if (o instanceof FileRecord)
+                else if (o instanceof FileRecord fileRecord)
                 {
-                    FileRecord fileRecord = (FileRecord) o;
                     date = fileRecord.getDate();
                 }
 
@@ -594,10 +577,8 @@ public class HistoryWindow
                     historyContact,
                     startDate, endDate);
             }
-            else if (historyContact instanceof ChatRoomWrapper)
+            else if (historyContact instanceof ChatRoomWrapper chatRoomWrapper)
             {
-                ChatRoomWrapper chatRoomWrapper
-                    = (ChatRoomWrapper) historyContact;
 
                 if(chatRoomWrapper.getChatRoom() == null)
                     return;
@@ -656,10 +637,8 @@ public class HistoryWindow
                     HISTORY_FILTER,
                     historyContact, keyword);
             }
-            else if (historyContact instanceof ChatRoomWrapper)
+            else if (historyContact instanceof ChatRoomWrapper chatRoomWrapper)
             {
-                ChatRoomWrapper chatRoomWrapper
-                    = (ChatRoomWrapper) historyContact;
 
                 if (chatRoomWrapper.getChatRoom() == null)
                     return;
@@ -674,14 +653,12 @@ public class HistoryWindow
             {
                 Date date = new Date(0);
 
-                if (o instanceof MessageDeliveredEvent)
+                if (o instanceof MessageDeliveredEvent evt)
                 {
-                    MessageDeliveredEvent evt = (MessageDeliveredEvent)o;
                     date = evt.getTimestamp();
                 }
-                else if (o instanceof MessageReceivedEvent)
+                else if (o instanceof MessageReceivedEvent evt)
                 {
-                    MessageReceivedEvent evt = (MessageReceivedEvent)o;
                     date = evt.getTimestamp();
                 }
 

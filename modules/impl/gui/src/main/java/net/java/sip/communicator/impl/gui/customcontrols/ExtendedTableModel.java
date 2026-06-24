@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.impl.gui.customcontrols;
 
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.table.*;
@@ -29,6 +30,7 @@ import javax.swing.table.*;
  */
 public class ExtendedTableModel extends DefaultTableModel
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

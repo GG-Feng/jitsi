@@ -48,9 +48,8 @@ public final class TrayMenuFactory
     {
         Object source = evt.getSource();
         String itemName;
-        if (source instanceof JMenuItem)
+        if (source instanceof JMenuItem menuItem)
         {
-            JMenuItem menuItem = (JMenuItem) source;
             itemName = menuItem.getName();
         }
         else
@@ -103,8 +102,8 @@ public final class TrayMenuFactory
      */
     private static void add(Object trayMenu, Object trayMenuItem)
     {
-        if (trayMenu instanceof JPopupMenu)
-            ((JPopupMenu) trayMenu).add((JMenuItem) trayMenuItem);
+        if (trayMenu instanceof JPopupMenu menu)
+            menu.add((JMenuItem) trayMenuItem);
         else
             ((PopupMenu) trayMenu).add((MenuItem) trayMenuItem);
     }
@@ -117,8 +116,8 @@ public final class TrayMenuFactory
     public static void addPopupMenuListener(Object trayMenu,
         PopupMenuListener listener)
     {
-        if (trayMenu instanceof JPopupMenu)
-            ((JPopupMenu) trayMenu).addPopupMenuListener(listener);
+        if (trayMenu instanceof JPopupMenu menu)
+            menu.addPopupMenuListener(listener);
     }
 
     /**
@@ -127,8 +126,8 @@ public final class TrayMenuFactory
      */
     private static void addSeparator(Object trayMenu)
     {
-        if (trayMenu instanceof JPopupMenu)
-            ((JPopupMenu) trayMenu).addSeparator();
+        if (trayMenu instanceof JPopupMenu menu)
+            menu.addSeparator();
         else
             ((PopupMenu) trayMenu).addSeparator();
     }
@@ -295,16 +294,14 @@ public final class TrayMenuFactory
     {
         String text = Resources.getString(textID);
 
-        if (trayItem instanceof JMenuItem)
+        if (trayItem instanceof JMenuItem jmenuItem)
         {
-            JMenuItem jmenuItem = (JMenuItem) trayItem;
             jmenuItem.setName(name);
             jmenuItem.setText(text);
             jmenuItem.setIcon(Resources.getImage(iconID));
         }
-        else if (trayItem instanceof MenuItem)
+        else if (trayItem instanceof MenuItem menuItem)
         {
-            MenuItem menuItem = (MenuItem) trayItem;
             menuItem.setName(name);
             menuItem.setLabel(text);
         }
@@ -319,8 +316,8 @@ public final class TrayMenuFactory
      */
     public static boolean isVisible(Object trayMenu)
     {
-        if (trayMenu instanceof JPopupMenu)
-            return ((JPopupMenu) trayMenu).isVisible();
+        if (trayMenu instanceof JPopupMenu menu)
+            return menu.isVisible();
         return false;
     }
 }

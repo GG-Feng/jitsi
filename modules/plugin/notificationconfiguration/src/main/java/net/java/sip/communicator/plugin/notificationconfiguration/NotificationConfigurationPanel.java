@@ -45,6 +45,7 @@ public class NotificationConfigurationPanel
     implements ActionListener,
                DocumentListener
 {
+    @Serial
     private static final long serialVersionUID = 5784331951722787598L;
 
     private final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(NotificationConfigurationPanel.class);

@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.generalconfig;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -41,6 +42,7 @@ public class SIPConfigForm
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private Box pnlSslProtocols;
@@ -189,9 +191,9 @@ public class SIPConfigForm
             pnlSslProtocols.getComponentCount());
         for(Component child : pnlSslProtocols.getComponents())
         {
-            if(child instanceof JCheckBox)
-                if(((JCheckBox) child).isSelected())
-                    enabledSslProtocols.add(((JCheckBox) child).getText());
+            if(child instanceof JCheckBox box)
+                if(box.isSelected())
+                    enabledSslProtocols.add(box.getText());
         }
         ConfigurationUtils.setEnabledSslProtocols(
             enabledSslProtocols.toArray(new String[]{}));

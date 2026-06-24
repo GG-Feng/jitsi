@@ -123,9 +123,9 @@ public enum Persistence
                 {
                     Object value = mapping.get(key);
 
-                    if (key instanceof KeyStroke && value instanceof String)
+                    if (key instanceof KeyStroke stroke && value instanceof String string)
                     {
-                        output.put((KeyStroke) key, (String) value);
+                        output.put(stroke, string);
                     }
                     else
                     {
@@ -188,9 +188,9 @@ public enum Persistence
             {
                 Object value = properties.get(key);
 
-                if (key instanceof String && value instanceof String)
+                if (key instanceof String string1 && value instanceof String string2)
                 {
-                    KeyStroke keystroke = KeyStroke.getKeyStroke((String) key);
+                    KeyStroke keystroke = KeyStroke.getKeyStroke(string1);
                     if (keystroke == null)
                     {
                         StringBuilder message = new StringBuilder();
@@ -202,7 +202,7 @@ public enum Persistence
                     }
                     else
                     {
-                        output.put(keystroke, (String) value);
+                        output.put(keystroke, string2);
                     }
                 }
                 else

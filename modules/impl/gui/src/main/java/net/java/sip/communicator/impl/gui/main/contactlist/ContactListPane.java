@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.contactlist;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -62,6 +63,7 @@ public class ContactListPane
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final MainFrame mainFrame;
@@ -795,6 +797,7 @@ public class ContactListPane
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private MetaContact metaContact;
@@ -858,14 +861,14 @@ public class ContactListPane
 
                 Object selectedValue = getContactList().getSelectedValue();
 
-                if(selectedValue instanceof MetaContact)
+                if(selectedValue instanceof MetaContact contact)
                 {
-                    component.setCurrentContact((MetaContact) selectedValue);
+                    component.setCurrentContact(contact);
                 }
-                else if(selectedValue instanceof MetaContactGroup)
+                else if(selectedValue instanceof MetaContactGroup group)
                 {
                     component.setCurrentContactGroup(
-                            (MetaContactGroup) selectedValue);
+                            group);
                 }
 
                 String pluginConstraints = factory.getConstraints();
@@ -915,15 +918,15 @@ public class ContactListPane
 
         Object selectedValue = getContactList().getSelectedValue();
 
-        if(selectedValue instanceof MetaContact)
+        if(selectedValue instanceof MetaContact contact)
         {
             pluginComponent
-                .setCurrentContact((MetaContact)selectedValue);
+                .setCurrentContact(contact);
         }
-        else if(selectedValue instanceof MetaContactGroup)
+        else if(selectedValue instanceof MetaContactGroup group)
         {
             pluginComponent
-                .setCurrentContactGroup((MetaContactGroup)selectedValue);
+                .setCurrentContactGroup(group);
         }
 
         this.revalidate();

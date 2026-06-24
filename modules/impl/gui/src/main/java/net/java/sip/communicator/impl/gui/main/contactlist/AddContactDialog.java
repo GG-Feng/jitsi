@@ -731,15 +731,13 @@ public class AddContactDialog
                                                         boolean cellHasFocus)
         {
             this.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 0));
-            if (value instanceof String)
+            if (value instanceof String string)
             {
                 setIcon(null);
-                setText((String) value);
+                setText(string);
             }
-            else if (value instanceof ProtocolProviderService)
+            else if (value instanceof ProtocolProviderService provider)
             {
-                ProtocolProviderService provider
-                    = (ProtocolProviderService) value;
 
                 if (provider != null)
                 {
@@ -783,12 +781,12 @@ public class AddContactDialog
                                                         boolean isSelected,
                                                         boolean cellHasFocus)
         {
-            if (value instanceof String)
+            if (value instanceof String string)
             {
                 this.setBorder(BorderFactory.createCompoundBorder(
                     BorderFactory.createMatteBorder(1, 0, 0, 0, Color.LIGHT_GRAY),
                     BorderFactory.createEmptyBorder(5, 5, 0, 0)));
-                this.setText((String) value);
+                this.setText(string);
             }
             else
             {

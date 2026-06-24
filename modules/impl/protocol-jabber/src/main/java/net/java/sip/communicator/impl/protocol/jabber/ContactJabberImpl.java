@@ -250,29 +250,29 @@ public class ContactJabberImpl
             || !(obj instanceof String || (obj instanceof ContactJabberImpl)))
             return false;
 
-        if (obj instanceof ContactJabberImpl
-            && ((ContactJabberImpl)obj).getAddress()
+        if (obj instanceof ContactJabberImpl impl
+            && impl.getAddress()
                                             .equalsIgnoreCase(getAddress())
-            && ((ContactJabberImpl)obj).getProtocolProvider()
+            && impl.getProtocolProvider()
                                             == getProtocolProvider())
         {
             return true;
         }
 
-        if (obj instanceof String)
+        if (obj instanceof String string)
         {
             int atIndex = getAddress().indexOf("@");
 
             if (atIndex > 0)
             {
-                if (getAddress().equalsIgnoreCase((String) obj)
+                if (getAddress().equalsIgnoreCase(string)
                     || getAddress().substring(0, atIndex)
-                        .equalsIgnoreCase((String) obj))
+                        .equalsIgnoreCase(string))
                     {
                         return true;
                     }
             }
-            else if (getAddress().equalsIgnoreCase((String) obj))
+            else if (getAddress().equalsIgnoreCase(string))
                 return true;
         }
 

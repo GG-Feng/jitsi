@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -34,6 +35,7 @@ import javax.swing.*;
 public class SIPCommMenu
     extends JMenu
 {
+    @Serial
     private static final long serialVersionUID = 1L;
     private Object selectedObject;
 
@@ -91,9 +93,9 @@ public class SIPCommMenu
                 Component parent = SIPCommMenu.this.getParent();
 
                 // If this is a submenu get the invoker first.
-                if (parent instanceof JPopupMenu)
+                if (parent instanceof JPopupMenu menu)
                     parentWindow = SwingUtilities.getWindowAncestor(
-                        ((JPopupMenu) parent).getInvoker());
+                        menu.getInvoker());
                 else
                     parentWindow
                         = SwingUtilities.getWindowAncestor(SIPCommMenu.this);

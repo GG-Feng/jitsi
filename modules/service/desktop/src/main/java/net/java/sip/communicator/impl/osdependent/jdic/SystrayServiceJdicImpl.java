@@ -557,9 +557,9 @@ public class SystrayServiceJdicImpl
         {
             Object o = evt.getTag();
 
-            if (o instanceof Contact)
+            if (o instanceof Contact contact)
                 OsDependentActivator.getUIService().
-                    getChat((Contact) o).setChatVisible(true);
+                    getChat(contact).setChatVisible(true);
         }
     }
 

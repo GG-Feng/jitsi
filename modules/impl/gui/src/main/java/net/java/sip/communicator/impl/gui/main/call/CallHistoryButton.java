@@ -203,8 +203,7 @@ public class CallHistoryButton
                 if (visibleNotifsPerGroup == 0 && notifsIter.hasNext())
                     tooltipText += GuiActivator.getResources()
                         .getI18NString("service.gui.MISSED_CALLS_MORE_TOOL_TIP",
-                            new String[]{ new Integer(
-                                notificationCount - 5).toString()});
+                            new String[]{ Integer.valueOf(notificationCount - 5).toString()});
             }
         }
 

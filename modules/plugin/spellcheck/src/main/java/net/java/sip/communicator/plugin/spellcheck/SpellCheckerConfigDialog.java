@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.spellcheck;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.List;
 
 import javax.swing.*;
@@ -44,6 +45,7 @@ public class SpellCheckerConfigDialog
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(SpellCheckerConfigDialog.class);

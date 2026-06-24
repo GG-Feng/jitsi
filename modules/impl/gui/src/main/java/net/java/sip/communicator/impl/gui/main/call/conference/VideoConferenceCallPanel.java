@@ -673,10 +673,8 @@ public class VideoConferenceCallPanel
             {
                 Call call = callPeer.getCall();
 
-                if (callPeerPanel instanceof ConferenceParticipantContainer)
+                if (callPeerPanel instanceof ConferenceParticipantContainer cpc)
                 {
-                    ConferenceParticipantContainer cpc
-                        = (ConferenceParticipantContainer) callPeerPanel;
 
                     if (cpc.getParticipant() == call)
                         cpc.setVideo(video);
@@ -731,9 +729,9 @@ public class VideoConferenceCallPanel
 
             ConferenceParticipantContainer cpc = null;
 
-            if (callPeerPanel instanceof ConferenceParticipantContainer)
+            if (callPeerPanel instanceof ConferenceParticipantContainer container)
             {
-                cpc = (ConferenceParticipantContainer) callPeerPanel;
+                cpc = container;
                 if (cpc.getParticipant() == callPeer)
                     cpc.setVideo(video);
                 else
@@ -877,10 +875,10 @@ public class VideoConferenceCallPanel
                 callPeerPanel.getComponent(),
                 VideoLayout.CENTER_REMOTE);
         if ((callPeer != null)
-                && (callPeerPanel instanceof ConferenceParticipantContainer))
+                && (callPeerPanel instanceof ConferenceParticipantContainer container))
         {
             addConferenceMemberContainers(
-                    (ConferenceParticipantContainer) callPeerPanel);
+                    container);
         }
     }
 
@@ -891,10 +889,10 @@ public class VideoConferenceCallPanel
     {
         videoContainer.remove(callPeerPanel.getComponent());
         if ((callPeer != null)
-                && (callPeerPanel instanceof ConferenceParticipantContainer))
+                && (callPeerPanel instanceof ConferenceParticipantContainer container))
         {
             removeConferenceMemberContainers(
-                    (ConferenceParticipantContainer) callPeerPanel,
+                    container,
                     true);
         }
     }
@@ -1103,8 +1101,8 @@ public class VideoConferenceCallPanel
             getConferenceCallPeerRendererDelegate()
         {
             return
-                (toolBar instanceof ConferenceCallPeerRenderer)
-                    ? (ConferenceCallPeerRenderer) toolBar
+                (toolBar instanceof ConferenceCallPeerRenderer ccpr)
+                    ? ccpr
                     : null;
         }
 

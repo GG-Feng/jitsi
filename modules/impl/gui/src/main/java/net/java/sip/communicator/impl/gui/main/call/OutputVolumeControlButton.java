@@ -220,10 +220,10 @@ public class OutputVolumeControlButton
     {
         VolumeControl volumeControl = null;
 
-        if (callConference instanceof MediaAwareCallConference)
+        if (callConference instanceof MediaAwareCallConference conference)
         {
             volumeControl
-                = ((MediaAwareCallConference) callConference)
+                = conference
                     .getOutputVolumeControl();
         }
         if (volumeControl == null)

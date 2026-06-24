@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.callhistory.event;
 
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.service.callhistory.*;
@@ -34,6 +35,7 @@ public class CallHistoryQueryStatusEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

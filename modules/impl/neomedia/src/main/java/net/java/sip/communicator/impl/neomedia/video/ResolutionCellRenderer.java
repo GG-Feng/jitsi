@@ -51,9 +51,8 @@ public class ResolutionCellRenderer
         {
             setText("Auto");
         }
-        else if (value instanceof Dimension)
+        else if (value instanceof Dimension d)
         {
-            Dimension d = (Dimension) value;
 
             setText((int) d.getWidth() + "x" + (int) d.getHeight());
         }

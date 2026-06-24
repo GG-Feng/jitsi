@@ -207,22 +207,18 @@ public class MetaContactChatSession
 
             Object o = i.next();
 
-            if(o instanceof MessageDeliveredEvent)
+            if(o instanceof MessageDeliveredEvent evt)
             {
-                MessageDeliveredEvent evt
-                    = (MessageDeliveredEvent) o;
 
                 startHistoryDate = evt.getTimestamp();
             }
-            else if(o instanceof MessageReceivedEvent)
+            else if(o instanceof MessageReceivedEvent evt)
             {
-                MessageReceivedEvent evt = (MessageReceivedEvent) o;
 
                 startHistoryDate = evt.getTimestamp();
             }
-            else if (o instanceof FileRecord)
+            else if (o instanceof FileRecord fileRecord)
             {
-                FileRecord fileRecord = (FileRecord) o;
 
                 startHistoryDate = fileRecord.getDate();
             }
@@ -260,22 +256,18 @@ public class MetaContactChatSession
 
             Object o1 = i1.next();
 
-            if(o1 instanceof MessageDeliveredEvent)
+            if(o1 instanceof MessageDeliveredEvent evt)
             {
-                MessageDeliveredEvent evt
-                    = (MessageDeliveredEvent) o1;
 
                 endHistoryDate = evt.getTimestamp();
             }
-            else if(o1 instanceof MessageReceivedEvent)
+            else if(o1 instanceof MessageReceivedEvent evt)
             {
-                MessageReceivedEvent evt = (MessageReceivedEvent) o1;
 
                 endHistoryDate = evt.getTimestamp();
             }
-            else if (o1 instanceof FileRecord)
+            else if (o1 instanceof FileRecord fileRecord)
             {
-                FileRecord fileRecord = (FileRecord) o1;
 
                 endHistoryDate = fileRecord.getDate();
             }
@@ -489,9 +481,8 @@ public class MetaContactChatSession
         for (ChatContact<?> chatContact : chatParticipants)
         {
             Object chatSourceContact = chatContact.getDescriptor();
-            if (chatSourceContact instanceof MetaContact)
+            if (chatSourceContact instanceof MetaContact metaChatContact)
             {
-                MetaContact metaChatContact = (MetaContact) chatSourceContact;
                 if (metaChatContact.equals(metaContact))
                     return chatContact;
             }

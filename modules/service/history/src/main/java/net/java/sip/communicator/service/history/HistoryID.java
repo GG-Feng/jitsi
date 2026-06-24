@@ -131,9 +131,9 @@ public class HistoryID
     {
         boolean eq = false;
 
-        if (obj instanceof HistoryID)
+        if (obj instanceof HistoryID iD)
         {
-            String[] id = ((HistoryID) obj).id;
+            String[] id = iD.id;
 
             if (this.id.length == id.length)
             {

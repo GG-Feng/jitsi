@@ -246,8 +246,9 @@ public class OperationSetBasicInstantMessagingSipImpl
             }
             catch (TransactionUnavailableException ex)
             {
-                logger.error("Failed to create messageTransaction.\n"
-                    + "This is most probably a network connection error.", ex);
+                logger.error("""
+                    Failed to create messageTransaction.
+                    This is most probably a network connection error.""", ex);
 
                 fireMessageDeliveryFailed(message, to,
                     MessageDeliveryFailedEvent.NETWORK_FAILURE);
@@ -986,8 +987,8 @@ public class OperationSetBasicInstantMessagingSipImpl
         {
             String charset = null;
             Header contentTypeHeader = req.getHeader(ContentTypeHeader.NAME);
-            if (contentTypeHeader instanceof ContentTypeHeader)
-                charset = ((ContentTypeHeader) contentTypeHeader)
+            if (contentTypeHeader instanceof ContentTypeHeader header)
+                charset = header
                                                 .getParameter("charset");
             if (charset == null)
                 charset = DEFAULT_MIME_ENCODING;

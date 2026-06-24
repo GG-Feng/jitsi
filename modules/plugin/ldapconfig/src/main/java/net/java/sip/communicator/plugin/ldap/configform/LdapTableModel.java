@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.plugin.ldap.configform;
 
+import java.io.Serial;
+
 import javax.swing.table.*;
 
 import net.java.sip.communicator.plugin.ldap.*;
@@ -34,6 +36,7 @@ public class LdapTableModel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -106,7 +109,7 @@ public class LdapTableModel
         switch(column)
         {
             case 0:
-                return new Boolean(this.getServerAt(row).isEnabled());
+                return Boolean.valueOf(this.getServerAt(row).isEnabled());
             case 1:
                 return this.getServerAt(row).getSettings().getName();
             case 2:

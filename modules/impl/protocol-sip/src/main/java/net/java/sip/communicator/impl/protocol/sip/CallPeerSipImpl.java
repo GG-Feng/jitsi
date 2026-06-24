@@ -215,9 +215,9 @@ public class CallPeerSipImpl
             else
             {
                 URI peerURI = getPeerAddress().getURI();
-                if (peerURI instanceof SipURI)
+                if (peerURI instanceof SipURI rI)
                 {
-                    String userName = ((SipURI) peerURI).getUser();
+                    String userName = rI.getUser();
 
                     if (userName != null && userName.length() > 0)
                         displayName = userName;
@@ -1026,8 +1026,8 @@ public class CallPeerSipImpl
                 setDisconnectedState(true, null);
 
                 // if its the handled OperationFailedException, pass it
-                if(ex instanceof OperationFailedException)
-                    throw (OperationFailedException)ex;
+                if(ex instanceof OperationFailedException exception)
+                    throw exception;
             }
         }
         else if (CallPeerState.CONNECTING.equals(peerState)

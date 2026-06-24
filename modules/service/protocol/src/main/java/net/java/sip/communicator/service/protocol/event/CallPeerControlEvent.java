@@ -18,6 +18,8 @@
 
 package net.java.sip.communicator.service.protocol.event;
 
+import java.io.Serial;
+
 import net.java.sip.communicator.service.protocol.*;
 
 /**
@@ -40,6 +42,7 @@ public class CallPeerControlEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final String targetURI;

@@ -167,8 +167,8 @@ public class Constants
                     = Toolkit.getDefaultToolkit().getDesktopProperty(
                             "win.messagebox.font");
 
-                if (desktopPropertyValue instanceof Font)
-                    font = (Font) desktopPropertyValue;
+                if (desktopPropertyValue instanceof Font font1)
+                    font = font1;
             }
             else if ("com.sun.java.swing.plaf.gtk.GTKLookAndFeel".equals(
                     lafClassName))
@@ -354,24 +354,13 @@ public class Constants
                     + defaultFont.getSize()
                     + "pt; }");
 
-        try
+        try (r)
         {
             styleSheet.loadRules(r, null);
         }
         catch (IOException ex)
         {
             logger.error("Failed to load CSS stream.", ex);
-        }
-        finally
-        {
-            try
-            {
-                r.close();
-            }
-            catch (IOException ex)
-            {
-                logger.error("Failed to close CSS stream.", ex);
-            }
         }
     }
 

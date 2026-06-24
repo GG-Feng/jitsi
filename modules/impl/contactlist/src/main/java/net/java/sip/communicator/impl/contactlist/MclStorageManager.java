@@ -1701,9 +1701,8 @@ public class MclStorageManager
         else if (oldValue != null && newValue == null)
         {
             // indicates remove
-            if (oldValue instanceof List<?>)
+            if (oldValue instanceof List<?> valuesToRemove)
             {
-                List<?> valuesToRemove = (List<?>) oldValue;
                 // indicates removing multiple values at one time
                 List<Element> nodes =
                     XMLUtils.locateElements(metaContactNode,

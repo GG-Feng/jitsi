@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil.border;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.border.*;
 
@@ -27,6 +28,7 @@ public class ExtendedEtchedBorder
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

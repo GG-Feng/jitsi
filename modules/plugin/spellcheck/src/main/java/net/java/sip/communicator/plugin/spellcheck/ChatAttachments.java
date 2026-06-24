@@ -288,8 +288,8 @@ class ChatAttachments
     @Override
     public boolean equals(Object obj)
     {
-        if(obj instanceof ChatAttachments)
-            return this.chat.equals(((ChatAttachments)obj).chat);
+        if(obj instanceof ChatAttachments attachments)
+            return this.chat.equals(attachments.chat);
         else
             return false;
     }

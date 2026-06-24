@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.gui.customcontrols;
 
+import java.io.Serial;
+
 import javax.swing.*;
 
 /**
@@ -29,6 +31,7 @@ import javax.swing.*;
 public class SIPCommMsgTextArea
     extends JTextArea
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     public SIPCommMsgTextArea()

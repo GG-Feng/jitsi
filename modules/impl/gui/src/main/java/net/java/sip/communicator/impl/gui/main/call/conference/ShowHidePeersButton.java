@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.gui.main.call.conference;
 
+import java.io.Serial;
+
 import net.java.sip.communicator.impl.gui.main.call.*;
 import net.java.sip.communicator.impl.gui.utils.*;
 
@@ -29,6 +31,7 @@ import net.java.sip.communicator.impl.gui.utils.*;
 public class ShowHidePeersButton
     extends AbstractCallToggleButton
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

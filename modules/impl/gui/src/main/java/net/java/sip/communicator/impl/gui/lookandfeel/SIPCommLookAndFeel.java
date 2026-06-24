@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.gui.lookandfeel;
 
+import java.io.Serial;
+
 import javax.swing.*;
 import javax.swing.plaf.*;
 import javax.swing.plaf.metal.*;
@@ -34,6 +36,7 @@ public class SIPCommLookAndFeel
     extends MetalLookAndFeel
     implements Skinnable
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -142,10 +145,10 @@ public class SIPCommLookAndFeel
     @Override
     public Icon getDisabledIcon(JComponent component, Icon icon)
     {
-        if (icon instanceof ImageIcon)
+        if (icon instanceof ImageIcon imageIcon)
         {
             return new IconUIResource(new ImageIcon(LightGrayFilter.
-                   createDisabledImage(((ImageIcon)icon).getImage())));
+                   createDisabledImage(imageIcon.getImage())));
         }
         return null;
     }

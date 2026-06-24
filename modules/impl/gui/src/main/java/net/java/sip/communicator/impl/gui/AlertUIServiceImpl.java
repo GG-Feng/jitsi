@@ -207,9 +207,8 @@ public class AlertUIServiceImpl
                 public void popupMessageClicked(SystrayPopupMessageEvent evt)
                 {
                     Object tag = evt.getTag();
-                    if(tag instanceof ErrorDialogParams)
+                    if(tag instanceof ErrorDialogParams params)
                     {
-                        ErrorDialogParams params = (ErrorDialogParams)tag;
                         Throwable e = params.getEx();
                         if(e != null)
                         {

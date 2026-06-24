@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.contactsourceconfig;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.Collection;
 
 import javax.swing.*;
@@ -38,6 +39,7 @@ public class ContactSourceConfigForm
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -69,8 +71,8 @@ public class ContactSourceConfigForm
                     .bundleContext.getService(ref);
 
             Object formComponent = form.getForm();
-            if (formComponent instanceof Component)
-                sourceTabs.add(form.getTitle(), (Component)formComponent);
+            if (formComponent instanceof Component component)
+                sourceTabs.add(form.getTitle(), component);
         }
 
         // add those services to the tab panel
@@ -110,8 +112,8 @@ public class ContactSourceConfigForm
 
         case ServiceEvent.UNREGISTERING:
             formComponent = configForm.getForm();
-            if (formComponent instanceof Component)
-                sourceTabs.remove((Component) formComponent);
+            if (formComponent instanceof Component component)
+                sourceTabs.remove(component);
             break;
         }
     }

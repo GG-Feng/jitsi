@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.chatroomslist;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import net.java.sip.communicator.impl.gui.*;
 import net.java.sip.communicator.impl.gui.main.contactlist.*;
@@ -39,6 +40,7 @@ public class ServerChatRoomsChoiceDialog
     /**
      * Generated serial id.
      */
+    @Serial
     private static final long serialVersionUID = 428358553225114162L;
     
     /**

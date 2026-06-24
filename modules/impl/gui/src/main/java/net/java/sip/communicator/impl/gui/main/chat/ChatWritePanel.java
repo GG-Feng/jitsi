@@ -524,19 +524,19 @@ public class ChatWritePanel
         // check are we allowed to change back to im mode
         Object descr = chatPanel.getChatSession().getDescriptor();
 
-        if(descr instanceof MetaContact)
+        if(descr instanceof MetaContact contact1)
         {
             List<Contact> imContact
-                = ((MetaContact)descr).getContactsForOperationSet(
+                = contact1.getContactsForOperationSet(
                 OperationSetBasicInstantMessaging.class);
 
             if(imContact == null || imContact.size() == 0)
                 return false;
         }
-        else if(descr instanceof SourceContact)
+        else if(descr instanceof SourceContact contact)
         {
             List<ContactDetail> imContact
-                = ((SourceContact)descr).getContactDetails(
+                = contact.getContactDetails(
                 OperationSetBasicInstantMessaging.class);
 
             if(imContact == null || imContact.size() == 0)
@@ -1650,9 +1650,8 @@ public class ChatWritePanel
                         = chatSession.getCurrentChatTransport();
                     Object currentDescriptor = currentTransport.getDescriptor();
 
-                    if (currentDescriptor instanceof Contact)
+                    if (currentDescriptor instanceof Contact contact)
                     {
-                        Contact contact = (Contact) currentDescriptor;
 
                         component.setCurrentContact(
                                 contact,
@@ -1705,9 +1704,8 @@ public class ChatWritePanel
             ChatTransport currentTransport =
                 chatSession.getCurrentChatTransport();
             Object currentDescriptor = currentTransport.getDescriptor();
-            if (currentDescriptor instanceof Contact)
+            if (currentDescriptor instanceof Contact contact)
             {
-                Contact contact = (Contact) currentDescriptor;
 
                 component.setCurrentContact(
                     contact, currentTransport.getResourceName());
@@ -1769,13 +1767,13 @@ public class ChatWritePanel
         // setCurrentContact
         final Contact contact;
         final Object descriptor = chatSession.getDescriptor();
-        if (descriptor instanceof MetaContact)
+        if (descriptor instanceof MetaContact metaContact)
         {
-            contact = ((MetaContact) descriptor).getDefaultContact();
+            contact = metaContact.getDefaultContact();
         }
-        else if (descriptor instanceof Contact)
+        else if (descriptor instanceof Contact contact1)
         {
-            contact = (Contact) descriptor;
+            contact = contact1;
         }
         else if (descriptor == null)
         {

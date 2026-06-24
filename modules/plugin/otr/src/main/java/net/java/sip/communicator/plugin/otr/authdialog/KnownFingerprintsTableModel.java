@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.otr.authdialog;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -43,6 +44,7 @@ public class KnownFingerprintsTableModel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     public static final int CONTACTNAME_INDEX = 0;

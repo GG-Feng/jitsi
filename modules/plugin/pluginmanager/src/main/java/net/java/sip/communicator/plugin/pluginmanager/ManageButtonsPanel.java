@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.pluginmanager;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -39,6 +40,7 @@ public class ManageButtonsPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(ManageButtonsPanel.class);

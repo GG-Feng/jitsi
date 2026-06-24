@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.protocol.event;
 
+import java.io.Serial;
 import java.util.EventObject;
 
 import net.java.sip.communicator.service.protocol.*;
@@ -32,6 +33,7 @@ public class UserSearchProviderEvent
     /**
      * The serial ID.
      */
+    @Serial
     private static final long serialVersionUID = -1285649707213476360L;
 
     /**

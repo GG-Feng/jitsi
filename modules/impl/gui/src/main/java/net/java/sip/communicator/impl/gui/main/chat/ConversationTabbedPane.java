@@ -54,15 +54,15 @@ public class ConversationTabbedPane
                 int tabIndex = getOverTabIndex();
                 Component c = getComponentAt(tabIndex);
 
-                if (c instanceof ChatPanel)
+                if (c instanceof ChatPanel panel1)
                 {
                     GuiActivator.getUIService()
-                        .getChatWindowManager().closeChat((ChatPanel) c);
+                        .getChatWindowManager().closeChat(panel1);
                 }
-                else if (c instanceof CallPanel)
+                else if (c instanceof CallPanel panel)
                 {
                     CallManager.hangupCalls(
-                            ((CallPanel) c).getCallConference());
+                            panel.getCallConference());
                 }
             }
         });
@@ -78,9 +78,9 @@ public class ConversationTabbedPane
                 {
                     Component c = getComponentAt(index);
 
-                    if (c instanceof ChatPanel)
+                    if (c instanceof ChatPanel panel)
                         GuiActivator.getUIService().getChatWindowManager()
-                            .removeNonReadChatState((ChatPanel) c);
+                            .removeNonReadChatState(panel);
                 }
             }
         });
@@ -100,9 +100,8 @@ public class ConversationTabbedPane
 
         Component c = this.getComponentAt(tabIndex);
 
-        if (c instanceof ChatPanel)
+        if (c instanceof ChatPanel chatPanel)
         {
-            ChatPanel chatPanel = (ChatPanel) c;
 
             int unreadMessageNumber = chatPanel.unreadMessageNumber;
 
@@ -131,10 +130,10 @@ public class ConversationTabbedPane
         Component c = this.getComponentAt(tabIndex);
 
         String tabTitle = "";
-        if (c instanceof ChatPanel)
-            tabTitle = ((ChatPanel) c).getChatSession().getChatName();
-        else if (c instanceof CallPanel)
-            tabTitle = ((CallPanel) c).getCallTitle();
+        if (c instanceof ChatPanel panel1)
+            tabTitle = panel1.getChatSession().getChatName();
+        else if (c instanceof CallPanel panel)
+            tabTitle = panel.getCallTitle();
 
         if (unreadMessageNumber > 0)
             tabTitle = "(" + unreadMessageNumber + ") " + tabTitle;
@@ -158,9 +157,9 @@ public class ConversationTabbedPane
         {
             Component c = this.getComponentAt(i);
 
-            if (c instanceof ChatPanel)
+            if (c instanceof ChatPanel panel)
                 setIconAt(i,
-                    ((ChatPanel) c).getChatSession().getChatStatusIcon());
+                    panel.getChatSession().getChatStatusIcon());
         }
     }
 }

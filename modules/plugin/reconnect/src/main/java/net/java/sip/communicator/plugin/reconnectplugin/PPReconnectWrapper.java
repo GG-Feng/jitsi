@@ -20,6 +20,7 @@ import net.java.sip.communicator.service.protocol.*;
 import net.java.sip.communicator.service.protocol.event.*;
 
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static net.java.sip.communicator.plugin.reconnectplugin.ReconnectPluginActivator.*;
 
@@ -325,7 +326,7 @@ public class PPReconnectWrapper
         else
         {
             delay = (long)(RECONNECT_DELAY_MIN
-                + Math.random() * RECONNECT_DELAY_MAX)*1000;
+                + ThreadLocalRandom.current().nextDouble() * RECONNECT_DELAY_MAX)*1000;
         }
 
         if (this.provider.getRegistrationState().equals(

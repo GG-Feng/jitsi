@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.impl.gui.main.chat;
 
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.service.gui.*;
@@ -28,6 +29,7 @@ import net.java.sip.communicator.service.gui.*;
  * @author Yana Stamcheva
  */
 public class ChatBuffer<E> extends ArrayList<E> {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

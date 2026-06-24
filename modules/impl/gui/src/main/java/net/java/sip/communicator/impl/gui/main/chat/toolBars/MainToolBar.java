@@ -67,6 +67,7 @@ public class MainToolBar
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = -5572510509556499465L;
 
     /**
@@ -334,8 +335,8 @@ public class MainToolBar
             this.chatSession.removeChatTransportChangeListener(this);
 
         if(this.chatSession != null
-            && this.chatSession instanceof ConferenceChatSession)
-            ((ConferenceChatSession) this.chatSession)
+            && this.chatSession instanceof ConferenceChatSession session)
+            session
                 .removeLocalUserRoleListener(this);
     }
 
@@ -460,9 +461,8 @@ public class MainToolBar
         ChatTransport currentTransport = chatSession.getCurrentChatTransport();
         Object currentDescriptor = currentTransport.getDescriptor();
 
-        if (currentDescriptor instanceof Contact)
+        if (currentDescriptor instanceof Contact contact)
         {
-            Contact contact = (Contact) currentDescriptor;
 
             for (PluginComponent c : pluginContainer.getPluginComponents())
                 c.setCurrentContact(contact, currentTransport.getResourceName());
@@ -614,8 +614,8 @@ public class MainToolBar
             if (this.chatSession instanceof MetaContactChatSession)
                 this.chatSession.removeChatTransportChangeListener(this);
 
-            if(this.chatSession instanceof ConferenceChatSession)
-                ((ConferenceChatSession) this.chatSession)
+            if(this.chatSession instanceof ConferenceChatSession session)
+                session
                     .removeLocalUserRoleListener(this);
 
             this.chatSession = chatSession;
@@ -623,8 +623,8 @@ public class MainToolBar
             if (this.chatSession instanceof MetaContactChatSession)
                 this.chatSession.addChatTransportChangeListener(this);
 
-            if(this.chatSession instanceof ConferenceChatSession)
-                ((ConferenceChatSession) this.chatSession)
+            if(this.chatSession instanceof ConferenceChatSession session1)
+                session1
                     .addLocalUserRoleListener(this);
         }
     }

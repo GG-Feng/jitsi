@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.gui.main.call;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -66,6 +67,7 @@ public class OneToOneCallPeerPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -350,9 +352,9 @@ public class OneToOneCallPeerPanel
          * This view adapts to whether it is displayed in full-screen or
          * windowed mode.
          */
-        if (callRenderer instanceof Component)
+        if (callRenderer instanceof Component component)
         {
-            ((Component) callRenderer).addPropertyChangeListener(
+            component.addPropertyChangeListener(
                     CallContainer.PROP_FULL_SCREEN,
                     this);
         }
@@ -581,9 +583,9 @@ public class OneToOneCallPeerPanel
         callPeerAdapter.dispose();
         uiVideoHandler.deleteObserver(uiVideoHandlerObserver);
 
-        if (callRenderer instanceof Component)
+        if (callRenderer instanceof Component component)
         {
-            ((Component) callRenderer).removePropertyChangeListener(
+            component.removePropertyChangeListener(
                     CallContainer.PROP_FULL_SCREEN,
                     this);
         }
@@ -666,8 +668,8 @@ public class OneToOneCallPeerPanel
         CallPeerSecurityStatusEvent securityEvent
             = callPeer.getCurrentSecuritySettings();
 
-        if (securityEvent instanceof CallPeerSecurityOnEvent)
-            securityOn((CallPeerSecurityOnEvent) securityEvent);
+        if (securityEvent instanceof CallPeerSecurityOnEvent event)
+            securityOn(event);
     }
 
     /**
@@ -721,8 +723,8 @@ public class OneToOneCallPeerPanel
             localLevel.setIcon(new ImageIcon(
                 ImageLoader.getImage(ImageLoader.MICROPHONE)));
 
-        if(remoteLevel != null && remoteLevel instanceof Skinnable)
-            ((Skinnable) remoteLevel).loadSkin();
+        if(remoteLevel != null && remoteLevel instanceof Skinnable skinnable)
+            skinnable.loadSkin();
 
         if(muteStatusLabel.getIcon() != null)
             muteStatusLabel.setIcon(new ImageIcon(
@@ -924,11 +926,11 @@ public class OneToOneCallPeerPanel
         if (!srtpControl.requiresSecureSignalingTransport()
                 || callPeer.getProtocolProvider().isSignalingTransportSecure())
         {
-            if (srtpControl instanceof ZrtpControl)
+            if (srtpControl instanceof ZrtpControl control)
             {
                 securityStatusLabel.setText("zrtp");
 
-                if (!((ZrtpControl) srtpControl).isSecurityVerified())
+                if (!control.isSecurityVerified())
                     securityStatusLabel.setSecurityPending();
                 else
                     securityStatusLabel.setSecurityOn();
@@ -961,9 +963,9 @@ public class OneToOneCallPeerPanel
         // Display ZRTP panel in case SAS was not verified or a AOR mismtach
         // was detected during creation of ZrtpSecurityPanel.
         // Don't show panel if user does not care about security at all.
-        if (srtpControl instanceof ZrtpControl
+        if (srtpControl instanceof ZrtpControl control1
             && !isSecurityLowPriority
-            && (!((ZrtpControl) srtpControl).isSecurityVerified()
+            && (!control1.isSecurityVerified()
                 || ((ZrtpSecurityPanel) securityPanel).isZidAorMismatch()))
         {
             setSecurityPanelVisible(true);
@@ -1572,6 +1574,7 @@ public class OneToOneCallPeerPanel
          * the instances of the class, there're no fields so the default
          * serialization routine will work.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**

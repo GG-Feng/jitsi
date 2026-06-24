@@ -38,6 +38,7 @@ public class SipCommFileDialogImpl
      * IDE) since the <tt>SipCommFileDialogImpl</tt> class does not add instance
      * fields.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

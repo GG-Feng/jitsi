@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.plugin.addrbook.msoutlook;
 
+import java.io.Serial;
+
 /**
  * Represents a specific Microsoft Outlook MAPI <tt>HRESULT</tt> as an
  * <tt>Exception</tt>.
@@ -29,6 +31,7 @@ public class MsOutlookMAPIHResultException
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

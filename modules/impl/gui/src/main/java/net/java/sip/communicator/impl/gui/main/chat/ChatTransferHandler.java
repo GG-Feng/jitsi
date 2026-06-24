@@ -211,10 +211,10 @@ public class ChatTransferHandler
                     logger.debug("Failed to drop meta contact.", e);
             }
 
-            if (o instanceof ContactNode)
+            if (o instanceof ContactNode node)
             {
                 UIContact uiContact
-                    = ((ContactNode) o).getContactDescriptor();
+                    = node.getContactDescriptor();
 
                 // We only support drag&drop for MetaContacts for now.
                 if (!(uiContact instanceof MetaUIContact))

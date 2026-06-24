@@ -148,7 +148,7 @@ public class SipLogger
                 ProtocolProviderService pps = ctx.getService(ref);
 
                 if (ProtocolNames.SIP.equals(pps.getProtocolName())
-                    && pps instanceof ProtocolProviderServiceSipImpl
+                    && pps instanceof ProtocolProviderServiceSipImpl impl
                     && pps.getAccountID().getAccountPropertyString(ProtocolProviderFactory.PREFERRED_TRANSPORT)
                     .equals("TLS"))
                 {
@@ -157,7 +157,7 @@ public class SipLogger
                     {
                         try
                         {
-                            ((ProtocolProviderServiceSipImpl)pps).getRegistrarConnection().setRegistrationState(
+                            impl.getRegistrarConnection().setRegistrationState(
                                 RegistrationState.CONNECTION_FAILED,
                                 RegistrationStateChangeEvent.REASON_NOT_SPECIFIED,
                                 message);
@@ -441,9 +441,8 @@ public class SipLogger
             }
 
             byte[] msg = null;
-            if(message instanceof SIPRequest)
+            if(message instanceof SIPRequest req)
             {
-                SIPRequest req = (SIPRequest)message;
                 if(req.getMethod().equals(SIPRequest.MESSAGE)
                     && message.getContentTypeHeader() != null
                     && message.getContentTypeHeader()

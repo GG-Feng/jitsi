@@ -89,9 +89,8 @@ public class ContactListTransferHandler
                 || ConfigurationUtils.isCreateGroupDisabled()))
             return null;
 
-        if (component instanceof JTree)
+        if (component instanceof JTree tree)
         {
-            JTree tree = (JTree) component;
             TreePath selectionPath = tree.getSelectionPath();
             transferredObject = selectionPath.getLastPathComponent();
             return new ContactListTransferable(
@@ -123,9 +122,8 @@ public class ContactListTransferHandler
 
         Object selectedObject = (((ContactNode)transferredObject)
             .getContactDescriptor()).getDescriptor();
-        if (selectedObject instanceof MetaContact)
+        if (selectedObject instanceof MetaContact metaContact)
         {
-            MetaContact metaContact = (MetaContact) selectedObject;
             Iterator<Contact> contacts = metaContact.getContacts();
             while(contacts.hasNext())
             {
@@ -220,17 +218,15 @@ public class ContactListTransferHandler
                     logger.debug("Failed to drop meta contact.", e);
             }
 
-            if (o instanceof ContactNode
-                && comp instanceof TreeContactList)
+            if (o instanceof ContactNode node2
+                && comp instanceof TreeContactList list)
             {
                 UIContact transferredContact
-                    = ((ContactNode) o).getContactDescriptor();
+                    = node2.getContactDescriptor();
 
                 // We support darg&drop for MetaContacts only.
                 if (!(transferredContact instanceof MetaUIContact))
                     return false;
-
-                TreeContactList list = (TreeContactList) comp;
 
                 Object dest = list.getSelectedValue();
 
@@ -263,10 +259,10 @@ public class ContactListTransferHandler
                         return false;
                 }
 
-                if (dest instanceof ContactNode)
+                if (dest instanceof ContactNode node1)
                 {
                     UIContact destContact
-                        = ((ContactNode) dest).getContactDescriptor();
+                        = node1.getContactDescriptor();
 
                     // We support darg&drop for MetaContacts only for now.
                     if (!(destContact instanceof MetaUIContact))
@@ -314,10 +310,10 @@ public class ContactListTransferHandler
                     }
                     return true;
                 }
-                else if (dest instanceof GroupNode)
+                else if (dest instanceof GroupNode node)
                 {
                     UIGroup destGroup
-                        = ((GroupNode) dest).getGroupDescriptor();
+                        = node.getGroupDescriptor();
 
                     // We support darg&drop for MetaContacts only for now.
                     if (!(destGroup instanceof MetaUIGroup)
@@ -365,9 +361,9 @@ public class ContactListTransferHandler
     {
         Icon icon = null;
 
-        if (t instanceof ContactListTransferable)
+        if (t instanceof ContactListTransferable listTransferable)
         {
-            ContactListTransferable transferable = ((ContactListTransferable) t);
+            ContactListTransferable transferable = listTransferable;
 
             try
             {
@@ -408,9 +404,8 @@ public class ContactListTransferHandler
         ChatPanel chatPanel = null;
         Object selectedObject = contactList.getSelectedValue();
 
-        if (selectedObject instanceof MetaContact)
+        if (selectedObject instanceof MetaContact metaContact)
         {
-            MetaContact metaContact = (MetaContact) selectedObject;
 
             // Obtain the corresponding chat panel.
             chatPanel = GuiActivator.getUIService().getChatWindowManager()
@@ -482,8 +477,8 @@ public class ContactListTransferHandler
             }
             else if (DataFlavor.stringFlavor.equals(flavor))
             {
-                if (transferredObject instanceof ContactNode)
-                    return ((ContactNode) transferredObject)
+                if (transferredObject instanceof ContactNode node)
+                    return node
                         .getContactDescriptor().getDisplayName();
             }
             else

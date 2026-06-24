@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.protocol.irc.exception;
 
+import java.io.Serial;
+
 /**
  * Exception indicating that a certain command is unsupported or unknown.
  * (Either way it is not being handled.)
@@ -29,6 +31,7 @@ public class UnsupportedCommandException
     /**
      * Serialization version.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

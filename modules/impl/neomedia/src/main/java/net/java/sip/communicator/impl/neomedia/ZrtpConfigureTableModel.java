@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.neomedia;
 
 import gnu.java.zrtp.*;
 
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.table.*;
@@ -32,6 +33,7 @@ public class ZrtpConfigureTableModel<T extends Enum<T>>
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final ZrtpConfigure active;
@@ -110,9 +112,9 @@ public class ZrtpConfigureTableModel<T extends Enum<T>>
         {
         case 0:
             if (row >= active.getNumConfiguredAlgos(algorithm)) {
-                return (new Boolean(false));
+                return (Boolean.valueOf(false));
             }
-            return (new Boolean(true));
+            return (Boolean.valueOf(true));
         case 1:
             if (row >= active.getNumConfiguredAlgos(algorithm)) {
                 row -= active.getNumConfiguredAlgos(algorithm);

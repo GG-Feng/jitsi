@@ -61,9 +61,9 @@ public class ChatConferenceCallsListModels
     {
         Object descriptor = chatSession.getDescriptor();
         
-        if(descriptor instanceof ChatRoomWrapper)
+        if(descriptor instanceof ChatRoomWrapper wrapper)
         {
-            ChatRoom chatRoom = ((ChatRoomWrapper)descriptor).getChatRoom();
+            ChatRoom chatRoom = wrapper.getChatRoom();
             for(ConferenceDescription cd : 
                 chatRoom.getCachedConferenceDescriptions().values())
             {

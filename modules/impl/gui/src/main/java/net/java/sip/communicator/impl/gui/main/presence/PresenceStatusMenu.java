@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.gui.main.presence;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -49,6 +50,7 @@ public class PresenceStatusMenu
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(PresenceStatusMenu.class);

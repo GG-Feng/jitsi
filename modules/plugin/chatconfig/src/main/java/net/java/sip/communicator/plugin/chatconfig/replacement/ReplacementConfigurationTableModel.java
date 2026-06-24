@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.plugin.chatconfig.replacement;
 
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.table.*;
@@ -38,6 +39,7 @@ public class ReplacementConfigurationTableModel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -142,13 +144,11 @@ public class ReplacementConfigurationTableModel
     @Override
     public void setValueAt(Object value, int rowIndex, int columnIndex)
     {
-        if ((columnIndex == 0) && (value instanceof Boolean))
+        if ((columnIndex == 0) && (value instanceof Boolean e))
         {
             String sourceName = sourceList.get(rowIndex);
             ReplacementService source =
                 ChatConfigActivator.getReplacementSources().get(sourceName);
-
-            boolean e = (Boolean) value;
             configService.setProperty(ReplacementProperty
                 .getPropertyName(source.getSourceName()), e);
 

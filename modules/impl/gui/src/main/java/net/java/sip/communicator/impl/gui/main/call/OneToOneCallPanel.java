@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.gui.main.call;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -51,6 +52,7 @@ public class OneToOneCallPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

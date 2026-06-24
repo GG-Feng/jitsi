@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.sipaccregwizz;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -46,6 +47,7 @@ public class ConnectionPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final JTextField serverField = new JTextField();
@@ -616,9 +618,9 @@ public class ConnectionPanel
         Object selectedItem = certificate.getSelectedItem();
 
         if((selectedItem != null)
-                && (selectedItem instanceof CertificateConfigEntry))
+                && (selectedItem instanceof CertificateConfigEntry entry))
         {
-            return ((CertificateConfigEntry) selectedItem).getId();
+            return entry.getId();
         }
         return null;
     }

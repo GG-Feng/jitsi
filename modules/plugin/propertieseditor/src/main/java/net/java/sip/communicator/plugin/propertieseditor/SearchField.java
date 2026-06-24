@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.propertieseditor;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -46,6 +47,7 @@ public class SearchField
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
@@ -106,9 +108,8 @@ public class SearchField
 
         ComponentUI ui = getUI();
 
-        if (ui instanceof SearchFieldUI)
+        if (ui instanceof SearchFieldUI searchFieldUI)
         {
-            SearchFieldUI searchFieldUI = (SearchFieldUI) ui;
 
             searchFieldUI.setCallButtonEnabled(false);
             searchFieldUI.setDeleteButtonEnabled(true);
@@ -240,8 +241,8 @@ public class SearchField
     {
         ComponentUI ui = getUI();
 
-        if (ui instanceof SearchFieldUI)
-            ((SearchFieldUI) ui).loadSkin();
+        if (ui instanceof SearchFieldUI uI)
+            uI.loadSkin();
     }
 
     /**

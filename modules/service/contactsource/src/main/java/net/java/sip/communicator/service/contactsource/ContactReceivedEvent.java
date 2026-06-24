@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.contactsource;
 
+import java.io.Serial;
 import java.util.*;
 
 /**
@@ -31,6 +32,7 @@ public class ContactReceivedEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

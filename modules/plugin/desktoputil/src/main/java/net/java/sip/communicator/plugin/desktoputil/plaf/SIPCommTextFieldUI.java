@@ -188,7 +188,7 @@ public class SIPCommTextFieldUI
 
             if(roundedSet != null)
             {
-                isRounded = new Boolean(roundedSet)
+                isRounded = Boolean.valueOf(roundedSet)
                     .booleanValue();
             }
 

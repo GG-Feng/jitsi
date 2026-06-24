@@ -80,13 +80,13 @@ public abstract class SecurityPanel<T extends SrtpControl>
             CallPeer callPeer,
             SrtpControl srtpControl)
     {
-        if(srtpControl instanceof ZrtpControl)
+        if(srtpControl instanceof ZrtpControl control)
         {
             return
                 new ZrtpSecurityPanel(
                         peerRenderer,
                         callPeer,
-                        (ZrtpControl) srtpControl);
+                        control);
         }
         else
         {

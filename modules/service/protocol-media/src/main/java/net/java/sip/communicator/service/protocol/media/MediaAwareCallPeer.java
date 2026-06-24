@@ -1189,9 +1189,8 @@ public abstract class MediaAwareCallPeer
             {
                 callConference.getCallPeers().stream().forEach(cp ->
                 {
-                    if (cp instanceof MediaAwareCallPeer)
+                    if (cp instanceof MediaAwareCallPeer<?, ?, ?> pm)
                     {
-                        MediaAwareCallPeer<?, ?, ?> pm = (MediaAwareCallPeer<?, ?, ?>) cp;
                         MediaStream as = pm.getMediaHandler().getStream(MediaType.AUDIO);
                         if (as != null)
                         {

@@ -668,11 +668,11 @@ public class ServerStoredContactListJabberImpl
         ContactJabberImpl newUnresolvedContact
             = new ContactJabberImpl(id, this, true);
 
-        if(parentGroup instanceof ContactGroupJabberImpl)
-            ((ContactGroupJabberImpl)parentGroup).
+        if(parentGroup instanceof ContactGroupJabberImpl impl1)
+            impl1.
                 addContact(newUnresolvedContact);
-        else if(parentGroup instanceof RootContactGroupJabberImpl)
-            ((RootContactGroupJabberImpl)parentGroup).
+        else if(parentGroup instanceof RootContactGroupJabberImpl impl)
+            impl.
                 addContact(newUnresolvedContact);
 
         fireContactAdded(parentGroup, newUnresolvedContact);
@@ -885,8 +885,8 @@ public class ServerStoredContactListJabberImpl
         if(!contact.isPersistent())
         {
             String contactAddress = null;
-            if(contact instanceof VolatileContactJabberImpl &&
-                ((VolatileContactJabberImpl)contact).isPrivateMessagingContact())
+            if(contact instanceof VolatileContactJabberImpl impl &&
+                impl.isPrivateMessagingContact())
             {
                contactAddress = contact.getPersistableAddress();
             }
@@ -1048,8 +1048,8 @@ public class ServerStoredContactListJabberImpl
                     {
                         ContactGroup parent = contact.getParentContactGroup();
 
-                        if(parent instanceof RootContactGroupJabberImpl)
-                            ((RootContactGroupJabberImpl)parent)
+                        if(parent instanceof RootContactGroupJabberImpl impl)
+                            impl
                                 .removeContact(contact);
                         else
                             ((ContactGroupJabberImpl)parent)
@@ -1310,8 +1310,8 @@ public class ServerStoredContactListJabberImpl
      */
     protected void addContactForImageUpdate(ContactJabberImpl contact)
     {
-        if(contact instanceof VolatileContactJabberImpl
-            && ((VolatileContactJabberImpl)contact).isPrivateMessagingContact())
+        if(contact instanceof VolatileContactJabberImpl impl
+            && impl.isPrivateMessagingContact())
             return;
 
         if(imageRetriever == null)
@@ -1369,10 +1369,8 @@ public class ServerStoredContactListJabberImpl
             return;
         }
 
-        if(group instanceof ContactGroupJabberImpl)
+        if(group instanceof ContactGroupJabberImpl groupImpl)
         {
-            ContactGroupJabberImpl groupImpl
-                = (ContactGroupJabberImpl)group;
 
             // remove the contact from parrent group
             groupImpl.removeContact(contact);
@@ -1461,10 +1459,10 @@ public class ServerStoredContactListJabberImpl
                     // process adding contact
                     // this happens if we accept subscribe request
                     // not from sip-communicator
-                    if(oldParentGroup instanceof ContactGroupJabberImpl
+                    if(oldParentGroup instanceof ContactGroupJabberImpl impl
                         && !oldParentGroup.isPersistent())
                     {
-                        ((ContactGroupJabberImpl)oldParentGroup)
+                        impl
                             .removeContact(contact);
                         fireContactRemoved(oldParentGroup, contact);
                     }
@@ -1635,11 +1633,8 @@ public class ServerStoredContactListJabberImpl
 
                                 if(!present
                                     && currentParentGroup instanceof
-                                            ContactGroupJabberImpl)
+                                            ContactGroupJabberImpl currentGroup)
                                 {
-                                    ContactGroupJabberImpl currentGroup =
-                                        (ContactGroupJabberImpl)
-                                            currentParentGroup;
                                     currentGroup.setSourceGroup(gr);
 
                                     fireGroupEvent(
@@ -1965,34 +1960,34 @@ public class ServerStoredContactListJabberImpl
     {
         // the contact is moved to another group
         // first remove it from the original one
-        if(oldGroup instanceof ContactGroupJabberImpl)
-            ((ContactGroupJabberImpl)oldGroup).
+        if(oldGroup instanceof ContactGroupJabberImpl impl1)
+            impl1.
                 removeContact(contact);
-        else if(oldGroup instanceof RootContactGroupJabberImpl)
-            ((RootContactGroupJabberImpl)oldGroup).
+        else if(oldGroup instanceof RootContactGroupJabberImpl impl)
+            impl.
                 removeContact(contact);
 
 
-        if(newGroup instanceof ContactGroupJabberImpl)
-            ((ContactGroupJabberImpl)newGroup).
+        if(newGroup instanceof ContactGroupJabberImpl impl3)
+            impl3.
                 addContact(contact);
-        else if(newGroup instanceof RootContactGroupJabberImpl)
-            ((RootContactGroupJabberImpl)newGroup).
+        else if(newGroup instanceof RootContactGroupJabberImpl impl2)
+            impl2.
                 addContact(contact);
 
         fireContactMoved(oldGroup,
             newGroup,
             contact);
 
-        if(oldGroup instanceof ContactGroupJabberImpl
+        if(oldGroup instanceof ContactGroupJabberImpl impl4
            && oldGroup.countContacts() == 0)
         {
             // in xmpp if group is empty it is removed
             rootGroup.removeSubGroup(
-                (ContactGroupJabberImpl)oldGroup);
+                impl4);
 
             fireGroupEvent(
-                (ContactGroupJabberImpl)oldGroup,
+                impl4,
                 ServerStoredGroupEvent.GROUP_REMOVED_EVENT);
         }
     }

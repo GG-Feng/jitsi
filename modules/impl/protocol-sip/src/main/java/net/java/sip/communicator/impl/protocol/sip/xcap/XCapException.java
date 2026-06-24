@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.protocol.sip.xcap;
 
+import java.io.Serial;
+
 /**
  * Exceptions of this class get thrown whenever an error occurs while operating
  * with XCAP server.
@@ -28,6 +30,7 @@ public class XCapException extends Exception
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

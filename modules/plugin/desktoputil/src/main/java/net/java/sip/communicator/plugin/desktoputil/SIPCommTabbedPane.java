@@ -24,6 +24,7 @@ package net.java.sip.communicator.plugin.desktoputil;
  */
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -50,6 +51,7 @@ public class SIPCommTabbedPane
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private int overTabIndex = -1;
@@ -186,7 +188,7 @@ public class SIPCommTabbedPane
             /**
              * Serial version UID.
              */
-            private static final long serialVersionUID = 0L;
+            @Serial private static final long serialVersionUID = 0L;
 
             @Override
             protected void close(boolean isEscaped)

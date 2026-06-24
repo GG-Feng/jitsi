@@ -251,10 +251,10 @@ public class EncodingConfigurationTableModel
     @Override
     public void setValueAt(Object value, int rowIndex, int columnIndex)
     {
-        if ((columnIndex == 0) && (value instanceof Boolean))
+        if ((columnIndex == 0) && (value instanceof Boolean boolean1))
         {
             int priority
-                = ((Boolean) value) ? (getPriorities().length - rowIndex) : 0;
+                = boolean1 ? (getPriorities().length - rowIndex) : 0;
             MediaFormat encoding = encodings[rowIndex];
 
 

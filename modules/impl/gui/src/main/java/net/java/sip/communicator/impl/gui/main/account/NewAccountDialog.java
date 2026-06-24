@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.gui.main.account;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -283,6 +284,7 @@ public class NewAccountDialog
         extends JLabel
         implements ListCellRenderer<AccountRegistrationWizard>
     {
+        @Serial
         private static final long serialVersionUID = 0L;
 
         public NetworkListCellRenderer()

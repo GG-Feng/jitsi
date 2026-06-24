@@ -58,12 +58,12 @@ public class Win32LocalhostRetriever
             sock4.sin_family = sa_family = AF_INET;
             sockaddr = sock4;
         }
-        else if (dst instanceof Inet6Address)
+        else if (dst instanceof Inet6Address address)
         {
             sockaddr_in6 sock6 = new sockaddr_in6();
             sock6.sin6_addr = dst.getAddress();
             sock6.sin6_family = sa_family = AF_INET6;
-            sock6.sin6_scope_id = ((Inet6Address) dst).getScopeId();
+            sock6.sin6_scope_id = address.getScopeId();
             sockaddr = sock6;
         }
         else

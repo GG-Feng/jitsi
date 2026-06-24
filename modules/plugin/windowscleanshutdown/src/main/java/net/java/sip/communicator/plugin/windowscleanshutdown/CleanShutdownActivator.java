@@ -213,13 +213,13 @@ public class CleanShutdownActivator
         Object sService = context
                 .getService(serviceRef);
 
-        if(sService instanceof SystemActivityNotificationsService)
+        if(sService instanceof SystemActivityNotificationsService service)
         {
             switch (serviceEvent.getType())
             {
                 case ServiceEvent.REGISTERED:
                     handleNewSystemActivityNotificationsService(
-                        (SystemActivityNotificationsService)sService);
+                        service);
                     break;
                 case ServiceEvent.UNREGISTERING:
                     //((SystemActivityNotificationsService)sService)

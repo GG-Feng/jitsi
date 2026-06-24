@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.gui.main.chat.conference;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -42,6 +43,7 @@ public class ChatRoomAutoOpenConfigDialog
     /**
      * The serial version ID. 
      */
+    @Serial
     private static final long serialVersionUID = -7741709128413173168L;
 
     /**

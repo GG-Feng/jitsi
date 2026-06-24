@@ -136,9 +136,8 @@ public class ComponentUtils
      */
     private static void updateComponentTreeUI0(Component c)
     {
-        if (c instanceof JComponent)
+        if (c instanceof JComponent jc)
         {
-            JComponent jc = (JComponent) c;
             jc.invalidate();
             jc.validate();
             jc.repaint();
@@ -149,13 +148,13 @@ public class ComponentUtils
             }
         }
         Component[] children = null;
-        if (c instanceof JMenu)
+        if (c instanceof JMenu menu)
         {
-            children = ((JMenu)c).getMenuComponents();
+            children = menu.getMenuComponents();
         }
-        else if (c instanceof java.awt.Container)
+        else if (c instanceof java.awt.Container container)
         {
-            children = ((java.awt.Container)c).getComponents();
+            children = container.getComponents();
         }
         if (children != null)
         {

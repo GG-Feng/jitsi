@@ -1255,15 +1255,15 @@ public class ChatRoomIrcImpl
 
         for (ChatRoomPropertyChangeListener listener : listeners)
         {
-            if (evt instanceof ChatRoomPropertyChangeEvent)
+            if (evt instanceof ChatRoomPropertyChangeEvent event1)
             {
                 listener.chatRoomPropertyChanged(
-                    (ChatRoomPropertyChangeEvent) evt);
+                    event1);
             }
-            else if (evt instanceof ChatRoomPropertyChangeFailedEvent)
+            else if (evt instanceof ChatRoomPropertyChangeFailedEvent event)
             {
                 listener.chatRoomPropertyChangeFailed(
-                    (ChatRoomPropertyChangeFailedEvent) evt);
+                    event);
             }
         }
     }

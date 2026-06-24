@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil.chat;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -41,6 +42,7 @@ public class ChatRoomDestroyReasonDialog extends MessageDialog
     /**
      * Serial id.
      */
+    @Serial
     private static final long serialVersionUID = -916498752420264164L;
 
     /**

@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.history.event;
 
+import java.io.Serial;
 import java.util.*;
 
 /**
@@ -37,6 +38,7 @@ public class ProgressEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

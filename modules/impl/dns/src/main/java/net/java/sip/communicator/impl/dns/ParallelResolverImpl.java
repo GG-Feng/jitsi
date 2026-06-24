@@ -617,21 +617,21 @@ public class ParallelResolverImpl
                 logger.warn("DNS resolver timed out");
                 throw (IOException) exception;
             }
-            else if (exception instanceof IOException)
+            else if (exception instanceof IOException oException)
             {
                 logger.warn("IO exception while using DNS resolver", exception);
-                throw (IOException) exception;
+                throw oException;
             }
-            else if (exception instanceof RuntimeException)
+            else if (exception instanceof RuntimeException runtimeException)
             {
                 logger.warn("RunTimeException while using DNS resolver",
                         exception);
-                throw (RuntimeException) exception;
+                throw runtimeException;
             }
-            else if (exception instanceof Error)
+            else if (exception instanceof Error error)
             {
                 logger.warn("Error while using DNS resolver", exception);
-                throw (Error) exception;
+                throw error;
             }
             else
             {

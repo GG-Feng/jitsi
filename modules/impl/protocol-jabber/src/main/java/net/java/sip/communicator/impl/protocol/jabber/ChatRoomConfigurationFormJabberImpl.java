@@ -113,17 +113,17 @@ public class ChatRoomConfigurationFormJabberImpl
                 if (f.getValues().size() == 1)
                 {
                     Object value = f.getValues().get(0);
-                    if (value instanceof Integer)
+                    if (value instanceof Integer integer)
                     {
-                        submitForm.setAnswer(f.getName(), (Integer) value);
+                        submitForm.setAnswer(f.getName(), integer);
                     }
-                    else if (value instanceof Boolean)
+                    else if (value instanceof Boolean boolean1)
                     {
-                        submitForm.setAnswer(f.getName(), (Boolean) value);
+                        submitForm.setAnswer(f.getName(), boolean1);
                     }
-                    else if (value instanceof CharSequence)
+                    else if (value instanceof CharSequence sequence)
                     {
-                        submitForm.setAnswer(f.getName(), (CharSequence) value);
+                        submitForm.setAnswer(f.getName(), sequence);
                     }
                 }
                 else

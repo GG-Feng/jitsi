@@ -24,6 +24,7 @@ import static net.java.sip.communicator.util.NetworkUtils.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
+import java.io.Serial;
 import java.text.*;
 import java.util.*;
 
@@ -53,6 +54,7 @@ public class ParallelDnsPanel
                FocusListener,
                PropertyChangeListener
 {
+    @Serial
     private static final long serialVersionUID = 4393128042592738855L;
 
     //UI controls

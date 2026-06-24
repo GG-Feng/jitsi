@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.service.contactlist;
 
+import java.io.Serial;
+
 /**
  * Exceptions of this class get thrown whenever an error occurs while modifying
  * the contents of the MetaContactList. Depending on the type of error that
@@ -31,6 +33,7 @@ public class MetaContactListException
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

@@ -620,9 +620,9 @@ public abstract class AbstractOperationSetTelephonyConferencing<
                     = conferenceCall.getProtocolProvider().getOperationSet(
                             OperationSetTelephonyConferencing.class);
 
-                if (opSet instanceof AbstractOperationSetTelephonyConferencing)
+                if (opSet instanceof AbstractOperationSetTelephonyConferencing conferencing)
                 {
-                    ((AbstractOperationSetTelephonyConferencing) opSet)
+                    conferencing
                         .notifyCallPeers(conferenceCall);
                 }
             }
@@ -1047,11 +1047,11 @@ public abstract class AbstractOperationSetTelephonyConferencing<
         /* Remote users */
         for (CallPeer conferenceCallPeer : conferenceCallPeers)
         {
-            if (conferenceCallPeer instanceof MediaAwareCallPeer<?,?,?>)
+            if (conferenceCallPeer instanceof MediaAwareCallPeer<?,?,?> peer)
             {
                 addPeerToConferenceInfo(
                         confInfo,
-                        (MediaAwareCallPeer<?,?,?>)conferenceCallPeer,
+                        peer,
                         true);
             }
         }

@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.chat.conference;
 
 import java.awt.*;
+import java.io.Serial;
 import java.lang.annotation.*;
 
 import javax.swing.*;
@@ -39,6 +40,7 @@ public class ChatRoomConferenceCallsListPanel
     extends JPanel
     implements Skinnable
 {
+    @Serial
     private static final long serialVersionUID = -8250816784228586068L;
 
     /**

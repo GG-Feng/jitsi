@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
+import java.io.Serial;
 import java.security.cert.*;
 import javax.swing.*;
 import org.jitsi.service.resources.*;
@@ -32,6 +33,7 @@ public class ViewCertificateFrame
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

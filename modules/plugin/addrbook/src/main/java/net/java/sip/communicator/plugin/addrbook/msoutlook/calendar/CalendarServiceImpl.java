@@ -758,8 +758,8 @@ public class CalendarServiceImpl implements CalendarService
             {
                 if (t instanceof InterruptedException)
                     Thread.currentThread().interrupt();
-                else if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
+                else if (t instanceof ThreadDeath death)
+                    throw death;
             }
         }
 

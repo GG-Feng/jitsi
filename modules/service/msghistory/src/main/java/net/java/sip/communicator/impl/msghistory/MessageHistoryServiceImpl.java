@@ -465,17 +465,17 @@ public class MessageHistoryServiceImpl
 
                 while (recs.hasNext())
                 {
-                    if(descriptor instanceof Contact)
+                    if(descriptor instanceof Contact contact)
                     {
                         EventObject o = convertHistoryRecordToMessageEvent(
-                            recs.next(), (Contact) descriptor);
+                            recs.next(), contact);
 
                         result.add(o);
                     }
-                    if(descriptor instanceof ChatRoom)
+                    if(descriptor instanceof ChatRoom room)
                     {
                         EventObject o = convertHistoryRecordToMessageEvent(
-                            recs.next(), (ChatRoom) descriptor);
+                            recs.next(), room);
 
                         result.add(o);
                     }
@@ -645,16 +645,16 @@ public class MessageHistoryServiceImpl
         while (i.hasNext() && !isRecordOK)
         {
             Object object = i.next();
-            if(object instanceof MessageDeliveredEvent)
+            if(object instanceof MessageDeliveredEvent event1)
             {
                 isRecordOK =
-                    (((MessageDeliveredEvent)object).getTimestamp().getTime()
+                    (event1.getTimestamp().getTime()
                             > date.getTime());
             }
-            else if(object instanceof MessageReceivedEvent)
+            else if(object instanceof MessageReceivedEvent event)
             {
                 isRecordOK =
-                    (((MessageReceivedEvent)object).getTimestamp().getTime()
+                    (event.getTimestamp().getTime()
                             > date.getTime());
             }
 
@@ -1198,10 +1198,8 @@ public class MessageHistoryServiceImpl
                 {
                     EventObject e = iter.next();
 
-                    if(e instanceof ChatRoomMessageReceivedEvent)
+                    if(e instanceof ChatRoomMessageReceivedEvent cev)
                     {
-                        ChatRoomMessageReceivedEvent cev =
-                            (ChatRoomMessageReceivedEvent)e;
 
                         if( evt.getSourceChatRoomMember().getContactAddress()
                                 != null
@@ -1269,10 +1267,8 @@ public class MessageHistoryServiceImpl
                 while(iter.hasNext())
                 {
                     EventObject e = iter.next();
-                    if(e instanceof  ChatRoomMessageDeliveredEvent)
+                    if(e instanceof  ChatRoomMessageDeliveredEvent cev)
                     {
-                        ChatRoomMessageDeliveredEvent cev =
-                            (ChatRoomMessageDeliveredEvent)e;
 
                         if(evt.getTimestamp() != null
                             && evt.getTimestamp().equals(cev.getTimestamp()))
@@ -2557,25 +2553,25 @@ public class MessageHistoryServiceImpl
             Date date1;
             Date date2;
 
-            if(o1 instanceof MessageDeliveredEvent)
-                date1 = ((MessageDeliveredEvent)o1).getTimestamp();
-            else if(o1 instanceof MessageReceivedEvent)
-                date1 = ((MessageReceivedEvent)o1).getTimestamp();
-            else if(o1 instanceof ChatRoomMessageDeliveredEvent)
-                date1 = ((ChatRoomMessageDeliveredEvent)o1).getTimestamp();
-            else if(o1 instanceof ChatRoomMessageReceivedEvent)
-                date1 = ((ChatRoomMessageReceivedEvent)o1).getTimestamp();
+            if(o1 instanceof MessageDeliveredEvent event3)
+                date1 = event3.getTimestamp();
+            else if(o1 instanceof MessageReceivedEvent event2)
+                date1 = event2.getTimestamp();
+            else if(o1 instanceof ChatRoomMessageDeliveredEvent event1)
+                date1 = event1.getTimestamp();
+            else if(o1 instanceof ChatRoomMessageReceivedEvent event)
+                date1 = event.getTimestamp();
             else
                 return 0;
 
-            if(o2 instanceof MessageDeliveredEvent)
-                date2 = ((MessageDeliveredEvent)o2).getTimestamp();
-            else if(o2 instanceof MessageReceivedEvent)
-                date2 = ((MessageReceivedEvent)o2).getTimestamp();
-            else if(o2 instanceof ChatRoomMessageDeliveredEvent)
-                date2 = ((ChatRoomMessageDeliveredEvent)o2).getTimestamp();
-            else if(o2 instanceof ChatRoomMessageReceivedEvent)
-                date2 = ((ChatRoomMessageReceivedEvent)o2).getTimestamp();
+            if(o2 instanceof MessageDeliveredEvent event7)
+                date2 = event7.getTimestamp();
+            else if(o2 instanceof MessageReceivedEvent event6)
+                date2 = event6.getTimestamp();
+            else if(o2 instanceof ChatRoomMessageDeliveredEvent event5)
+                date2 = event5.getTimestamp();
+            else if(o2 instanceof ChatRoomMessageReceivedEvent event4)
+                date2 = event4.getTimestamp();
             else
                 return 0;
 
@@ -2599,17 +2595,17 @@ public class MessageHistoryServiceImpl
             Date date1;
             Date date2;
 
-            if(o1 instanceof ChatRoomMessageDeliveredEvent)
-                date1 = ((ChatRoomMessageDeliveredEvent)o1).getTimestamp();
-            else if(o1 instanceof ChatRoomMessageReceivedEvent)
-                date1 = ((ChatRoomMessageReceivedEvent)o1).getTimestamp();
+            if(o1 instanceof ChatRoomMessageDeliveredEvent event1)
+                date1 = event1.getTimestamp();
+            else if(o1 instanceof ChatRoomMessageReceivedEvent event)
+                date1 = event.getTimestamp();
             else
                 return 0;
 
-            if(o2 instanceof ChatRoomMessageDeliveredEvent)
-                date2 = ((ChatRoomMessageDeliveredEvent)o2).getTimestamp();
-            else if(o2 instanceof ChatRoomMessageReceivedEvent)
-                date2 = ((ChatRoomMessageReceivedEvent)o2).getTimestamp();
+            if(o2 instanceof ChatRoomMessageDeliveredEvent event3)
+                date2 = event3.getTimestamp();
+            else if(o2 instanceof ChatRoomMessageReceivedEvent event2)
+                date2 = event2.getTimestamp();
             else
                 return 0;
 
@@ -2740,7 +2736,7 @@ public class MessageHistoryServiceImpl
             {
                 String newPropertyValue = (String) evt.getNewValue();
                 isHistoryLoggingEnabled
-                    = new Boolean(newPropertyValue).booleanValue();
+                    = Boolean.valueOf(newPropertyValue).booleanValue();
 
                 // If the message history is not enabled we stop here.
                 if (isHistoryLoggingEnabled)
@@ -2753,7 +2749,7 @@ public class MessageHistoryServiceImpl
             {
                 String newPropertyValue = (String) evt.getNewValue();
                 boolean isDisabled
-                    = new Boolean(newPropertyValue).booleanValue();
+                    = Boolean.valueOf(newPropertyValue).booleanValue();
 
                 if(isDisabled)
                 {

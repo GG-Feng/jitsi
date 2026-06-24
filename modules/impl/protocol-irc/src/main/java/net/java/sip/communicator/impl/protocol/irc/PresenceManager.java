@@ -263,7 +263,7 @@ public class PresenceManager
         }
         try
         {
-            return new Integer(value);
+            return Integer.valueOf(value);
         }
         catch (RuntimeException e)
         {
@@ -297,7 +297,7 @@ public class PresenceManager
         }
         try
         {
-            return new Integer(value);
+            return Integer.valueOf(value);
         }
         catch (RuntimeException e)
         {
@@ -331,7 +331,7 @@ public class PresenceManager
         }
         try
         {
-            return new Integer(value);
+            return Integer.valueOf(value);
         }
         catch (RuntimeException e)
         {

@@ -121,10 +121,10 @@ public class DemuxContactSource
 
         ContactQuery sourceQuery;
 
-        if (contactSource instanceof ExtendedContactSourceService)
+        if (contactSource instanceof ExtendedContactSourceService service)
         {
             sourceQuery =
-                ((ExtendedContactSourceService) contactSource)
+                service
                     .createContactQuery(Pattern.compile(
                         Pattern.quote(queryString),
                         Pattern.MULTILINE

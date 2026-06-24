@@ -41,6 +41,7 @@ public class NewBundleDialog
      */
     private org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(NewBundleDialog.class);
 
+    @Serial
     private static final long serialVersionUID = 7638976584338100969L;
 
     /**

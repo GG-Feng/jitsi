@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.chat;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -47,6 +48,7 @@ public class ChatContactRightButtonMenu
     implements  ActionListener,
                 Skinnable
 {
+    @Serial
     private static final long serialVersionUID = -4069653895234333083L;
 
     private org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(ChatContactRightButtonMenu.class);
@@ -126,8 +128,8 @@ public class ChatContactRightButtonMenu
         Object descriptor
             = chatPanel.getChatSession().getDescriptor();
 
-        if (descriptor instanceof ChatRoomWrapper)
-            this.room = ((ChatRoomWrapper) descriptor).getChatRoom();
+        if (descriptor instanceof ChatRoomWrapper wrapper)
+            this.room = wrapper.getChatRoom();
 
         this.setLocation(getLocation());
 

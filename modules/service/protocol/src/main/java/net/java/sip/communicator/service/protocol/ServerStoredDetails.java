@@ -332,8 +332,8 @@ public class ServerStoredDetails
 
         public Locale getLocale()
         {
-            if(value instanceof Locale)
-                return (Locale)value;
+            if(value instanceof Locale locale)
+                return locale;
             else
                 return null;
         }

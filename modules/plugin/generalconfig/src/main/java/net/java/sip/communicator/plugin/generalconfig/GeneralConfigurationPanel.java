@@ -49,6 +49,7 @@ public class GeneralConfigurationPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

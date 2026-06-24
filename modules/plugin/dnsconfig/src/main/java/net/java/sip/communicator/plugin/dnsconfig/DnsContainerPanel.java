@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.plugin.dnsconfig;
 
+import java.io.Serial;
+
 import javax.swing.*;
 
 import net.java.sip.communicator.util.osgi.ServiceUtils;
@@ -34,6 +36,7 @@ public class DnsContainerPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     //service references

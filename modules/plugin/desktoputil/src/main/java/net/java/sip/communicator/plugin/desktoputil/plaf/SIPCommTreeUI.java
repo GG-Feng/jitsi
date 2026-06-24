@@ -91,8 +91,8 @@ public class SIPCommTreeUI
         if(c == null)
             return null;
         else
-            if(c instanceof JViewport)
-                return (JViewport)c;
+            if(c instanceof JViewport viewport)
+                return viewport;
             else
                 return getFirstParentViewport(c.getParent());
     }

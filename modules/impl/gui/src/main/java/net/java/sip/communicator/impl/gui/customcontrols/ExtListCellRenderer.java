@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.customcontrols;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -32,6 +33,7 @@ public class ExtListCellRenderer
     implements ListCellRenderer
 {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     private final JLabel label = new JLabel();
     private boolean isSelected;

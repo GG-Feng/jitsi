@@ -209,8 +209,8 @@ public class Wizard
         // Add the incoming panel to our JPanel display that is managed by
         // the CardLayout layout manager.
         Object wizardForm = page.getWizardForm();
-        if (wizardForm instanceof Component)
-            cardPanel.add((Component) wizardForm, id);
+        if (wizardForm instanceof Component component)
+            cardPanel.add(component, id);
 
         // Place a reference to it in the model.
         wizardModel.registerPage(id, page);

@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.accountinfo;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -45,6 +46,7 @@ public class AccountInfoPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -194,6 +196,7 @@ public class AccountInfoPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         @Override

@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.otr.authdialog;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.border.*;
@@ -38,6 +39,7 @@ public class KnownFingerprintsPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private JButton btnVerifyFingerprint;

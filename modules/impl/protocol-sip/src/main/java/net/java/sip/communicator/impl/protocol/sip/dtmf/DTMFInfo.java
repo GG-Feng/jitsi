@@ -320,10 +320,10 @@ public class DTMFInfo
                 byte[] value;
                 Object valueObj = request.getContent();
 
-                if(valueObj instanceof String)
-                    value = ((String)valueObj).getBytes("UTF-8");
-                else if(valueObj instanceof byte[])
-                    value = (byte[])valueObj;
+                if(valueObj instanceof String string)
+                    value = string.getBytes("UTF-8");
+                else if(valueObj instanceof byte[] bytes)
+                    value = bytes;
                 else
                 {
                     logger.error("Unknown content type");

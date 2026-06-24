@@ -207,17 +207,19 @@ public class EventPackageSupport
         catch (TransactionAlreadyExistsException ex)
         {
             //let's not scare the user and only log a message
-            logger.error("Failed to create a new server"
-                + "transaction for an incoming request\n"
-                + "(Next message contains the request)"
+            logger.error("""
+                Failed to create a new server\
+                transaction for an incoming request
+                (Next message contains the request)"""
                 , ex);
         }
         catch (TransactionUnavailableException ex)
         {
             //let's not scare the user and only log a message
-            logger.error("Failed to create a new server"
-                + "transaction for an incoming request\n"
-                + "(Next message contains the request)"
+            logger.error("""
+                Failed to create a new server\
+                transaction for an incoming request
+                (Next message contains the request)"""
                 , ex);
         }
         return serverTransaction;

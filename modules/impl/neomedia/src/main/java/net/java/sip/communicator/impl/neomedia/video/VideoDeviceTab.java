@@ -109,9 +109,9 @@ public class VideoDeviceTab
     {
         Object selectedItem = deviceComboBox.getSelectedItem();
         CaptureDeviceInfo device = null;
-        if (selectedItem instanceof CaptureDeviceViewModel)
+        if (selectedItem instanceof CaptureDeviceViewModel model)
         {
-            device = ((CaptureDeviceViewModel) selectedItem).info;
+            device = model.info;
         }
 
         try

@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.chat;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -46,6 +47,7 @@ public class ChatTransportSelectorBox
 {
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(ChatTransportSelectorBox.class);
 
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final Map<ChatTransport, JCheckBoxMenuItem> transportMenuItems =
@@ -480,6 +482,7 @@ public class ChatTransportSelectorBox
     private class SelectorMenu
         extends SIPCommMenu
     {
+        @Serial
         private static final long serialVersionUID = 0L;
 
         Image image = ImageLoader.getImage(ImageLoader.DOWN_ARROW_ICON);

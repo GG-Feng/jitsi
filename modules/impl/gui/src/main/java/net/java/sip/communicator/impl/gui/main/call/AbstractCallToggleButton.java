@@ -310,9 +310,9 @@ public abstract class AbstractCallToggleButton
                 parent != null;
                 parent = parent.getParent())
         {
-            if (parent instanceof CallPanel)
+            if (parent instanceof CallPanel panel)
             {
-                callPanel = (CallPanel) parent;
+                callPanel = panel;
                 break;
             }
         }

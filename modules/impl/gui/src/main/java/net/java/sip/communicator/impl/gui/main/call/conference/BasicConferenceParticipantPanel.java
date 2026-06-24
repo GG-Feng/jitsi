@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.call.conference;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.text.*;
@@ -61,6 +62,7 @@ public abstract class BasicConferenceParticipantPanel<T>
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -507,11 +509,11 @@ public abstract class BasicConferenceParticipantPanel<T>
                     .getProtocolProvider()
                     .isSignalingTransportSecure())
         {
-            if (srtpControl instanceof ZrtpControl)
+            if (srtpControl instanceof ZrtpControl control)
             {
                 securityStatusLabel.setText("zrtp");
 
-                if (!((ZrtpControl) srtpControl).isSecurityVerified())
+                if (!control.isSecurityVerified())
                     securityStatusLabel.setSecurityPending();
                 else
                     securityStatusLabel.setSecurityOn();

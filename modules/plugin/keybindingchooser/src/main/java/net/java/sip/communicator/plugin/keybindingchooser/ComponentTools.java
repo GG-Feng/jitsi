@@ -171,7 +171,7 @@ public class ComponentTools {
      */
     parent = findParent(parent);
     if (parent == null) throw new AWTError("No suitable parent found for Component.");
-    else if (parent instanceof Frame) return new JDialog((Frame) parent, title, true);
+    else if (parent instanceof Frame frame) return new JDialog(frame, title, true);
     else return new JDialog((Dialog) parent, title, true);
   }
 

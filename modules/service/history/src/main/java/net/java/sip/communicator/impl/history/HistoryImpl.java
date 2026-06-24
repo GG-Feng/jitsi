@@ -226,9 +226,8 @@ public class HistoryImpl
 
             Object obj = this.historyDocuments.get(filename);
 
-            if (obj instanceof Document)
+            if (obj instanceof Document doc)
             {
-                Document doc = (Document) obj;
 
                 synchronized (doc)
                 {
@@ -276,13 +275,12 @@ public class HistoryImpl
             }
 
             Object obj = this.historyDocuments.get(filename);
-            if (obj instanceof Document)
+            if (obj instanceof Document document)
             {
                 // Document already loaded. Use it directly
-                retVal = (Document) obj;
-            } else if (obj instanceof File)
+                retVal = document;
+            } else if (obj instanceof File file)
             {
-                File file = (File) obj;
 
                 try {
                     retVal = this.historyServiceImpl.parse(file);

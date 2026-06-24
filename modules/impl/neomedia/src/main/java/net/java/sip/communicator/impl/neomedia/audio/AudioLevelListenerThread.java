@@ -140,8 +140,8 @@ public class AudioLevelListenerThread
                 ? comboBox.getSelectedItem()
                 : null;
 
-            cdi = selectedItem instanceof CaptureDeviceViewModel
-                ? ((CaptureDeviceViewModel) selectedItem).info
+            cdi = selectedItem instanceof CaptureDeviceViewModel cdvm
+                ? cdvm.info
                 : null;
         }
 
@@ -150,9 +150,8 @@ public class AudioLevelListenerThread
             for (MediaDevice md : NeomediaActivator.getMediaServiceImpl()
                 .getDevices(MediaType.AUDIO, MediaUseCase.ANY))
             {
-                if (md instanceof AudioMediaDeviceImpl)
+                if (md instanceof AudioMediaDeviceImpl amd)
                 {
-                    AudioMediaDeviceImpl amd = (AudioMediaDeviceImpl) md;
 
                     if (cdi.equals(amd.getCaptureDeviceInfo()))
                     {
@@ -165,13 +164,12 @@ public class AudioLevelListenerThread
                             try
                             {
                                 if (deviceSession instanceof
-                                    AudioMediaDeviceSession)
+                                    AudioMediaDeviceSession session)
                                 {
                                     synchronized (this)
                                     {
                                         deviceSessionToSet
-                                            = (AudioMediaDeviceSession)
-                                            deviceSession;
+                                            = session;
                                         deviceSessionToSetIsNull = false;
                                         setDeviceSessionExecutor.execute(
                                             setDeviceSessionTask);

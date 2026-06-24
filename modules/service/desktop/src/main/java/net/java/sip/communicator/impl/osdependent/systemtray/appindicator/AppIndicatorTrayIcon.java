@@ -82,10 +82,10 @@ class AppIndicatorTrayIcon implements TrayIcon
 
             // if this menu item is a submenu, add ourselves as listener to
             // add or remove the native counterpart
-            if (em instanceof JMenu)
+            if (em instanceof JMenu menu)
             {
-                ((JMenu)em).getPopupMenu().addContainerListener(this);
-                ((JMenu)em).addContainerListener(this);
+                menu.getPopupMenu().addContainerListener(this);
+                menu.addContainerListener(this);
             }
         }
 
@@ -222,10 +222,10 @@ class AppIndicatorTrayIcon implements TrayIcon
 
         gtk.gtk_widget_destroy(peer.gtkMenuItem);
         peer.gtkImageBuffer = null;
-        if (peer.menuItem instanceof JMenu)
+        if (peer.menuItem instanceof JMenu menu)
         {
-            ((JMenu)peer.menuItem).removeContainerListener(peer);
-            ((JMenu)peer.menuItem).getPopupMenu().removeContainerListener(peer);
+            menu.removeContainerListener(peer);
+            menu.getPopupMenu().removeContainerListener(peer);
         }
     }
 
@@ -247,9 +247,8 @@ class AppIndicatorTrayIcon implements TrayIcon
                 createGtkMenuItem(peer);
             }
 
-            if (em instanceof JMenu && peer.gtkMenuItem != null)
+            if (em instanceof JMenu m && peer.gtkMenuItem != null)
             {
-                JMenu m = (JMenu)em;
                 logger.debug("Creating submenu on " + m.getText());
                 peer.gtkMenu = gtk.gtk_menu_new();
                 createGtkMenuItems(peer, m.getMenuComponents());
@@ -269,11 +268,10 @@ class AppIndicatorTrayIcon implements TrayIcon
         JMenuItem m = (JMenuItem)peer.menuItem;
         logger.debug("Creating item for " + m.getClass().getName() + ": "
             + m.getText());
-        if (m instanceof JCheckBoxMenuItem)
+        if (m instanceof JCheckBoxMenuItem cb)
         {
             peer.gtkMenuItem = gtk.gtk_check_menu_item_new_with_label(
                 m.getText());
-            JCheckBoxMenuItem cb = (JCheckBoxMenuItem)m;
             gtk.gtk_check_menu_item_set_active(
                 peer.gtkMenuItem,
                 cb.isSelected() ? 1 : 0);
@@ -373,9 +371,9 @@ class AppIndicatorTrayIcon implements TrayIcon
             return null;
         }
 
-        if (img instanceof BufferedImage)
+        if (img instanceof BufferedImage image)
         {
-            return (BufferedImage) img;
+            return image;
         }
 
         BufferedImage bi = new BufferedImage(
@@ -668,15 +666,13 @@ class AppIndicatorTrayIcon implements TrayIcon
                 logger.debug(p + "-----------------------");
             }
 
-            if (em instanceof JMenuItem)
+            if (em instanceof JMenuItem m)
             {
-                JMenuItem m = (JMenuItem) em;
                 logger.debug(p + em.getClass().getName() + ": " + m.getText());
             }
 
-            if (em instanceof JMenu)
+            if (em instanceof JMenu m)
             {
-                JMenu m = (JMenu) em;
                 printMenu(m.getMenuComponents(), indent + 1);
             }
         }

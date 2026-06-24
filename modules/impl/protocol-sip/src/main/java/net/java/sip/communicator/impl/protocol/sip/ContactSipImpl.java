@@ -532,9 +532,8 @@ public class ContactSipImpl
             || ! (obj instanceof ContactSipImpl || obj instanceof String))
             return false;
 
-        if(obj instanceof String)
+        if(obj instanceof String sobj)
         {
-            String sobj = (String)obj;
             sobj = stripScheme(stripAddress(sobj));
 
             if(getAddress().equalsIgnoreCase(sobj))

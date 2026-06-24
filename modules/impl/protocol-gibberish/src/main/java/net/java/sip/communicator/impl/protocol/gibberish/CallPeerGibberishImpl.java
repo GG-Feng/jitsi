@@ -101,8 +101,8 @@ public class CallPeerGibberishImpl
                             new HashMap<ConferenceMember, Integer>()
                             {
                                 {
-                                    put(member1, new Integer(random.nextInt(255)));
-                                    put(member2, new Integer(random.nextInt(255)));
+                                    put(member1, Integer.valueOf(random.nextInt(255)));
+                                    put(member2, Integer.valueOf(random.nextInt(255)));
                                 }
                             });
                 }

@@ -940,9 +940,8 @@ public class LdapDirectoryImpl
     @Override
     public boolean equals(Object anObject)
     {
-        if(anObject instanceof LdapDirectory)
+        if(anObject instanceof LdapDirectory anLdapDirectory)
         {
-            LdapDirectory anLdapDirectory = (LdapDirectory) anObject;
             return this.settings.getName().equals(anLdapDirectory.getSettings().
                     getName());
         }

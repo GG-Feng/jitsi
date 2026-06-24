@@ -39,9 +39,9 @@ public class CallPeerRendererUtils
     public static void addKeyListener(Component component, KeyListener l)
     {
         component.addKeyListener(l);
-        if (component instanceof Container)
+        if (component instanceof Container container)
         {
-            Component[] components = ((Container) component).getComponents();
+            Component[] components = container.getComponents();
 
             for (Component c : components)
                 addKeyListener(c, l);
@@ -68,8 +68,8 @@ public class CallPeerRendererUtils
         {
             Container container = component.getParent();
 
-            if (container instanceof Frame)
-                return (Frame) container;
+            if (container instanceof Frame frame)
+                return frame;
 
             component = container;
         }
@@ -85,9 +85,9 @@ public class CallPeerRendererUtils
     public static void setBackground(Component component, Color background)
     {
         component.setBackground(background);
-        if (component instanceof Container)
+        if (component instanceof Container container)
         {
-            Component[] components = ((Container) component).getComponents();
+            Component[] components = container.getComponents();
 
             for (Component c : components)
                 setBackground(c, background);

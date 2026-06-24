@@ -239,8 +239,8 @@ public class AbstractConferenceMember
 
         if (value == null)
             ssrc = -1;
-        else if (value instanceof Long)
-            ssrc = ((Long) value).longValue();
+        else if (value instanceof Long long1)
+            ssrc = long1.longValue();
         else
         {
             String str = value.toString();
@@ -260,8 +260,8 @@ public class AbstractConferenceMember
 
         if (value == null)
             status = MediaDirection.INACTIVE;
-        else if (value instanceof MediaDirection)
-            status = (MediaDirection) value;
+        else if (value instanceof MediaDirection direction)
+            status = direction;
         else
         {
             String str = value.toString();

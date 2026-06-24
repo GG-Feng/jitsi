@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.certconfig;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.security.*;
 
 import javax.swing.*;
@@ -44,6 +45,7 @@ public class CertConfigPanel
     // ------------------------------------------------------------------------
     // Fields
     // ------------------------------------------------------------------------
+    @Serial
     private static final long serialVersionUID = 2324122652952574574L;
     private ResourceManagementService R;
     private CertConfigTableModel model;
@@ -233,8 +235,7 @@ public class CertConfigPanel
                 CertificateService.PNAME_REVOCATION_CHECK_ENABLED,
                 chkEnableRevocationCheck.isSelected());
 
-            String enabled = new Boolean(
-                chkEnableRevocationCheck.isSelected()).toString();
+            String enabled = Boolean.valueOf(chkEnableRevocationCheck.isSelected()).toString();
             System.setProperty("com.sun.security.enableCRLDP", enabled);
             System.setProperty("com.sun.net.ssl.checkRevocation", enabled);
             chkEnableOcsp.setEnabled(chkEnableRevocationCheck.isSelected());
@@ -246,7 +247,7 @@ public class CertConfigPanel
                 chkEnableOcsp.isSelected());
 
             Security.setProperty("ocsp.enable",
-                new Boolean(chkEnableOcsp.isSelected()).toString());
+                Boolean.valueOf(chkEnableOcsp.isSelected()).toString());
         }
     }
 

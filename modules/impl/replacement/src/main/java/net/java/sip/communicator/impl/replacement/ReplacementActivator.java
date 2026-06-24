@@ -74,20 +74,20 @@ public class ReplacementActivator
             bundleContext.registerService(
                 ReplacementService.class, service, hashtable));
 
-        if (service instanceof DirectImageReplacementService)
+        if (service instanceof DirectImageReplacementService replacementService)
         {
             registrations.add(
                 bundleContext.registerService(
                     DirectImageReplacementService.class,
-                    (DirectImageReplacementService) service, hashtable));
+                    replacementService, hashtable));
         }
 
-        if (service instanceof SmiliesReplacementService)
+        if (service instanceof SmiliesReplacementService replacementService1)
         {
             registrations.add(
                 bundleContext.registerService(
                     SmiliesReplacementService.class,
-                    (SmiliesReplacementService) service, hashtable));
+                    replacementService1, hashtable));
         }
     }
 

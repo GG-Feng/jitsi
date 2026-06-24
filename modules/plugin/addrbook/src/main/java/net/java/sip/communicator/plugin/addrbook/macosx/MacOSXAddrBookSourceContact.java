@@ -67,9 +67,9 @@ public class MacOSXAddrBookSourceContact
         // the detail
         for(ContactDetail cd : contactDetails)
         {
-            if(cd instanceof MacOSXAddrBookContactDetail)
+            if(cd instanceof MacOSXAddrBookContactDetail detail)
             {
-                ((MacOSXAddrBookContactDetail)cd).setSourceContact(this);
+                detail.setSourceContact(this);
             }
         }
     }
@@ -98,9 +98,9 @@ public class MacOSXAddrBookSourceContact
 
             if(MacOSXAddrBookContactDetail.isMultiline(detail.getCategory()))
             {
-                if(detail instanceof MacOSXAddrBookContactDetail)
+                if(detail instanceof MacOSXAddrBookContactDetail contactDetail)
                 {
-                    subProperty = ((MacOSXAddrBookContactDetail)detail)
+                    subProperty = contactDetail
                         .getSubPropertyLabel();
                 }
 
@@ -177,10 +177,8 @@ public class MacOSXAddrBookSourceContact
             int index = 0;
             for(ContactDetail cd: contactDetails)
             {
-                if(cd instanceof MacOSXAddrBookContactDetail)
+                if(cd instanceof MacOSXAddrBookContactDetail macOSXcd)
                 {
-                    MacOSXAddrBookContactDetail macOSXcd
-                        = (MacOSXAddrBookContactDetail) cd;
                     if(!added
                             && contactDetail.getProperty()
                                 == macOSXcd.getProperty()
@@ -261,10 +259,10 @@ public class MacOSXAddrBookSourceContact
                     // For an address adds a third item for the tuple:
                     // value, label, sub-property label.
                     if(isAddress
-                            && cd instanceof MacOSXAddrBookContactDetail)
+                            && cd instanceof MacOSXAddrBookContactDetail contactDetail)
                     {
                         String subPropertyLabel
-                            = ((MacOSXAddrBookContactDetail) cd)
+                            = contactDetail
                                 .getSubPropertyLabel();
                         values.add(subPropertyLabel);
 
@@ -356,23 +354,23 @@ public class MacOSXAddrBookSourceContact
         {
             //remove the detail from the addressbook
             String id = (String)getData(SourceContact.DATA_ID);
-            if(id != null && detail instanceof MacOSXAddrBookContactDetail)
+            if(id != null && detail instanceof MacOSXAddrBookContactDetail contactDetail1)
             {
                 if(MacOSXAddrBookContactDetail.isMultiline(
                             detail.getCategory()))
                 {
                     String subProperty = null;
 
-                    if(detail instanceof MacOSXAddrBookContactDetail)
+                    if(detail instanceof MacOSXAddrBookContactDetail contactDetail)
                     {
-                        subProperty = ((MacOSXAddrBookContactDetail)detail)
+                        subProperty = contactDetail
                             .getSubPropertyLabel();
                     }
 
                     List<String> values =
                         getValues(
                             detail,
-                            ((MacOSXAddrBookContactDetail)detail)
+                            contactDetail1
                                 .getProperty(),
                             subProperty,
                             false);
@@ -380,7 +378,7 @@ public class MacOSXAddrBookSourceContact
                     MacOSXAddrBookContactQuery.setProperty(
                         id,
                         MacOSXAddrBookContactQuery.ABPERSON_PROPERTIES[
-                            ((MacOSXAddrBookContactDetail) detail)
+                            contactDetail1
                                 .getProperty()],
                         subProperty,
                         values.toArray(new Object[values.size()]));
@@ -389,7 +387,7 @@ public class MacOSXAddrBookSourceContact
                     MacOSXAddrBookContactQuery.removeProperty(
                             id,
                             MacOSXAddrBookContactQuery.ABPERSON_PROPERTIES[
-                                ((MacOSXAddrBookContactDetail) detail)
+                                contactDetail1
                                 .getProperty()]);
             }
             else
@@ -426,10 +424,8 @@ public class MacOSXAddrBookSourceContact
             ContactSourceService sourceService = getContactSource();
             if(id != null
                     && sourceService instanceof
-                        MacOSXAddrBookContactSourceService)
+                        MacOSXAddrBookContactSourceService macOSXSourceService)
             {
-                MacOSXAddrBookContactSourceService macOSXSourceService
-                    = (MacOSXAddrBookContactSourceService) sourceService;
                 MacOSXAddrBookContactQuery macOSXContactQuery
                     = macOSXSourceService.getLatestQuery();
                 if(macOSXContactQuery != null)

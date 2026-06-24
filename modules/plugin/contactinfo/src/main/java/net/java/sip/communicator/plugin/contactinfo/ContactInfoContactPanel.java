@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.contactinfo;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -40,6 +41,7 @@ public class ContactInfoContactPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -131,6 +133,7 @@ public class ContactInfoContactPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private boolean isSelected;

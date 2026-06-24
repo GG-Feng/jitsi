@@ -386,10 +386,8 @@ public class ChatPanel
             imap.put(KeyStroke.getKeyStroke(KeyEvent.VK_P,
                 KeyEvent.CTRL_DOWN_MASK), "ChangeProtocol");
         }
-        else if (chatSession instanceof ConferenceChatSession)
+        else if (chatSession instanceof ConferenceChatSession confSession)
         {
-            ConferenceChatSession confSession
-                = (ConferenceChatSession) chatSession;
 
             writeMessagePanel.setTransportSelectorBoxVisible(false);
 
@@ -403,7 +401,7 @@ public class ChatPanel
             setConferencesPanelVisible(
                 room.getCachedConferenceDescriptionSize() > 0);
             subjectPanel
-                = new ChatRoomSubjectPanel((ConferenceChatSession) chatSession);
+                = new ChatRoomSubjectPanel(confSession);
 
             // The subject panel is added here, because it's specific for the
             // multi user chat and is not contained in the single chat chat panel.
@@ -460,12 +458,10 @@ public class ChatPanel
         chatSession.dispose();
         conversationPanel.dispose();
 
-        if (chatSession instanceof ConferenceChatSession)
+        if (chatSession instanceof ConferenceChatSession confSession)
         {
             if(chatConferencesDialog != null)
                 chatConferencesDialog.dispose();
-            ConferenceChatSession confSession
-                            = (ConferenceChatSession) chatSession;
 
             confSession.removeLocalUserRoleListener(this);
             confSession.removeMemberRoleListener(this);
@@ -823,10 +819,8 @@ public class ChatPanel
             Object o = iterator.next();
             String historyString = "";
 
-            if(o instanceof MessageDeliveredEvent)
+            if(o instanceof MessageDeliveredEvent evt)
             {
-                MessageDeliveredEvent evt
-                    = (MessageDeliveredEvent)o;
 
                 ProtocolProviderService protocolProvider = evt
                     .getDestinationContact().getProtocolProvider();
@@ -847,9 +841,8 @@ public class ChatPanel
                             evt.getSourceMessage().getContentType(),
                             evt.getSourceMessage().getMessageUID());
             }
-            else if(o instanceof MessageReceivedEvent)
+            else if(o instanceof MessageReceivedEvent evt)
             {
-                MessageReceivedEvent evt = (MessageReceivedEvent)o;
 
                 ProtocolProviderService protocolProvider
                     = evt.getSourceContact().getProtocolProvider();
@@ -872,10 +865,8 @@ public class ChatPanel
                                 evt.getSourceMessage().getMessageUID());
                 }
             }
-            else if(o instanceof ChatRoomMessageDeliveredEvent)
+            else if(o instanceof ChatRoomMessageDeliveredEvent evt)
             {
-                ChatRoomMessageDeliveredEvent evt
-                    = (ChatRoomMessageDeliveredEvent)o;
 
                 ProtocolProviderService protocolProvider = evt
                     .getSourceChatRoom().getParentProvider();
@@ -891,10 +882,8 @@ public class ChatPanel
                             evt.getMessage().getContentType(),
                             evt.getMessage().getMessageUID());
             }
-            else if(o instanceof ChatRoomMessageReceivedEvent)
+            else if(o instanceof ChatRoomMessageReceivedEvent evt)
             {
-                ChatRoomMessageReceivedEvent evt
-                    = (ChatRoomMessageReceivedEvent) o;
 
                 if(!evt.getMessage().getMessageUID()
                         .equals(escapedMessageID))
@@ -909,9 +898,8 @@ public class ChatPanel
                             evt.getMessage().getMessageUID());
                 }
             }
-            else if (o instanceof FileRecord)
+            else if (o instanceof FileRecord fileRecord)
             {
-                FileRecord fileRecord = (FileRecord) o;
 
                 if (!fileRecord.getID().equals(escapedMessageID))
                 {
@@ -1675,10 +1663,10 @@ public class ChatPanel
             Object desc =
                 smsChatTransport.getParentChatSession().getDescriptor();
             // descriptor will be metacontact
-            if(desc instanceof MetaContact)
+            if(desc instanceof MetaContact contact)
             {
                 UIPhoneUtil contactPhoneUtil =
-                    UIPhoneUtil.getPhoneUtil((MetaContact) desc);
+                    UIPhoneUtil.getPhoneUtil(contact);
 
                 List<UIContactDetail> uiContactDetailList;
 
@@ -2729,13 +2717,13 @@ public class ChatPanel
                 String key = activeKeys.nextElement();
                 Object descriptor = activeFileTransfers.get(key);
 
-                if (descriptor instanceof IncomingFileTransferRequest)
+                if (descriptor instanceof IncomingFileTransferRequest request)
                 {
-                    ((IncomingFileTransferRequest) descriptor).rejectFile();
+                    request.rejectFile();
                 }
-                else if (descriptor instanceof FileTransfer)
+                else if (descriptor instanceof FileTransfer transfer)
                 {
-                    ((FileTransfer) descriptor).cancel();
+                    transfer.cancel();
                 }
             }
             catch(Throwable t)
@@ -2827,14 +2815,14 @@ public class ChatPanel
             {
                 Object incomingEvent = eventBufferIter.next();
 
-                if (incomingEvent instanceof ChatMessage)
+                if (incomingEvent instanceof ChatMessage message)
                 {
-                    this.displayChatMessage((ChatMessage) incomingEvent);
+                    this.displayChatMessage(message);
                 }
-                else if (incomingEvent instanceof ChatConversationComponent)
+                else if (incomingEvent instanceof ChatConversationComponent component)
                 {
                     this.getChatConversationPanel()
-                        .addComponent((ChatConversationComponent)incomingEvent);
+                        .addComponent(component);
                 }
             }
         }

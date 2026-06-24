@@ -632,8 +632,8 @@ public class JingleUtils
         ptExt.setId(payloadType);
         ptExt.setName(format.getEncoding());
 
-        if(format instanceof AudioMediaFormat)
-            ptExt.setChannels(((AudioMediaFormat)format).getChannels());
+        if(format instanceof AudioMediaFormat mediaFormat)
+            ptExt.setChannels(mediaFormat.getChannels());
 
         ptExt.setClockrate((int)format.getClockRate());
 

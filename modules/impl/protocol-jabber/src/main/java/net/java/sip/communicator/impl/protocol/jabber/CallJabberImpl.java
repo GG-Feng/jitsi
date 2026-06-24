@@ -292,8 +292,8 @@ public class CallJabberImpl
                         + " as part of session transfer",
                     t);
 
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
         }
 
         CoinPacketExtension coin
@@ -484,10 +484,10 @@ public class CallJabberImpl
             = getProtocolProvider()
                 .getOperationSet(OperationSetIncomingDTMF.class);
 
-        if (opSet != null && opSet instanceof OperationSetIncomingDTMFJabberImpl)
+        if (opSet != null && opSet instanceof OperationSetIncomingDTMFJabberImpl impl)
         {
             // Re-fire the event using this Call as the source.
-            ((OperationSetIncomingDTMFJabberImpl) opSet).toneReceived(
+            impl.toneReceived(
                     new DTMFReceivedEvent(
                             this,
                             evt.getValue(),

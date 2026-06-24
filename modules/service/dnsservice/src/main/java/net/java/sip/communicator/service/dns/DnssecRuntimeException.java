@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.dns;
 
+import java.io.Serial;
 import java.net.*;
 
 /**
@@ -33,6 +34,7 @@ public class DnssecRuntimeException
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

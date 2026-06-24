@@ -241,8 +241,8 @@ public class OperationSetServerStoredContactInfoJabberImpl
      */
     private boolean isPrivateMessagingContact(Contact contact)
     {
-        if(contact instanceof VolatileContactJabberImpl)
-            return ((VolatileContactJabberImpl) contact)
+        if(contact instanceof VolatileContactJabberImpl impl)
+            return impl
                 .isPrivateMessagingContact();
 
         return false;

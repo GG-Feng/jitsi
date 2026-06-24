@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.addrbook;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -40,6 +41,7 @@ public class AdvancedConfigForm
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -115,7 +117,7 @@ public class AdvancedConfigForm
             {
                 AddrBookActivator.getConfigService().setProperty(
                     configPropName,
-                    new Boolean(checkBox.isSelected()).toString());
+                    Boolean.valueOf(checkBox.isSelected()).toString());
 
                 if (checkBox.isSelected())
                 {
@@ -153,7 +155,7 @@ public class AdvancedConfigForm
             {
                 AddrBookActivator.getConfigService().setProperty(
                     configPropName,
-                    new Boolean(checkBox.isSelected()).toString());
+                    Boolean.valueOf(checkBox.isSelected()).toString());
 
                 if (checkBox.isSelected())
                     AddrBookActivator.setAsDefaultIMApplication();

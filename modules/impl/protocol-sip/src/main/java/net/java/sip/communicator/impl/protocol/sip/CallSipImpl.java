@@ -476,9 +476,8 @@ public class CallSipImpl
             forceTransport = "TLS";
             logger.trace("detected SIPS URI, must use TLS");
         }
-        else if(calleeURI.isSipURI() && calleeURI instanceof SipURI)
+        else if(calleeURI.isSipURI() && calleeURI instanceof SipURI _calleeURI)
         {
-            SipURI _calleeURI = (SipURI)calleeURI;
             // check for a transport parameter
             forceTransport = _calleeURI.getTransportParam();
             if(forceTransport != null)
@@ -510,8 +509,9 @@ public class CallSipImpl
         catch (TransactionUnavailableException ex)
         {
             ProtocolProviderServiceSipImpl.throwOperationFailedException(
-                "Failed to create inviteTransaction.\n"
-                    + "This is most probably a network connection error.",
+                """
+                Failed to create inviteTransaction.
+                This is most probably a network connection error.""",
                 OperationFailedException.INTERNAL_ERROR, ex, logger);
         }
 
@@ -600,8 +600,8 @@ public class CallSipImpl
 
                 serverTran.sendResponse(response);
 
-                if(serverTran instanceof SIPTransaction
-                    && !((SIPTransaction)serverTran).isReliable())
+                if(serverTran instanceof SIPTransaction transaction
+                    && !transaction.isReliable())
                 {
                     final Timer timer = new Timer();
                     int interval = retransmitsRingingInterval;

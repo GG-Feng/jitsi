@@ -107,10 +107,10 @@ extends EditableContactDetail
             // get others
             EditableSourceContact sourceContact = getSourceContact();
             if(sourceContact != null
-                    && sourceContact instanceof MacOSXAddrBookSourceContact)
+                    && sourceContact instanceof MacOSXAddrBookSourceContact contact)
             {
                 List<ContactDetail> details =
-                    ((MacOSXAddrBookSourceContact) sourceContact)
+                    contact
                         .getContactDetails(getCategory());
 
                 boolean isAddress =
@@ -161,11 +161,11 @@ extends EditableContactDetail
                             // For an address adds a third item for the tuple:
                             // value, label, sub-property label.
                             if(isAddress
-                                    && cd instanceof MacOSXAddrBookContactDetail
+                                    && cd instanceof MacOSXAddrBookContactDetail detail
                               )
                             {
                                 values.add(
-                                        ((MacOSXAddrBookContactDetail) cd)
+                                        detail
                                         .getSubPropertyLabel());
                             }
                         }

@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.keybindingchooser.chooser;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -47,6 +48,7 @@ public class BindingEntry
 
     private static final int SHORTCUT_WIDTH = 150;
 
+    @Serial
     private static final long serialVersionUID = 0;
 
     private JLabel indentField = new JLabel();

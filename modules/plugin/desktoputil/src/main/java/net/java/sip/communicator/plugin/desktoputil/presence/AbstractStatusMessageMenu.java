@@ -170,12 +170,12 @@ public abstract class AbstractStatusMessageMenu
      */
     private Object createMenuItem(String text)
     {
-        if (menu instanceof JMenu)
+        if (menu instanceof JMenu jMenu)
         {
             JMenuItem menuItem = new JMenuItem(text);
             menuItem.setName(text);
             menuItem.addActionListener(this);
-            ((JMenu) menu).add(menuItem);
+            jMenu.add(menuItem);
             return menuItem;
         }
         else
@@ -196,12 +196,12 @@ public abstract class AbstractStatusMessageMenu
      */
     private Object createsCheckBoxMenuItem(String text)
     {
-        if (menu instanceof JMenu)
+        if (menu instanceof JMenu jMenu)
         {
             JCheckBoxMenuItem menuItem = new JCheckBoxMenuItem(text);
             menuItem.setName(text);
             menuItem.addActionListener(this);
-            ((JMenu) menu).add(menuItem);
+            jMenu.add(menuItem);
             return menuItem;
         }
         else
@@ -219,8 +219,8 @@ public abstract class AbstractStatusMessageMenu
      */
     private void addSeparator()
     {
-        if (menu instanceof JMenu)
-            ((JMenu) menu).addSeparator();
+        if (menu instanceof JMenu jMenu)
+            jMenu.addSeparator();
         else
             ((Menu) menu).addSeparator();
     }
@@ -243,8 +243,8 @@ public abstract class AbstractStatusMessageMenu
      */
     private int getMenuComponentCount()
     {
-        if (menu instanceof JMenu)
-            return ((JMenu) menu).getMenuComponentCount();
+        if (menu instanceof JMenu jMenu)
+            return jMenu.getMenuComponentCount();
         else
             return ((Menu) menu).getItemCount();
     }
@@ -255,8 +255,8 @@ public abstract class AbstractStatusMessageMenu
      */
     private Object[] getMenuComponents()
     {
-        if (menu instanceof JMenu)
-            return ((JMenu) menu).getMenuComponents();
+        if (menu instanceof JMenu jMenu)
+            return jMenu.getMenuComponents();
         else
         {
             int c = ((Menu) menu).getItemCount();
@@ -276,8 +276,8 @@ public abstract class AbstractStatusMessageMenu
      */
     private Object getMenuComponent(int index)
     {
-        if (menu instanceof JMenu)
-            return ((JMenu) menu).getMenuComponent(index);
+        if (menu instanceof JMenu jMenu)
+            return jMenu.getMenuComponent(index);
         else
             return ((Menu) menu).getItem(index);
     }
@@ -288,8 +288,8 @@ public abstract class AbstractStatusMessageMenu
      */
     private void removeMenuComponent(int index)
     {
-        if (menu instanceof JMenu)
-            ((JMenu) menu).remove(index);
+        if (menu instanceof JMenu jMenu)
+            jMenu.remove(index);
         else
             ((Menu) menu).remove(index);
     }
@@ -301,11 +301,11 @@ public abstract class AbstractStatusMessageMenu
      */
     private int removeMenuComponent(Object item)
     {
-        if (menu instanceof JMenu)
+        if (menu instanceof JMenu jMenu)
         {
-            int ix = ((JMenu) menu).getPopupMenu()
+            int ix = jMenu.getPopupMenu()
                 .getComponentIndex((JMenuItem)item);
-            ((JMenu) menu).remove((JMenuItem)item);
+            jMenu.remove((JMenuItem)item);
             return ix;
         }
         else
@@ -388,13 +388,13 @@ public abstract class AbstractStatusMessageMenu
         {
             statusMessage = BRB_MESSAGE;
         }
-        else if (menuItem instanceof CustomMessageItems)
+        else if (menuItem instanceof CustomMessageItems items1)
         {
-            statusMessage = ((CustomMessageItems)menuItem).getName();
+            statusMessage = items1.getName();
         }
-        else if (menuItem instanceof ProvisionedMessageItems)
+        else if (menuItem instanceof ProvisionedMessageItems items)
         {
-            statusMessage = ((ProvisionedMessageItems)menuItem).getName();
+            statusMessage = items.getName();
         }
 
         // we cannot get here after clicking 'new message'
@@ -623,17 +623,13 @@ public abstract class AbstractStatusMessageMenu
         for(int i = 0; i < getMenuComponentCount(); i++)
         {
             Object c = getMenuComponent(i);
-            if(c instanceof JCheckBoxMenuItem)
+            if(c instanceof JCheckBoxMenuItem checkItem)
             {
-                JCheckBoxMenuItem checkItem =
-                    (JCheckBoxMenuItem)c;
                 checkItem.setSelected(false);
                 checkItem.setText(checkItem.getName());
             }
-            else if(c instanceof CheckboxMenuItem)
+            else if(c instanceof CheckboxMenuItem checkItem)
             {
-                CheckboxMenuItem checkItem =
-                    (CheckboxMenuItem)c;
                 checkItem.setState(false);
             }
         }
@@ -664,15 +660,15 @@ public abstract class AbstractStatusMessageMenu
         for(int i = 0; i < getMenuComponentCount(); i++)
         {
             Object c = getMenuComponent(i);
-            if(c instanceof JCheckBoxMenuItem
-                && ((JCheckBoxMenuItem) c).isSelected())
+            if(c instanceof JCheckBoxMenuItem item1
+                && item1.isSelected())
             {
-                return ((JCheckBoxMenuItem) c).getName();
+                return item1.getName();
             }
-            else if(c instanceof CheckboxMenuItem
-                && ((CheckboxMenuItem) c).getState())
+            else if(c instanceof CheckboxMenuItem item
+                && item.getState())
             {
-                return ((CheckboxMenuItem) c).getName();
+                return item.getName();
             }
         }
 
@@ -774,13 +770,13 @@ public abstract class AbstractStatusMessageMenu
      */
     private Object createsProvisionedMessageItem(String text)
     {
-        if (menu instanceof JMenu)
+        if (menu instanceof JMenu jMenu)
         {
             ProvisionedMessageItemsSwing newMenuItem
                 = new ProvisionedMessageItemsSwing(text);
             newMenuItem.setName(text);
             newMenuItem.addActionListener(this);
-            ((JMenu) menu).add(newMenuItem);
+            jMenu.add(newMenuItem);
 
             return newMenuItem;
         }
@@ -809,7 +805,7 @@ public abstract class AbstractStatusMessageMenu
                                             int index,
                                             boolean selected)
     {
-        if (menu instanceof JMenu)
+        if (menu instanceof JMenu jMenu)
         {
             CustomMessageItemsSwing newMenuItem
                 = new CustomMessageItemsSwing(text);
@@ -820,12 +816,12 @@ public abstract class AbstractStatusMessageMenu
 
             if(index == -1)
             {
-                ((JMenu) menu).add(newMenuItem);
+                jMenu.add(newMenuItem);
             }
             else
             {
                 // insert the item on the ix position
-                ((JMenu) menu).insert(newMenuItem, index);
+                jMenu.insert(newMenuItem, index);
             }
 
             return newMenuItem;
@@ -863,16 +859,14 @@ public abstract class AbstractStatusMessageMenu
     private String selectMenuItem(Object item, String oldMesage)
     {
         String name = null;
-        if(item instanceof JCheckBoxMenuItem)
+        if(item instanceof JCheckBoxMenuItem checkItem)
         {
-            JCheckBoxMenuItem checkItem = (JCheckBoxMenuItem)item;
             name = checkItem.getName();
             checkItem.setSelected(true);
             checkItem.setText("<html><b>" + name + "</b></html>");
         }
-        else if(item instanceof CheckboxMenuItem)
+        else if(item instanceof CheckboxMenuItem checkItem)
         {
-            CheckboxMenuItem checkItem = (CheckboxMenuItem)item;
             name = checkItem.getName();
             checkItem.setState(true);
         }
@@ -913,9 +907,9 @@ public abstract class AbstractStatusMessageMenu
 
             for(Object o : getMenuComponents())
             {
-                if(o instanceof CustomMessageItems)
+                if(o instanceof CustomMessageItems items)
                 {
-                    customMessages.remove(((CustomMessageItems)o).getName());
+                    customMessages.remove(items.getName());
                 }
             }
 
@@ -944,9 +938,8 @@ public abstract class AbstractStatusMessageMenu
 
             for(Object o : getMenuComponents())
             {
-                if(o instanceof JCheckBoxMenuItem)
+                if(o instanceof JCheckBoxMenuItem item)
                 {
-                    JCheckBoxMenuItem item = (JCheckBoxMenuItem)o;
 
                     if(!item.isSelected()
                         && item.getName().equals(evt.getNewValue()))
@@ -954,9 +947,8 @@ public abstract class AbstractStatusMessageMenu
                         item.setSelected(true);
                     }
                 }
-                else if(o instanceof CheckboxMenuItem)
+                else if(o instanceof CheckboxMenuItem item)
                 {
-                    CheckboxMenuItem item = (CheckboxMenuItem)o;
                     if(!item.getState()
                         && item.getName().equals(evt.getNewValue()))
                     {

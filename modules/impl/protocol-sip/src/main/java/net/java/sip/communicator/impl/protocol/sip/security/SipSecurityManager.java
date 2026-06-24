@@ -520,9 +520,9 @@ public class SipSecurityManager
         {
             SIPHeader header = headers.next();
 
-            if(header instanceof AuthorizationHeader)
+            if(header instanceof AuthorizationHeader authorizationHeader)
             {
-                realms.add(((AuthorizationHeader)header).getRealm());
+                realms.add(authorizationHeader.getRealm());
             }
             //expand header lists
             else if (header instanceof SIPHeaderList)

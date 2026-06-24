@@ -741,8 +741,8 @@ public class SipStackSharing
             this.logApplicationException(DialogTerminatedEvent.class, exc);
 
             // Unfortunately, death can hardly be ignored.
-            if (exc instanceof ThreadDeath)
-                throw (ThreadDeath) exc;
+            if (exc instanceof ThreadDeath death)
+                throw death;
         }
     }
 

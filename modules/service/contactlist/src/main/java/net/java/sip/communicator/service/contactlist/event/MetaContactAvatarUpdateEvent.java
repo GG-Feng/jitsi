@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.service.contactlist.event;
 
+import java.io.Serial;
+
 import net.java.sip.communicator.service.contactlist.*;
 
 /**
@@ -30,6 +32,7 @@ public class MetaContactAvatarUpdateEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

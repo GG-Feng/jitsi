@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.chatroomslist.joinforms;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -46,6 +47,7 @@ public class SelectAccountPanel
     /**
      * An Eclipse generated serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 4717173525426074284L;
 
     /**
@@ -130,7 +132,7 @@ public class SelectAccountPanel
             /**
              * An eclipse generated serial version uid.
              */
-            private static final long serialVersionUID = 6321836989166142791L;
+            @Serial private static final long serialVersionUID = 6321836989166142791L;
 
             @Override
             public void tableChanged(TableModelEvent e)
@@ -248,6 +250,7 @@ public class SelectAccountPanel
         /**
          * An eclipse generated serial version uid.
          */
+        @Serial
         private static final long serialVersionUID = 4259505654018472178L;
 
         /**

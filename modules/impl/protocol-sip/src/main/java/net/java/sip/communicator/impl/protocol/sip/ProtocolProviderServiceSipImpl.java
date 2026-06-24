@@ -1052,18 +1052,20 @@ public class ProtocolProviderServiceSipImpl
                     catch (TransactionAlreadyExistsException ex)
                     {
                         //let's not scare the user and only log a message
-                        logger.error("Failed to create a new server"
-                            + "transaction for an incoming request\n"
-                            + "(Next message contains the request)"
+                        logger.error("""
+                            Failed to create a new server\
+                            transaction for an incoming request
+                            (Next message contains the request)"""
                             , ex);
                         return;
                     }
                     catch (TransactionUnavailableException ex)
                     {
                         //let's not scare the user and only log a message
-                        logger.error("Failed to create a new server"
-                            + "transaction for an incoming request\n"
-                            + "(Next message contains the request)"
+                        logger.error("""
+                            Failed to create a new server\
+                            transaction for an incoming request
+                            (Next message contains the request)"""
                             , ex);
                             return;
                     }
@@ -1601,8 +1603,8 @@ public class ProtocolProviderServiceSipImpl
             for(ServiceReference<ProtocolProviderService> ref : references)
             {
                 ProtocolProviderService service = context.getService(ref);
-                if(service instanceof ProtocolProviderServiceSipImpl)
-                    instances.add((ProtocolProviderServiceSipImpl) service);
+                if(service instanceof ProtocolProviderServiceSipImpl impl)
+                    instances.add(impl);
             }
 
             return instances;
@@ -1974,8 +1976,8 @@ public class ProtocolProviderServiceSipImpl
              * as they are handling different event packages.
              */
             String eventPackage
-                = (methodProcessor instanceof EventPackageSupport)
-                    ? ((EventPackageSupport) methodProcessor).getEventPackage()
+                = (methodProcessor instanceof EventPackageSupport eps)
+                    ? eps.getEventPackage()
                     : null;
 
             while (processorIter.hasNext())
@@ -1985,10 +1987,10 @@ public class ProtocolProviderServiceSipImpl
                 if (!processor.getClass().equals(methodProcessorClass))
                     continue;
                 if ((eventPackage != null)
-                        && (processor instanceof EventPackageSupport)
+                        && (processor instanceof EventPackageSupport support)
                         && !eventPackage
                                 .equals(
-                                    ((EventPackageSupport) processor)
+                                    support
                                         .getEventPackage()))
                     continue;
 
@@ -2700,12 +2702,12 @@ public class ProtocolProviderServiceSipImpl
             {
                 try
                 {
-                    if(message instanceof RequestEvent)
-                        listener.processMessage((RequestEvent)message);
-                    else if(message instanceof ResponseEvent)
-                        listener.processResponse((ResponseEvent)message, null);
-                    else  if(message instanceof TimeoutEvent)
-                        listener.processTimeout((TimeoutEvent)message, null);
+                    if(message instanceof RequestEvent event2)
+                        listener.processMessage(event2);
+                    else if(message instanceof ResponseEvent event1)
+                        listener.processResponse(event1, null);
+                    else  if(message instanceof TimeoutEvent event)
+                        listener.processTimeout(event, null);
                 }
                 catch(Throwable t)
                 {

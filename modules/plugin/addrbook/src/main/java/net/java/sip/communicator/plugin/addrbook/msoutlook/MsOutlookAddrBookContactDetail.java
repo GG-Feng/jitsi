@@ -58,7 +58,7 @@ public class MsOutlookAddrBookContactDetail
         super(contactDetailValue, category, subCategories);
 
         this.outlookPropId = new Vector<Long>(1, 1);
-        this.outlookPropId.add(new Long(outlookPropId));
+        this.outlookPropId.add(Long.valueOf(outlookPropId));
     }
 
     /**

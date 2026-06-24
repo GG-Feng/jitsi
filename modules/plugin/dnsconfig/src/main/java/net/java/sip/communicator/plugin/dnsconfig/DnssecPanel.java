@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.dnsconfig;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.plaf.basic.*;
@@ -46,6 +47,7 @@ public class DnssecPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final static org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(DnssecPanel.class);
@@ -176,17 +178,17 @@ public class DnssecPanel
                 /**
                  * Serial version UID.
                  */
-                private static final long serialVersionUID = 0L;
+                @Serial private static final long serialVersionUID = 0L;
 
                 @Override
                 protected void setValue(Object value)
                 {
-                    if (value instanceof SecureResolveMode)
+                    if (value instanceof SecureResolveMode mode)
                         setText(R.getI18NString(
                             "net.java.sip.communicator.util.dns."
                             + SecureResolveMode.class.getSimpleName()
                             + "."
-                            + ((SecureResolveMode) value).name()));
+                            + mode.name()));
                     else
                         super.setValue(value);
                 }
@@ -296,7 +298,7 @@ public class DnssecPanel
             /**
              * Serial version UID.
              */
-            private static final long serialVersionUID = 0L;
+            @Serial private static final long serialVersionUID = 0L;
 
             @Override
             public Component getListCellRendererComponent(JList list,

@@ -612,10 +612,10 @@ public class OperationSetDesktopSharingServerSipImpl
 
                     for(ComponentEvent evt : events)
                     {
-                        if(evt instanceof MouseEvent)
-                            processMouseEvent((MouseEvent)evt);
-                        else if(evt instanceof KeyEvent)
-                            processKeyboardEvent((KeyEvent)evt);
+                        if(evt instanceof MouseEvent event1)
+                            processMouseEvent(event1);
+                        else if(evt instanceof KeyEvent event)
+                            processKeyboardEvent(event);
                     }
                 }
             }

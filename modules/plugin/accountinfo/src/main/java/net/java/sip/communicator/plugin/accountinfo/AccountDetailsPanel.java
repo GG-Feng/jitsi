@@ -718,9 +718,9 @@ public class AccountDetailsPanel
             aboutMeArea.setText((String) detail.getDetailValue());
             return;
         }
-        if (detail instanceof BirthDateDetail)
+        if (detail instanceof BirthDateDetail dateDetail)
         {
-            birthDateDetail = (BirthDateDetail) detail;
+            birthDateDetail = dateDetail;
             Calendar calendarDetail = birthDateDetail.getDetailValue();
             DateFormat f = new SimpleDateFormat(
                 Resources.getString("plugin.accountinfo.BDAY_FORMAT"));
@@ -731,23 +731,23 @@ public class AccountDetailsPanel
         JTextField field = detailToTextField.get(detail.getClass());
         if (field != null)
         {
-            if (detail instanceof ImageDetail)
+            if (detail instanceof ImageDetail imageDetail)
             {
                 localIcon.setSelected(true);
-                avatarDetail = (ImageDetail) detail;
+                avatarDetail = imageDetail;
                 byte[] avatarImage = avatarDetail.getBytes();
                 imageWithMenu.setImageIcon(avatarImage);
             }
-            else if (detail instanceof URLDetail)
+            else if (detail instanceof URLDetail lDetail)
             {
-                urlDetail = (URLDetail) detail;
+                urlDetail = lDetail;
                 urlField.setText(urlDetail.getURL().toString());
             }
             else
             {
                 Object obj = detail.getDetailValue();
-                if(obj instanceof String)
-                    field.setText((String) obj);
+                if(obj instanceof String string)
+                    field.setText(string);
                 else if(obj != null)
                     field.setText(obj.toString());
 

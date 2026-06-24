@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.call;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -43,6 +44,7 @@ public class TransferActiveCallsMenu
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -175,9 +177,8 @@ public class TransferActiveCallsMenu
         Component[] components = getComponents();
         for(Component component : components)
         {
-            if(component instanceof Skinnable)
+            if(component instanceof Skinnable skinnableComponent)
             {
-                Skinnable skinnableComponent = (Skinnable) component;
                 skinnableComponent.loadSkin();
             }
         }
@@ -193,6 +194,7 @@ public class TransferActiveCallsMenu
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**

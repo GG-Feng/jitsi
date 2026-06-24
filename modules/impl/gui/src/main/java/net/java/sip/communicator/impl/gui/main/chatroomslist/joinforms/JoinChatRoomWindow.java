@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.chatroomslist.joinforms;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -43,6 +44,7 @@ public class JoinChatRoomWindow
     /**
      * An Eclipse generated serial version ID.
      */
+    @Serial
     private static final long serialVersionUID = -5377426011460074319L;
 
     /**

@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.customcontrols;
 
 import java.awt.*;
+import java.io.Serial;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
 
@@ -31,6 +32,7 @@ import net.java.sip.communicator.plugin.desktoputil.*;
 public class BoxPopupMenu
     extends SIPCommPopupMenu
 {
+    @Serial
     private static final long serialVersionUID = -8488327445916201464L;
 
     private int itemsCount;

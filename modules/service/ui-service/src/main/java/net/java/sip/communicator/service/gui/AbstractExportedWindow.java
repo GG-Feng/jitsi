@@ -36,9 +36,8 @@ public abstract class AbstractExportedWindow<T extends Window>
     {
         Window window = getWindow();
 
-        if (window instanceof Frame)
+        if (window instanceof Frame frame)
         {
-            Frame frame = (Frame) window;
 
             if ((frame.getExtendedState() & Frame.ICONIFIED) == Frame.ICONIFIED)
                 frame.setExtendedState(Frame.NORMAL);
@@ -100,9 +99,8 @@ public abstract class AbstractExportedWindow<T extends Window>
         {
             visible = window.isVisible();
 
-            if (visible && (window instanceof Frame))
+            if (visible && (window instanceof Frame frame))
             {
-                Frame frame = (Frame) window;
 
                 visible
                     = (frame.getExtendedState() & Frame.ICONIFIED)
@@ -120,8 +118,8 @@ public abstract class AbstractExportedWindow<T extends Window>
     {
         Window window = getWindow();
 
-        if (window instanceof Frame)
-            ((Frame) window).setExtendedState(Frame.MAXIMIZED_BOTH);
+        if (window instanceof Frame frame)
+            frame.setExtendedState(Frame.MAXIMIZED_BOTH);
     }
 
     /**
@@ -132,8 +130,8 @@ public abstract class AbstractExportedWindow<T extends Window>
     {
         Window window = getWindow();
 
-        if (window instanceof Frame)
-            ((Frame) window).setExtendedState(Frame.ICONIFIED);
+        if (window instanceof Frame frame)
+            frame.setExtendedState(Frame.ICONIFIED);
     }
 
     /*

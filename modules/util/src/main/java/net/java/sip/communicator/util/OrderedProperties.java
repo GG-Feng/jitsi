@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.util;
 
+import java.io.Serial;
 import java.util.*;
 
 /**
@@ -30,6 +31,7 @@ public class OrderedProperties
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

@@ -626,10 +626,10 @@ public class AccountManager
             Object service
                 = bundleContext.getService(serviceEvent.getServiceReference());
 
-            if (service instanceof ProtocolProviderFactory)
+            if (service instanceof ProtocolProviderFactory factory)
             {
                 protocolProviderFactoryRegistered(
-                    (ProtocolProviderFactory) service);
+                    factory);
             }
             break;
         default:

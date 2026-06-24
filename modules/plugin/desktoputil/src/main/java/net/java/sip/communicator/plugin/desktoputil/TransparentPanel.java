@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
+import java.io.Serial;
 
 /**
  * Provides compatibility with source code written prior to the inception of
@@ -28,6 +29,7 @@ import java.awt.*;
 public class TransparentPanel
     extends org.jitsi.util.swing.TransparentPanel
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     public TransparentPanel()

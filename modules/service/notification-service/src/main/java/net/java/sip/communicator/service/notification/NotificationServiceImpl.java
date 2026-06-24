@@ -147,10 +147,8 @@ class NotificationServiceImpl
         (String eventType, NotificationAction defaultAction)
     {
         // checking for new sound action properties
-        if(defaultAction instanceof SoundNotificationAction)
+        if(defaultAction instanceof SoundNotificationAction soundDefaultAction)
         {
-            SoundNotificationAction soundDefaultAction
-                = (SoundNotificationAction)defaultAction;
             SoundNotificationAction soundAction = (SoundNotificationAction)
                 getEventNotificationAction(eventType, ACTION_SOUND);
 
@@ -1255,10 +1253,8 @@ class NotificationServiceImpl
             configProperties.put(actionTypeNodeName, action.getActionType());
         }
 
-        if(action instanceof SoundNotificationAction)
+        if(action instanceof SoundNotificationAction soundAction)
         {
-            SoundNotificationAction soundAction
-                = (SoundNotificationAction) action;
 
             configProperties.put(
                 actionTypeNodeName + ".soundFileDescriptor",
@@ -1280,10 +1276,8 @@ class NotificationServiceImpl
                 actionTypeNodeName + ".isSoundPCSpeakerEnabled",
                 soundAction.isSoundPCSpeakerEnabled());
         }
-        else if(action instanceof PopupMessageNotificationAction)
+        else if(action instanceof PopupMessageNotificationAction messageAction)
         {
-            PopupMessageNotificationAction messageAction
-                = (PopupMessageNotificationAction) action;
 
             configProperties.put(
                 actionTypeNodeName + ".defaultMessage",
@@ -1295,28 +1289,22 @@ class NotificationServiceImpl
                 actionTypeNodeName + ".groupName",
                 messageAction.getGroupName());
         }
-        else if(action instanceof LogMessageNotificationAction)
+        else if(action instanceof LogMessageNotificationAction logMessageAction)
         {
-            LogMessageNotificationAction logMessageAction
-                = (LogMessageNotificationAction) action;
 
             configProperties.put(
                 actionTypeNodeName + ".logType",
                 logMessageAction.getLogType());
         }
-        else if(action instanceof CommandNotificationAction)
+        else if(action instanceof CommandNotificationAction commandAction)
         {
-            CommandNotificationAction commandAction
-                = (CommandNotificationAction) action;
 
             configProperties.put(
                 actionTypeNodeName + ".commandDescriptor",
                 commandAction.getDescriptor());
         }
-        else if(action instanceof VibrateNotificationAction)
+        else if(action instanceof VibrateNotificationAction vibrateAction)
         {
-            VibrateNotificationAction vibrateAction
-                    = (VibrateNotificationAction) action;
 
             configProperties.put(actionTypeNodeName + ".descriptor",
                                  vibrateAction.getDescriptor());
@@ -1386,8 +1374,8 @@ class NotificationServiceImpl
         {
             for (NotificationHandler handler : soundHandlers)
             {
-                if (handler instanceof SoundNotificationHandler)
-                    ((SoundNotificationHandler) handler).stop(data);
+                if (handler instanceof SoundNotificationHandler notificationHandler)
+                    notificationHandler.stop(data);
             }
         }
 
@@ -1420,10 +1408,10 @@ class NotificationServiceImpl
         {
             for (NotificationHandler handler : soundHandlers)
             {
-                if (handler instanceof SoundNotificationHandler)
+                if (handler instanceof SoundNotificationHandler notificationHandler)
                 {
                     isPlaying
-                        |= ((SoundNotificationHandler) handler).isPlaying(data);
+                        |= notificationHandler.isPlaying(data);
                 }
             }
         }

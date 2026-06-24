@@ -132,8 +132,8 @@ public class CListKeySearchListener implements KeyListener {
             if (selectedIndex != -1) {
                 Object selectedObject = this.contactList.getSelectedValue();
 
-                if (selectedObject instanceof MetaContact) {
-                    String selectedContactName = ((MetaContact) selectedObject)
+                if (selectedObject instanceof MetaContact contact1) {
+                    String selectedContactName = contact1
                             .getDisplayName();
 
                     if (selectedContactName != null) {
@@ -142,9 +142,9 @@ public class CListKeySearchListener implements KeyListener {
                                 .equalsIgnoreCase(keyBuffer.toString());
                     }
                 }
-                else if(selectedObject instanceof ConferenceChatContact) {
+                else if(selectedObject instanceof ConferenceChatContact contact) {
                     String selectedContactName =
-                            ((ConferenceChatContact) selectedObject).getName();
+                            contact.getName();
 
                     if (selectedContactName != null) {
                         selectedSameLetterContact
@@ -183,8 +183,7 @@ public class CListKeySearchListener implements KeyListener {
     public void closeGroup() {
         Object selectedValue = this.contactList.getSelectedValue();
 
-        if (selectedValue instanceof MetaContactGroup) {
-            MetaContactGroup group = (MetaContactGroup) selectedValue;
+        if (selectedValue instanceof MetaContactGroup group) {
 
             ContactListModel model
                 = (ContactListModel)contactList.getModel();
@@ -202,8 +201,7 @@ public class CListKeySearchListener implements KeyListener {
     public void openGroup() {
         Object selectedValue = this.contactList.getSelectedValue();
 
-        if (selectedValue instanceof MetaContactGroup) {
-            MetaContactGroup group = (MetaContactGroup) selectedValue;
+        if (selectedValue instanceof MetaContactGroup group) {
 
             ContactListModel model
                 = (ContactListModel) contactList.getModel();
@@ -221,9 +219,8 @@ public class CListKeySearchListener implements KeyListener {
     {
         Object selectedValue = this.contactList.getSelectedValue();
 
-        if (selectedValue instanceof MetaContactGroup)
+        if (selectedValue instanceof MetaContactGroup group)
         {
-            MetaContactGroup group = (MetaContactGroup) selectedValue;
 
             ContactListModel model
                 = (ContactListModel) contactList.getModel();

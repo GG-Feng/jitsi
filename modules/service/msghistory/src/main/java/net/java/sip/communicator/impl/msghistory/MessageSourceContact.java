@@ -180,9 +180,8 @@ public class MessageSourceContact
      */
     void update(EventObject source)
     {
-        if(source instanceof MessageDeliveredEvent)
+        if(source instanceof MessageDeliveredEvent e)
         {
-            MessageDeliveredEvent e = (MessageDeliveredEvent)source;
 
             this.contact = e.getDestinationContact();
 
@@ -194,9 +193,8 @@ public class MessageSourceContact
             this.messageContent = e.getSourceMessage().getContent();
             this.timestamp = e.getTimestamp();
         }
-        else if(source instanceof MessageReceivedEvent)
+        else if(source instanceof MessageReceivedEvent e)
         {
-            MessageReceivedEvent e = (MessageReceivedEvent)source;
 
             this.contact = e.getSourceContact();
 
@@ -208,10 +206,8 @@ public class MessageSourceContact
             this.messageContent = e.getSourceMessage().getContent();
             this.timestamp = e.getTimestamp();
         }
-        else if(source instanceof ChatRoomMessageDeliveredEvent)
+        else if(source instanceof ChatRoomMessageDeliveredEvent e)
         {
-            ChatRoomMessageDeliveredEvent e
-                = (ChatRoomMessageDeliveredEvent)source;
 
             this.room = e.getSourceChatRoom();
 
@@ -225,10 +221,8 @@ public class MessageSourceContact
             this.messageContent = e.getMessage().getContent();
             this.timestamp = e.getTimestamp();
         }
-        else if(source instanceof ChatRoomMessageReceivedEvent)
+        else if(source instanceof ChatRoomMessageReceivedEvent e)
         {
-            ChatRoomMessageReceivedEvent e
-                = (ChatRoomMessageReceivedEvent)source;
 
             this.room = e.getSourceChatRoom();
 
@@ -267,15 +261,15 @@ public class MessageSourceContact
      */
     void initDetails(EventObject source)
     {
-        if(source instanceof MessageDeliveredEvent)
+        if(source instanceof MessageDeliveredEvent event1)
         {
             initDetails(false,
-                ((MessageDeliveredEvent)source).getDestinationContact());
+                event1.getDestinationContact());
         }
-        else if(source instanceof MessageReceivedEvent)
+        else if(source instanceof MessageReceivedEvent event)
         {
             initDetails(false,
-                ((MessageReceivedEvent)source).getSourceContact());
+                event.getSourceContact());
         }
         else if(source instanceof ChatRoomMessageDeliveredEvent
             || source instanceof ChatRoomMessageReceivedEvent)

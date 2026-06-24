@@ -253,8 +253,8 @@ public class OperationSetMessageWaitingSipImpl
                         Object[] subs = getSubscriptions();
 
                         for(Object s : subs)
-                            if(s instanceof MessageSummarySubscriber)
-                                return (MessageSummarySubscriber)s;
+                            if(s instanceof MessageSummarySubscriber subscriber)
+                                return subscriber;
 
                         // We are returning default subscriber because of early
                         // NOTIFICATION messages and NOTIFICATION messages that

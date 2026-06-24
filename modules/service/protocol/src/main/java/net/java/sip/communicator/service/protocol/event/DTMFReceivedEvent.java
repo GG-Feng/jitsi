@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.protocol.event;
 
+import java.io.Serial;
 import java.util.*;
 
 import org.jitsi.service.neomedia.*;
@@ -33,6 +34,7 @@ public class DTMFReceivedEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

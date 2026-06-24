@@ -99,8 +99,8 @@ public class MessageWindowMenuBar
                          * Apply the opaque property in order to prevent plugin
                          * menus from looking different than the built-in menus.
                          */
-                        if (component instanceof SIPCommMenu)
-                            ((SIPCommMenu) component).setOpaque(false);
+                        if (component instanceof SIPCommMenu menu)
+                            menu.setOpaque(false);
 
                         container.add(component, getComponentIndex(helpMenu));
                     }

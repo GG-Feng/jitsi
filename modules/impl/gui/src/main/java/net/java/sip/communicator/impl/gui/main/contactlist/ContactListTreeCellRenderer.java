@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.contactlist;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -64,6 +65,7 @@ public class ContactListTreeCellRenderer
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -337,10 +339,10 @@ public class ContactListTreeCellRenderer
         {
             public void actionPerformed(ActionEvent e)
             {
-                if (treeNode != null && treeNode instanceof ContactNode)
+                if (treeNode != null && treeNode instanceof ContactNode node)
                 {
                     UIContact contactDescriptor
-                        = ((ContactNode) treeNode).getContactDescriptor();
+                        = node.getContactDescriptor();
 
                     if (contactDescriptor.getDescriptor()
                             instanceof MetaContact)
@@ -418,16 +420,16 @@ public class ContactListTreeCellRenderer
         {
             public void actionPerformed(ActionEvent e)
             {
-                if (treeNode != null && treeNode instanceof ContactNode)
+                if (treeNode != null && treeNode instanceof ContactNode node)
                 {
                     UIContact contactDescriptor
-                        = ((ContactNode) treeNode).getContactDescriptor();
+                        = node.getContactDescriptor();
 
                     // The add contact function has only sense for external
                     // source contacts.
-                    if (contactDescriptor instanceof SourceUIContact)
+                    if (contactDescriptor instanceof SourceUIContact contact)
                     {
-                        addContact((SourceUIContact) contactDescriptor);
+                        addContact(contact);
                     }
                 }
             }
@@ -474,10 +476,10 @@ public class ContactListTreeCellRenderer
         addLabels(1);
 
         // Set background color.
-        if (contactList instanceof TreeContactList)
+        if (contactList instanceof TreeContactList list)
         {
             ContactListFilter filter
-                = ((TreeContactList) contactList).getCurrentFilter();
+                = list.getCurrentFilter();
 
             if (filter != null
                 && filter.equals(TreeContactList.historyFilter)
@@ -498,10 +500,10 @@ public class ContactListTreeCellRenderer
         nameLabel.setText(value.toString());
 
         // Make appropriate adjustments for contact nodes and group nodes.
-        if (value instanceof ContactNode)
+        if (value instanceof ContactNode node1)
         {
             UIContactImpl contact
-                = ((ContactNode) value).getContactDescriptor();
+                = node1.getContactDescriptor();
 
             MUCService mucService;
             if((contact.getDescriptor() instanceof SourceContact)
@@ -525,8 +527,8 @@ public class ContactListTreeCellRenderer
 
             if(statusIcon != null
                 && contactList.isContactActive(contact)
-                && statusIcon instanceof ImageIcon)
-                ((ImageIcon) statusIcon).setImage(msgReceivedImage);
+                && statusIcon instanceof ImageIcon icon)
+                icon.setImage(msgReceivedImage);
             else
                 statusIcon = contact.getStatusIcon();
 
@@ -623,10 +625,10 @@ public class ContactListTreeCellRenderer
                         + BUTTON_HEIGHT;
             }
         }
-        else if (value instanceof GroupNode)
+        else if (value instanceof GroupNode node)
         {
             UIGroupImpl groupItem
-                = ((GroupNode) value).getGroupDescriptor();
+                = node.getGroupDescriptor();
 
             /*
              * FIXME A hard-coded absolute font size is surely not appropriate
@@ -834,10 +836,10 @@ public class ContactListTreeCellRenderer
         Dimension preferredSize = new Dimension();
         int preferredHeight;
 
-        if (treeNode instanceof ContactNode)
+        if (treeNode instanceof ContactNode node1)
         {
             UIContact contact
-                = ((ContactNode) treeNode).getContactDescriptor();
+                = node1.getContactDescriptor();
 
             preferredHeight = contact.getPreferredHeight();
 
@@ -868,10 +870,10 @@ public class ContactListTreeCellRenderer
                     preferredSize.height = 35;
             }
         }
-        else if (treeNode instanceof GroupNode)
+        else if (treeNode instanceof GroupNode node)
         {
             UIGroup group
-                = ((GroupNode) treeNode).getGroupDescriptor();
+                = node.getGroupDescriptor();
 
             preferredHeight = group.getPreferredHeight();
 
@@ -1731,9 +1733,8 @@ public class ContactListTreeCellRenderer
             {
                 GenericDetail d = details.next();
 
-                if(d instanceof URLDetail)
+                if(d instanceof URLDetail webd)
                 {
-                    final URLDetail webd = (URLDetail)d;
                     if(webd.getDetailValue() != null)
                     {
                         SwingUtilities.invokeLater(new Runnable()
@@ -1797,9 +1798,8 @@ public class ContactListTreeCellRenderer
             while(iter.hasNext())
             {
                 GenericDetail d = iter.next();
-                if(d instanceof URLDetail)
+                if(d instanceof URLDetail webd)
                 {
-                    final URLDetail webd = (URLDetail)d;
                     if(webd.getDetailValue() != null)
                     {
                         res.add(webd);
@@ -1835,10 +1835,10 @@ public class ContactListTreeCellRenderer
     private static void openURL(
         TreeContactList treeContactList, TreeNode treeNode, JButton button)
     {
-        if (treeNode != null && treeNode instanceof ContactNode)
+        if (treeNode != null && treeNode instanceof ContactNode node)
         {
             UIContact contactDescriptor
-                = ((ContactNode) treeNode).getContactDescriptor();
+                = node.getContactDescriptor();
 
             List<String> urlDetails = null;
 
@@ -1992,11 +1992,10 @@ public class ContactListTreeCellRenderer
             {
                 GenericDetail d = details.next();
 
-                if(d instanceof PhoneNumberDetail &&
+                if(d instanceof PhoneNumberDetail pnd &&
                     !(d instanceof PagerDetail) &&
                     !(d instanceof FaxDetail))
                 {
-                    final PhoneNumberDetail pnd = (PhoneNumberDetail)d;
                     if(pnd.getNumber() != null &&
                         pnd.getNumber().length() > 0)
                     {
@@ -2112,8 +2111,8 @@ public class ContactListTreeCellRenderer
          * initButtonsPanel and initContactActionButtons functions. If not
          * correctly calculated problems may occur when clicking buttons!
          */
-        if (treeNode instanceof ContactNode
-                && !(((ContactNode) treeNode).getContactDescriptor() instanceof
+        if (treeNode instanceof ContactNode node
+                && !(node.getContactDescriptor() instanceof
                         ShowMoreContact))
         {
             setBorder(

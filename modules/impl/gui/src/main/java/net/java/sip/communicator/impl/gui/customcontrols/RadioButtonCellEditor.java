@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.customcontrols;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -26,6 +27,7 @@ public class RadioButtonCellEditor
     extends DefaultCellEditor
     implements ItemListener
 {
+    @Serial
     private static final long serialVersionUID = 1L;
     private JRadioButton button;
 

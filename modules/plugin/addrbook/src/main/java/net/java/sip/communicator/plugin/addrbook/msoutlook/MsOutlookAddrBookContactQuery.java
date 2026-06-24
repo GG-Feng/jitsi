@@ -896,9 +896,9 @@ public class MsOutlookAddrBookContactQuery
         long objType = 0;
         if(props != null
                 && props[PR_OBJECT_TYPE] != null
-                && props[PR_OBJECT_TYPE] instanceof Long)
+                && props[PR_OBJECT_TYPE] instanceof Long long1)
         {
-            objType = ((Long) props[PR_OBJECT_TYPE]).longValue();
+            objType = long1.longValue();
         }
         else
         {
@@ -924,8 +924,8 @@ public class MsOutlookAddrBookContactQuery
         for(int i = 0; i < props.length; ++i)
         {
             prop = props[i];
-            if ((prop instanceof String)
-                    && matches(propIndex, (String) prop)
+            if ((prop instanceof String string)
+                    && matches(propIndex, string)
                     && i != PR_ORIGINAL_ENTRYID)
             {
                 matches = true;
@@ -964,8 +964,8 @@ public class MsOutlookAddrBookContactQuery
                                     0);
                         Object image = images[0];
 
-                        if (image instanceof byte[])
-                            sourceContact.setImage((byte[]) image);
+                        if (image instanceof byte[] bytes)
+                            sourceContact.setImage(bytes);
                     }
                     catch (MsOutlookMAPIHResultException ex)
                     {
@@ -1024,9 +1024,8 @@ public class MsOutlookAddrBookContactQuery
             int property = CONTACT_DETAIL_PROP_INDEXES[i];
             Object value = values[property];
 
-            if (value instanceof String)
+            if (value instanceof String stringValue)
             {
-                String stringValue = (String) value;
 
                 if (stringValue.length() != 0)
                 {
@@ -1127,10 +1126,10 @@ public class MsOutlookAddrBookContactQuery
         SourceContact sourceContact = findSourceContactByID(id, maxLevel);
 
         if(sourceContact != null
-                && sourceContact instanceof MsOutlookAddrBookSourceContact)
+                && sourceContact instanceof MsOutlookAddrBookSourceContact contact)
         {
             // updated
-            ((MsOutlookAddrBookSourceContact) sourceContact).updated();
+            contact.updated();
             fireContactChanged(sourceContact);
         }
         else
@@ -1263,9 +1262,9 @@ public class MsOutlookAddrBookContactQuery
         {
             for(int i = 0; i < values.length; ++i)
             {
-                if(values[i] instanceof String)
+                if(values[i] instanceof String string)
                 {
-                    displayName = (String) values[i];
+                    displayName = string;
                     if ((displayName != null) && (displayName.length() != 0))
                         return displayName;
                 }
@@ -1304,8 +1303,8 @@ public class MsOutlookAddrBookContactQuery
             {
                 for(SourceContact sc : sourceContacts)
                 {
-                    if(sc instanceof MsOutlookAddrBookSourceContact
-                        && ((MsOutlookAddrBookSourceContact) sc)
+                    if(sc instanceof MsOutlookAddrBookSourceContact contact
+                        && contact
                                 .match(id, level))
                     {
                         return sc;

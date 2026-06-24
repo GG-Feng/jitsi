@@ -46,6 +46,7 @@ public class CertConfigEntryDialog
     // ------------------------------------------------------------------------
     // Fields and services
     // ------------------------------------------------------------------------
+    @Serial
     private static final long serialVersionUID = 8361336563239745007L;
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(CertConfigEntryDialog.class);
     private ResourceManagementService R = CertConfigActivator.R;

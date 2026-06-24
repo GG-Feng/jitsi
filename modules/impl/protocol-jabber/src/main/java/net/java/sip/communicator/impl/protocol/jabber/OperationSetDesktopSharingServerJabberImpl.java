@@ -282,8 +282,9 @@ public class OperationSetDesktopSharingServerJabberImpl
         if (parentProvider.getConnection() == null)
         {
             throw new OperationFailedException(
-                    "Failed to create OutgoingJingleSession.\n"
-                    + "we don't have a valid XMPPConnection."
+                    """
+                    Failed to create OutgoingJingleSession.
+                    we don't have a valid XMPPConnection."""
                     , OperationFailedException.INTERNAL_ERROR);
         }
 
@@ -420,13 +421,13 @@ public class OperationSetDesktopSharingServerJabberImpl
             return;
         }
 
-        if(event instanceof KeyEvent)
+        if(event instanceof KeyEvent keyEvent)
         {
-            processKeyboardEvent((KeyEvent)event);
+            processKeyboardEvent(keyEvent);
         }
-        else if(event instanceof MouseEvent)
+        else if(event instanceof MouseEvent mouseEvent)
         {
-            processMouseEvent((MouseEvent)event);
+            processMouseEvent(mouseEvent);
         }
     }
 

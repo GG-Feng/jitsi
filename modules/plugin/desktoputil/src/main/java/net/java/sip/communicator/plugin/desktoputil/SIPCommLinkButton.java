@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
+import java.io.Serial;
 import java.net.*;
 
 import javax.swing.*;
@@ -30,6 +31,7 @@ import net.java.sip.communicator.plugin.desktoputil.plaf.*;
 public class SIPCommLinkButton
     extends JButton
 {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

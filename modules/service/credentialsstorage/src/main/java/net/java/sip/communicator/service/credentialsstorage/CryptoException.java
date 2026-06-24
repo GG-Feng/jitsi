@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.service.credentialsstorage;
 
+import java.io.Serial;
+
 /**
  * Exception thrown by the Crypto encrypt/decrypt interface methods.
  *
@@ -28,6 +30,7 @@ public class CryptoException
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = -5424208764356198091L;
 
     /**

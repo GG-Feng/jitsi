@@ -53,6 +53,7 @@ public class LanguageMenuBar
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     // parallel maps containing cached instances of country flags
@@ -406,6 +407,7 @@ public class LanguageMenuBar
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         Image image = Resources.getImage("service.gui.icons.DOWN_ARROW_ICON")
@@ -632,6 +634,7 @@ public class LanguageMenuBar
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         @Override

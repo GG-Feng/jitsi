@@ -68,9 +68,9 @@ public class MessageSourceContactQuery
         for(SourceContact msc : getQueryResults())
         {
             if(srcObj.equals(msc)
-                && msc instanceof MessageSourceContact)
+                && msc instanceof MessageSourceContact contact)
             {
-                ((MessageSourceContact)msc).initDetails(eventObj);
+                contact.initDetails(eventObj);
 
                 break;
             }
@@ -90,9 +90,9 @@ public class MessageSourceContactQuery
         for(SourceContact msc : getQueryResults())
         {
             if(srcObj.equals(msc)
-                && msc instanceof MessageSourceContact)
+                && msc instanceof MessageSourceContact sourceContact)
             {
-                ((MessageSourceContact)msc).initDetails(false, contact);
+                sourceContact.initDetails(false, contact);
 
                 break;
             }
@@ -116,9 +116,9 @@ public class MessageSourceContactQuery
         for(SourceContact msc : getQueryResults())
         {
             if(srcObj.equals(msc)
-                && msc instanceof MessageSourceContact)
+                && msc instanceof MessageSourceContact contact)
             {
-                ((MessageSourceContact)msc).update(eventObject);
+                contact.update(eventObject);
 
                 super.fireContactChanged(msc);
 
@@ -171,9 +171,9 @@ public class MessageSourceContactQuery
         for(SourceContact msc : getQueryResults())
         {
             if(srcObj.equals(msc)
-                && msc instanceof MessageSourceContact)
+                && msc instanceof MessageSourceContact contact)
             {
-                ((MessageSourceContact)msc).setStatus(status);
+                contact.setStatus(status);
 
                 super.fireContactChanged(msc);
 
@@ -200,9 +200,9 @@ public class MessageSourceContactQuery
         for(SourceContact msc : getQueryResults())
         {
             if(srcObj.equals(msc)
-                && msc instanceof MessageSourceContact)
+                && msc instanceof MessageSourceContact contact)
             {
-                ((MessageSourceContact)msc).setDisplayName(newName);
+                contact.setDisplayName(newName);
 
                 super.fireContactChanged(msc);
 

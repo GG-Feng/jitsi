@@ -129,7 +129,7 @@ public class SIPCommNotificationsButton
         this.setVerticalTextPosition(SwingConstants.TOP);
 
         Image iconImage = ImageLoader.getImage(notificationImage,
-            new Integer(count).toString(), this);
+            Integer.valueOf(count).toString(), this);
 
         if (isDefaultViewVisible())
         {

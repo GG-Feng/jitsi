@@ -87,8 +87,8 @@ public class UIShortcut
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
 
             logger.info("Failed to execute contactlist action", t);
         }
@@ -112,10 +112,10 @@ public class UIShortcut
                     window.bringToFront();
                     window.setVisible(true);
 
-                    if(window instanceof Window)
+                    if(window instanceof Window window1)
                     {
-                        ((Window)window).setAlwaysOnTop(true);
-                        ((Window)window).setAlwaysOnTop(false);
+                        window1.setAlwaysOnTop(true);
+                        window1.setAlwaysOnTop(false);
                     }
                 }
                 else

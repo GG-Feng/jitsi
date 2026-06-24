@@ -147,10 +147,10 @@ public class PresenceFilter
     {
         Object descriptor = uiContact.getDescriptor();
 
-        if (descriptor instanceof MetaContact)
-            return isMatching((MetaContact) descriptor);
-        else if (descriptor instanceof SourceContact)
-            return isMatching((SourceContact)descriptor);
+        if (descriptor instanceof MetaContact contact1)
+            return isMatching(contact1);
+        else if (descriptor instanceof SourceContact contact)
+            return isMatching(contact);
         else
             return false;
     }
@@ -166,8 +166,8 @@ public class PresenceFilter
     {
         Object descriptor = uiGroup.getDescriptor();
 
-        if (descriptor instanceof MetaContactGroup)
-            return isMatching((MetaContactGroup) descriptor);
+        if (descriptor instanceof MetaContactGroup group)
+            return isMatching(group);
         else
             return false;
     }

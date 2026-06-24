@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.call.conference;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -46,6 +47,7 @@ public class ConferenceInviteDialog
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -208,7 +210,7 @@ public class ConferenceInviteDialog
 
         this.accountSelectorBox.setRenderer(new DefaultListCellRenderer()
         {
-            private static final long serialVersionUID = 0L;
+            @Serial private static final long serialVersionUID = 0L;
 
             @Override
             public Component getListCellRendererComponent(JList list,
@@ -377,9 +379,9 @@ public class ConferenceInviteDialog
             ContactSourceService contactSource
                 = sourcesIter.next().getContactSourceService();
 
-            if (contactSource instanceof ProtocolAwareContactSourceService)
+            if (contactSource instanceof ProtocolAwareContactSourceService service)
             {
-                ((ProtocolAwareContactSourceService) contactSource)
+                service
                     .setPreferredProtocolProvider(
                         OperationSetBasicTelephony.class, protocolProvider);
             }

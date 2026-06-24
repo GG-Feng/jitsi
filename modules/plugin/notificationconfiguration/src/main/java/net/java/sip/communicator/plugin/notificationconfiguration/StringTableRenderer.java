@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.notificationconfiguration;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.table.*;
@@ -32,6 +33,7 @@ class StringTableRenderer
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -61,9 +63,8 @@ class StringTableRenderer
             int row,
             int column)
     {
-        if (value instanceof NotificationEntry)
+        if (value instanceof NotificationEntry entry)
         {
-            NotificationEntry entry = (NotificationEntry) value;
 
             setForeground(entry.getEnabled() ? Color.BLACK : Color.GRAY);
             setHorizontalAlignment(SwingConstants.LEFT);
@@ -71,9 +72,8 @@ class StringTableRenderer
             setText(Resources.getString("plugin.notificationconfig.event."
                 + entry.getEvent()));
         }
-        else if (value instanceof String)
+        else if (value instanceof String stringValue)
         {
-            String stringValue = (String) value;
 
             if(stringValue.equals(NotificationsTable.ENABLED))
             {

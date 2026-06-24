@@ -103,7 +103,7 @@ public class StatusSelector
 
             String text = status.getStatusName();
 
-            if (menu instanceof Container)
+            if (menu instanceof Container container)
             {
                 JCheckBoxMenuItem item = new JCheckBoxMenuItem(text);
 
@@ -113,7 +113,7 @@ public class StatusSelector
 
                 item.addActionListener(this);
 
-                ((Container) menu).add(item);
+                container.add(item);
             }
             else
             {
@@ -134,8 +134,8 @@ public class StatusSelector
 
     private void addSeparator()
     {
-        if (menu instanceof JMenu)
-            ((JMenu) menu).addSeparator();
+        if (menu instanceof JMenu jMenu)
+            jMenu.addSeparator();
         else
             ((Menu) menu).addSeparator();
     }
@@ -154,8 +154,8 @@ public class StatusSelector
     {
         Object source = evt.getSource();
         String menuItemText;
-        if (source instanceof AbstractButton)
-            menuItemText = ((AbstractButton) source).getText();
+        if (source instanceof AbstractButton button)
+            menuItemText = button.getText();
         else
             menuItemText = ((MenuItem) source).getLabel();
 
@@ -198,32 +198,30 @@ public class StatusSelector
                         + presenceStatusName);
         }
 
-        if (menu instanceof AbstractButton)
+        if (menu instanceof AbstractButton button)
         {
             byte[] bytes = presenceStatus.getStatusIcon();
 
             if (bytes != null)
-                ((AbstractButton) menu).setIcon(new ImageIcon());
+                button.setIcon(new ImageIcon());
         }
 
-        if(menu instanceof Menu)
+        if(menu instanceof Menu theMenu)
         {
-            Menu theMenu = (Menu) menu;
 
             for(int i = 0, count = theMenu.getItemCount(); i < count; i++)
             {
                 MenuItem item = theMenu.getItem(i);
 
-                if(item instanceof CheckboxMenuItem)
+                if(item instanceof CheckboxMenuItem menuItem)
                 {
-                    ((CheckboxMenuItem) item).setState(
+                    menuItem.setState(
                             item.getLabel().equals(presenceStatusName));
                 }
             }
         }
-        else if(menu instanceof JMenu)
+        else if(menu instanceof JMenu theMenu)
         {
-            JMenu theMenu = (JMenu) menu;
 
             for(int i = 0, count = theMenu.getItemCount(); i < count; i++)
             {
@@ -244,16 +242,16 @@ public class StatusSelector
         Object sourceItem = e.getSource();
         if(e.getStateChange() == ItemEvent.SELECTED)
         {
-            if(sourceItem instanceof CheckboxMenuItem)
+            if(sourceItem instanceof CheckboxMenuItem item)
             {
-                changeStatus(((CheckboxMenuItem)sourceItem).getLabel());
+                changeStatus(item.getLabel());
             }
         }
         else if(e.getStateChange() == ItemEvent.DESELECTED)
         {
-            if(sourceItem instanceof CheckboxMenuItem)
+            if(sourceItem instanceof CheckboxMenuItem item1)
             {
-                ((CheckboxMenuItem)sourceItem).setState(true);
+                item1.setState(true);
             }
         }
     }

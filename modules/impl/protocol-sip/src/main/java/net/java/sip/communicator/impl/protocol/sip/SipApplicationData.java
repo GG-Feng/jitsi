@@ -88,12 +88,12 @@ public class SipApplicationData
         if (appData == null)
         {
             appData = new SipApplicationData();
-            if (container instanceof SIPMessage)
-                ((SIPMessage) container).setApplicationData(appData);
-            else if (container instanceof Transaction)
-                ((Transaction) container).setApplicationData(appData);
-            else if (container instanceof Dialog)
-                ((Dialog) container).setApplicationData(appData);
+            if (container instanceof SIPMessage message)
+                message.setApplicationData(appData);
+            else if (container instanceof Transaction transaction)
+                transaction.setApplicationData(appData);
+            else if (container instanceof Dialog dialog)
+                dialog.setApplicationData(appData);
             else
                 logger.error("container should be of type " +
                         "SIPMessage, Transaction or Dialog");
@@ -165,12 +165,12 @@ public class SipApplicationData
     private static SipApplicationData getSipApplicationData(Object container)
     {
         Object appData;
-        if (container instanceof SIPMessage)
-            appData = ((SIPMessage) container).getApplicationData();
-        else if (container instanceof Transaction)
-            appData = ((Transaction) container).getApplicationData();
-        else if (container instanceof Dialog)
-            appData = ((Dialog) container).getApplicationData();
+        if (container instanceof SIPMessage message)
+            appData = message.getApplicationData();
+        else if (container instanceof Transaction transaction)
+            appData = transaction.getApplicationData();
+        else if (container instanceof Dialog dialog)
+            appData = dialog.getApplicationData();
         else
         {
             logger.error("container should be of type " +
@@ -180,8 +180,8 @@ public class SipApplicationData
 
         if (appData == null)
             return null;
-        if (appData instanceof SipApplicationData)
-            return (SipApplicationData) appData;
+        if (appData instanceof SipApplicationData data)
+            return data;
 
         logger.error("application data should be of type " +
                 "SipApplicationData");

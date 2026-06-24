@@ -194,8 +194,8 @@ public abstract class AbstractProtocolProviderService
                  *
                  * Of course, death cannot be ignored.
                  */
-                if (throwable instanceof ThreadDeath)
-                    throw (ThreadDeath) throwable;
+                if (throwable instanceof ThreadDeath death)
+                    throw death;
                 logger.error(
                     "An error occurred while executing "
                         + "RegistrationStateChangeListener"

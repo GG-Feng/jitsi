@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -38,6 +39,7 @@ public class AuthenticationWindow
     implements ActionListener,
                AuthenticationWindowService.AuthenticationWindow
 {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
@@ -269,10 +271,10 @@ public class AuthenticationWindow
 
         if (userName != null)
         {
-            if (uinValue instanceof JLabel)
-               ((JLabel) uinValue).setText(userName);
-            else if (uinValue instanceof JTextField)
-                ((JTextField) uinValue).setText(userName);
+            if (uinValue instanceof JLabel label)
+               label.setText(userName);
+            else if (uinValue instanceof JTextField field)
+                field.setText(userName);
         }
 
         if (password != null)
@@ -578,10 +580,10 @@ public class AuthenticationWindow
 
         if ("ok".equals(buttonName))
         {
-            if(uinValue instanceof JLabel)
-                userName = ((JLabel) uinValue).getText();
-            else if(uinValue instanceof JTextField)
-                userName = ((JTextField) uinValue).getText();
+            if(uinValue instanceof JLabel label)
+                userName = label.getText();
+            else if(uinValue instanceof JTextField field)
+                userName = field.getText();
 
             password = passwdField.getPassword();
             isRememberPassword = rememberPassCheckBox.isSelected();
@@ -657,8 +659,8 @@ public class AuthenticationWindow
                 {
                     removeWindowFocusListener(this);
 
-                    if (uinValue instanceof JTextField &&
-                        "".equals(((JTextField) uinValue).getText()))
+                    if (uinValue instanceof JTextField field &&
+                        "".equals(field.getText()))
                     {
                         uinValue.requestFocusInWindow();
                     }

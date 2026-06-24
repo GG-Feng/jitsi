@@ -190,13 +190,13 @@ public class ContactListModel
      */
     public int indexOf(Object o)
     {
-        if (o instanceof MetaContact)
+        if (o instanceof MetaContact contact)
         {
-            return this.indexOf((MetaContact) o);
+            return this.indexOf(contact);
         }
-        else if (o instanceof MetaContactGroup)
+        else if (o instanceof MetaContactGroup group)
         {
-            return this.indexOf((MetaContactGroup) o);
+            return this.indexOf(group);
         }
         else
         {

@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.service.protocol;
 
+import java.io.Serial;
+
 import net.java.sip.communicator.util.*;
 
 /**
@@ -37,6 +39,7 @@ public class OperationFailedException
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

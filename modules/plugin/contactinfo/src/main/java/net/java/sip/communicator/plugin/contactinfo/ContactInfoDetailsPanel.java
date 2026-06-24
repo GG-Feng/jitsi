@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.contactinfo;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.text.*;
 import java.util.*;
 import java.util.regex.*;
@@ -56,6 +57,7 @@ public class ContactInfoDetailsPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -496,10 +498,10 @@ public class ContactInfoDetailsPanel
                 Object value = detail.getDetailValue();
                 String valueStr = "";
 
-                if(value instanceof Locale)
-                    valueStr = ((Locale) value).getDisplayName().trim();
-                else if(value instanceof String)
-                    valueStr = (String)value;
+                if(value instanceof Locale locale)
+                    valueStr = locale.getDisplayName().trim();
+                else if(value instanceof String string)
+                    valueStr = string;
 
                 detailValueArea.setText(valueStr);
             }
@@ -604,6 +606,7 @@ public class ContactInfoDetailsPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**

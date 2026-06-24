@@ -17,10 +17,13 @@
  */
 package net.java.sip.communicator.plugin.desktoputil;
 
+import java.io.Serial;
+
 import javax.swing.*;
 
 import net.java.sip.communicator.plugin.desktoputil.plaf.*;
 import net.java.sip.communicator.util.skin.*;
+
 /**
  * The SIPCommMenuBar is a <tt>JMenuBar</tt> without border decoration that can
  * be used as a container for other components, like selector boxes that won't
@@ -36,6 +39,7 @@ public class SIPCommMenuBar
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

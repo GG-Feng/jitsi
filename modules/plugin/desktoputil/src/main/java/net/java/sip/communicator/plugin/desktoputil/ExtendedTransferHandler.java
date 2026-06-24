@@ -50,6 +50,7 @@ public class ExtendedTransferHandler
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -106,9 +107,8 @@ public class ExtendedTransferHandler
             }
             else if (flavor[i].equals(DataFlavor.stringFlavor))
             {
-                if (comp instanceof JTextComponent)
+                if (comp instanceof JTextComponent c)
                 {
-                    JTextComponent c = (JTextComponent) comp;
 
                     if (c.isEditable() && c.isEnabled())
                     {
@@ -166,9 +166,8 @@ public class ExtendedTransferHandler
                                   int action)
         throws IllegalStateException
     {
-        if (comp instanceof JTextComponent)
+        if (comp instanceof JTextComponent textComponent)
         {
-            JTextComponent textComponent = (JTextComponent)comp;
             int startIndex = textComponent.getSelectionStart();
             int endIndex = textComponent.getSelectionEnd();
             try
@@ -215,9 +214,8 @@ public class ExtendedTransferHandler
             int selectionLength = endIndex - startIndex;
             try
             {
-                if (textComponent instanceof JTextPane)
+                if (textComponent instanceof JTextPane textPaneComponent)
                 {
-                    JTextPane textPaneComponent = (JTextPane)textComponent;
 
                     StringWriter stringWriter = new StringWriter();
                     textPaneComponent.getEditorKit().write(stringWriter,
@@ -438,6 +436,7 @@ public class ExtendedTransferHandler
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         SwingDragGestureRecognizer(DragGestureListener dgl)
@@ -539,9 +538,9 @@ public class ExtendedTransferHandler
 
                     if (icn != null)
                     {
-                        if (icn instanceof ImageIcon)
+                        if (icn instanceof ImageIcon icon)
                         {
-                            img = ((ImageIcon) icn).getImage();
+                            img = icon.getImage();
                         }
                         else
                         {

@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.protocol.sip.xcap.model;
 
+import java.io.Serial;
+
 /**
  * Exceptions of this class get thrown whenever an error occurs while operating
  * with XCAP server.
@@ -28,6 +30,7 @@ public class ParsingException extends Exception
     /**
      * Serial versionUID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

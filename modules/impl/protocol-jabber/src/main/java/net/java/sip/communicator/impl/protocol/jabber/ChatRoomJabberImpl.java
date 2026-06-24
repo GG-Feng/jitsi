@@ -279,9 +279,8 @@ public class ChatRoomJabberImpl
                     lobbyExtension = packet.getExtensionElement("lobbyroom", "jabber:client");
                 }
 
-                if (lobbyExtension instanceof StandardExtensionElement)
+                if (lobbyExtension instanceof StandardExtensionElement lobbyStandardExtension)
                 {
-                    StandardExtensionElement lobbyStandardExtension = (StandardExtensionElement) lobbyExtension;
 
                     String lobbyJidString = lobbyStandardExtension.getText();
 
@@ -2070,20 +2069,20 @@ public class ChatRoomJabberImpl
         {
             try
             {
-                if (evt instanceof ChatRoomMessageDeliveredEvent)
+                if (evt instanceof ChatRoomMessageDeliveredEvent event2)
                 {
                     listener.messageDelivered(
-                        (ChatRoomMessageDeliveredEvent)evt);
+                        event2);
                 }
-                else if (evt instanceof ChatRoomMessageReceivedEvent)
+                else if (evt instanceof ChatRoomMessageReceivedEvent event1)
                 {
                     listener.messageReceived(
-                        (ChatRoomMessageReceivedEvent)evt);
+                        event1);
                 }
-                else if (evt instanceof ChatRoomMessageDeliveryFailedEvent)
+                else if (evt instanceof ChatRoomMessageDeliveryFailedEvent event)
                 {
                     listener.messageDeliveryFailed(
-                        (ChatRoomMessageDeliveryFailedEvent)evt);
+                        event);
                 }
             } catch (Throwable e)
             {
@@ -2867,15 +2866,15 @@ public class ChatRoomJabberImpl
 
         for (ChatRoomPropertyChangeListener listener : listeners)
         {
-            if (evt instanceof ChatRoomPropertyChangeEvent)
+            if (evt instanceof ChatRoomPropertyChangeEvent event1)
             {
                 listener.chatRoomPropertyChanged(
-                    (ChatRoomPropertyChangeEvent) evt);
+                    event1);
             }
-            else if (evt instanceof ChatRoomPropertyChangeFailedEvent)
+            else if (evt instanceof ChatRoomPropertyChangeFailedEvent event)
             {
                 listener.chatRoomPropertyChangeFailed(
-                    (ChatRoomPropertyChangeFailedEvent) evt);
+                    event);
             }
         }
     }

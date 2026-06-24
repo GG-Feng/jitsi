@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.advancedconfig;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -42,6 +43,7 @@ public class AdvancedConfigurationPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -273,6 +275,7 @@ public class AdvancedConfigurationPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private boolean isSelected = false;

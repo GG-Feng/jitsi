@@ -55,6 +55,7 @@ public class OTRv3OutgoingSessionSwitcher
 
     private final PluginComponentFactory parentFactory;
 
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final SelectorMenu menu = new SelectorMenu();
@@ -81,6 +82,7 @@ public class OTRv3OutgoingSessionSwitcher
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         Image image = OtrActivator.resourceService.getImage(

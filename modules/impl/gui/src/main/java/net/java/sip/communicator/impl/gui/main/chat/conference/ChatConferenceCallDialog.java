@@ -130,8 +130,8 @@ public class ChatConferenceCallDialog
         
         this.chatPanel = chatPanel;
         Object o = chatPanel.getChatSession().getDescriptor();
-        if (o instanceof ChatRoomWrapper)
-            chatRoom = ((ChatRoomWrapper)o).getChatRoom();
+        if (o instanceof ChatRoomWrapper wrapper)
+            chatRoom = wrapper.getChatRoom();
 
         initButtons();
         

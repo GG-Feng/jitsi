@@ -358,8 +358,8 @@ public class SoundNotificationHandlerImpl
             }
             catch (Throwable t)
             {
-                if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
+                if (t instanceof ThreadDeath death)
+                    throw death;
                 else
                     return false;
             }

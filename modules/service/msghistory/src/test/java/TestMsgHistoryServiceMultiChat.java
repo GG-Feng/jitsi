@@ -17,6 +17,7 @@
  */
 
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 import junit.framework.*;
 import net.java.sip.communicator.impl.protocol.mock.*;
@@ -191,11 +192,11 @@ public class TestMsgHistoryServiceMultiChat
 
         messagesToSend = new Message[]
             {
-                mockBImOpSet.createMessage("test message word1-" + Math.random()),
-                mockBImOpSet.createMessage("test message word2" + Math.random()),
-                mockBImOpSet.createMessage("test message word3" + Math.random()),
-                mockBImOpSet.createMessage("test message word4" + Math.random()),
-                mockBImOpSet.createMessage("test message word5" + Math.random()),
+                mockBImOpSet.createMessage("test message word1-" + ThreadLocalRandom.current().nextDouble()),
+                mockBImOpSet.createMessage("test message word2" + ThreadLocalRandom.current().nextDouble()),
+                mockBImOpSet.createMessage("test message word3" + ThreadLocalRandom.current().nextDouble()),
+                mockBImOpSet.createMessage("test message word4" + ThreadLocalRandom.current().nextDouble()),
+                mockBImOpSet.createMessage("test message word5" + ThreadLocalRandom.current().nextDouble()),
                 mockBImOpSet.createMessage("Hello \u0002World\u0002!"),
                 mockBImOpSet.createMessage("less than < this, greater than > and an ampersand &")
             };
@@ -440,13 +441,13 @@ public class TestMsgHistoryServiceMultiChat
 
         for (EventObject item : rs)
         {
-            if(item instanceof MessageDeliveredEvent)
+            if(item instanceof MessageDeliveredEvent event1)
                 result.add(
-                        ((MessageDeliveredEvent)item)
+                        event1
                             .getSourceMessage().getContent());
-            else if(item instanceof MessageReceivedEvent)
+            else if(item instanceof MessageReceivedEvent event)
                 result.add(
-                        ((MessageReceivedEvent)item)
+                        event
                             .getSourceMessage().getContent());
         }
 
@@ -459,12 +460,12 @@ public class TestMsgHistoryServiceMultiChat
 
         for (EventObject item : rs)
         {
-            if(item instanceof ChatRoomMessageDeliveredEvent)
-                result.add(((ChatRoomMessageDeliveredEvent)item).
+            if(item instanceof ChatRoomMessageDeliveredEvent event1)
+                result.add(event1.
                     getMessage().getContent());
             else
-                if(item instanceof ChatRoomMessageReceivedEvent)
-                    result.add(((ChatRoomMessageReceivedEvent)item).
+                if(item instanceof ChatRoomMessageReceivedEvent event)
+                    result.add(event.
                         getMessage().getContent());
         }
 

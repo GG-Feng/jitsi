@@ -128,8 +128,8 @@ public class SecurityConfigurationPanel
 
         case ServiceEvent.UNREGISTERING:
             formComponent = cfgForm.getForm();
-            if (formComponent instanceof Component)
-                remove((Component) formComponent);
+            if (formComponent instanceof Component component)
+                remove(component);
             break;
         }
     }

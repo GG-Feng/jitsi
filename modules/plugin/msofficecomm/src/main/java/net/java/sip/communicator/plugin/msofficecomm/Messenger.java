@@ -608,9 +608,8 @@ public class Messenger
     {
         Object service = bundleContext.getService(event.getServiceReference());
 
-        if (service instanceof ProtocolProviderService)
+        if (service instanceof ProtocolProviderService pps)
         {
-            ProtocolProviderService pps = (ProtocolProviderService) service;
             /*
              * The Messenger class implements an integration of Jitsi presence
              * into Microsoft Office so the only accounts of interest to it are
@@ -1459,8 +1458,8 @@ public class Messenger
                          * Additionally, the native counterpart will swallow any
                          * Java exception anyway.
                          */
-                        if (t instanceof ThreadDeath)
-                            throw (ThreadDeath) t;
+                        if (t instanceof ThreadDeath death)
+                            throw death;
                         else
                             t.printStackTrace(System.err);
                     }

@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.contactlist;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.List;
 
 import javax.swing.*;
@@ -48,6 +49,7 @@ public class SourceContactRightButtonMenu
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -281,9 +283,9 @@ public class SourceContactRightButtonMenu
         sendMessageItem.setIcon(new ImageIcon(
             ImageLoader.getImage(ImageLoader.SEND_MESSAGE_16x16_ICON)));
 
-        if(addContactComponent instanceof JMenuItem)
+        if(addContactComponent instanceof JMenuItem item)
         {
-            ((JMenuItem) addContactComponent).setIcon(new ImageIcon(ImageLoader
+            item.setIcon(new ImageIcon(ImageLoader
                         .getImage(ImageLoader.ADD_CONTACT_16x16_ICON)));
         }
     }

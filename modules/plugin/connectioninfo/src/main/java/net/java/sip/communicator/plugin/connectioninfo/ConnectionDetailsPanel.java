@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.connectioninfo;
 
 import java.awt.*;
+import java.io.Serial;
 import java.security.cert.*;
 
 import javax.swing.*;
@@ -49,6 +50,7 @@ public class ConnectionDetailsPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

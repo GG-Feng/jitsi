@@ -186,14 +186,14 @@ public class AccountRegWizardContainerImpl
     {
         for(Component c : components)
         {
-            if(c instanceof JTextComponent)
-                ((JTextComponent)c).setEditable(false);
+            if(c instanceof JTextComponent component)
+                component.setEditable(false);
             else if(c instanceof JComboBox
                     || c instanceof AbstractButton)
                 c.setEnabled(false);
 
-            if(c instanceof Container)
-                setDisabled(((Container)c).getComponents());
+            if(c instanceof Container container)
+                setDisabled(container.getComponents());
         }
     }
 

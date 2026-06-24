@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.netaddr.event;
 
+import java.io.Serial;
 import java.net.*;
 
 /**
@@ -30,6 +31,7 @@ public class ChangeEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

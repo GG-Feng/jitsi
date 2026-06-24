@@ -293,8 +293,8 @@ public class SipRegistrarConnection
                  RegistrationStateChangeEvent.REASON_INTERNAL_ERROR,
                  exc.getMessage());
 
-            if(exc instanceof OperationFailedException)
-                throw (OperationFailedException)exc;
+            if(exc instanceof OperationFailedException exception)
+                throw exception;
             else
                 throw new OperationFailedException(
                     "Failed to generate a from header for our register request.",
@@ -308,8 +308,9 @@ public class SipRegistrarConnection
         }
         catch (TransactionUnavailableException ex)
         {
-            logger.error("Could not create a register transaction!\n"
-                        + "Check that the Registrar address is correct!",
+            logger.error("""
+                        Could not create a register transaction!
+                        Check that the Registrar address is correct!""",
                         ex);
 
             setRegistrationState(RegistrationState.CONNECTION_FAILED,
@@ -317,8 +318,9 @@ public class SipRegistrarConnection
                 ex.getMessage());
 
             throw new OperationFailedException(
-                "Could not create a register transaction!\n"
-                + "Check that the Registrar address is correct!",
+                """
+                Could not create a register transaction!
+                Check that the Registrar address is correct!""",
                 OperationFailedException.NETWORK_FAILURE,
                 ex);
         }

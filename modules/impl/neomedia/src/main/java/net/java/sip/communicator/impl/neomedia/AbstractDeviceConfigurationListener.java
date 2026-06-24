@@ -79,10 +79,8 @@ public abstract class AbstractDeviceConfigurationListener
             NotificationHandler notificationHandler
                 = notificationHandlers.next();
 
-            if(notificationHandler instanceof PopupMessageNotificationHandler)
+            if(notificationHandler instanceof PopupMessageNotificationHandler popupMessageNotificationHandler)
             {
-                PopupMessageNotificationHandler popupMessageNotificationHandler
-                    = (PopupMessageNotificationHandler) notificationHandler;
 
                 if(add)
                 {

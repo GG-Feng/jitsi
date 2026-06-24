@@ -75,9 +75,8 @@ public class SIPCommWindowMenuBar
      */
     private static boolean isTransparent(Image image)
     {
-        if (image instanceof BufferedImage)
+        if (image instanceof BufferedImage bufferedImage)
         {
-            BufferedImage bufferedImage = (BufferedImage) image;
             int width = bufferedImage.getWidth();
 
             /*

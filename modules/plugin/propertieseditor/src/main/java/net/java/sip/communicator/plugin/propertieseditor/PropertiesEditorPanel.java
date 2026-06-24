@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.propertieseditor;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -38,6 +39,7 @@ public class PropertiesEditorPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

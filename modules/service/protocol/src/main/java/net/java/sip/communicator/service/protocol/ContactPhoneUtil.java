@@ -81,11 +81,10 @@ public class ContactPhoneUtil
                 {
                     GenericDetail d = details.next();
 
-                    if(d instanceof PhoneNumberDetail &&
+                    if(d instanceof PhoneNumberDetail pnd &&
                         !(d instanceof PagerDetail) &&
                         !(d instanceof FaxDetail))
                     {
-                        PhoneNumberDetail pnd = (PhoneNumberDetail)d;
                         String number = pnd.getNumber();
                         if(number != null &&
                             number.length() > 0)

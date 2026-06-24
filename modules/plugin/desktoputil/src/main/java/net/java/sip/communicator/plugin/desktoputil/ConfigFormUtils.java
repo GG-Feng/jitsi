@@ -62,10 +62,8 @@ public class ConfigFormUtils
                     = (ConfigurationForm) bundleContext
                         .getService(confFormsRefs[i]);
 
-                if (form instanceof LazyConfigurationForm)
+                if (form instanceof LazyConfigurationForm lazyConfigForm)
                 {
-                    LazyConfigurationForm lazyConfigForm
-                        = (LazyConfigurationForm) form;
 
                     if (lazyConfigForm.getFormClassName().equals(className))
                     {

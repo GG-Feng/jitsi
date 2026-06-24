@@ -838,8 +838,8 @@ public class PacketLoggingServiceImpl
                          * XXX ThreadDeath must be rethrown; otherwise, the
                          * related Thread will not die.
                          */
-                        if (t instanceof ThreadDeath)
-                            throw (ThreadDeath) t;
+                        if (t instanceof ThreadDeath death)
+                            throw death;
                         else
                             logger.error("Error writing packet to file", t);
                     }

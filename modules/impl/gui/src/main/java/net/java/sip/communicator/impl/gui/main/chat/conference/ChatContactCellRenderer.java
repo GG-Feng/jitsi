@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.chat.conference;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -59,6 +60,7 @@ public class ChatContactCellRenderer
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -311,9 +313,8 @@ public class ChatContactCellRenderer
                         {
                             ServerStoredDetails.GenericDetail detail = itr.next();
 
-                            if(detail instanceof ServerStoredDetails.BinaryDetail)
+                            if(detail instanceof ServerStoredDetails.BinaryDetail bin)
                             {
-                                ServerStoredDetails.BinaryDetail bin = (ServerStoredDetails.BinaryDetail)detail;
                                 byte[] binBytes = bin.getBytes();
 
                                 if(binBytes != null)

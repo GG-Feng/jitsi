@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.impl.gui.main.call;
 
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.impl.gui.utils.*;
@@ -44,6 +45,7 @@ public class HoldButton
      * explicitly defined to silence a related warning (e.g. in Eclipse IDE)
      * since the <tt>HoldButton</tt> class does not add instance fields.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

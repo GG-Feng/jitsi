@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.keybindingchooser.chooser;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -43,6 +44,7 @@ import net.java.sip.communicator.service.keybindings.*;
 public class BindingChooser
     extends BindingPanel
 {
+    @Serial
     private static final long serialVersionUID = 0;
 
     private IndentStyle indentStyle = IndentStyle.INDEX;

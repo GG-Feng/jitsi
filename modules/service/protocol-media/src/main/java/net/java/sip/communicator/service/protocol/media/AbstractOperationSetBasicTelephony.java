@@ -238,8 +238,8 @@ public abstract class AbstractOperationSetBasicTelephony
      */
     public void setMute(Call call, boolean mute)
     {
-        if (call instanceof MediaAwareCall)
-            ((MediaAwareCall<?,?,?>) call).setMute(mute);
+        if (call instanceof MediaAwareCall<?,?,?> awareCall)
+            awareCall.setMute(mute);
         else
         {
             /*
@@ -273,8 +273,8 @@ public abstract class AbstractOperationSetBasicTelephony
         throws OperationFailedException
     {
         return
-            (call instanceof MediaAwareCall<?, ?, ?>)
-                ? ((MediaAwareCall<?, ?, ?>) call).createRecorder()
+            (call instanceof MediaAwareCall<?, ?, ?> mac)
+                ? mac.createRecorder()
                 : null;
     }
 }

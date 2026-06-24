@@ -309,7 +309,7 @@ public class ReconnectPluginActivator
 
         Object sService = bundleContext.getService(serviceRef);
 
-        if(sService instanceof NetworkAddressManagerService)
+        if(sService instanceof NetworkAddressManagerService service)
         {
             switch (serviceEvent.getType())
             {
@@ -318,12 +318,12 @@ public class ReconnectPluginActivator
                         break;
 
                     this.networkAddressManagerService =
-                        (NetworkAddressManagerService)sService;
+                        service;
                     networkAddressManagerService
                         .addNetworkConfigurationChangeListener(this);
                     break;
                 case ServiceEvent.UNREGISTERING:
-                    ((NetworkAddressManagerService)sService)
+                    service
                         .removeNetworkConfigurationChangeListener(this);
                     break;
             }

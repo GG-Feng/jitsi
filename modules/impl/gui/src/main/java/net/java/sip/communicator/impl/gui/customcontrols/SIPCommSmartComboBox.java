@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.customcontrols;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -38,6 +39,7 @@ import net.java.sip.communicator.util.skin.*;
 public class SIPCommSmartComboBox<E>
     extends JComboBox
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

@@ -437,8 +437,8 @@ public class GeneralConfigPluginActivator
             @Override
             public Component add(Component comp)
             {
-                if(comp instanceof JComponent)
-                    ((JComponent)comp).setAlignmentX(LEFT_ALIGNMENT);
+                if(comp instanceof JComponent component)
+                    component.setAlignmentX(LEFT_ALIGNMENT);
                 return super.add(comp);
             }
         };

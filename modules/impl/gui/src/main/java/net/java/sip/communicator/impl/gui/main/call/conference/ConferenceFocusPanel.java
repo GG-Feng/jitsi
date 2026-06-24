@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.call.conference;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -45,6 +46,7 @@ public class ConferenceFocusPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -272,8 +274,8 @@ public class ConferenceFocusPanel
         CallPeerSecurityStatusEvent securityEvent
             = focusPeer.getCurrentSecuritySettings();
 
-        if (securityEvent instanceof CallPeerSecurityOnEvent)
-            securityOn((CallPeerSecurityOnEvent) securityEvent);
+        if (securityEvent instanceof CallPeerSecurityOnEvent event)
+            securityOn(event);
     }
 
     /**

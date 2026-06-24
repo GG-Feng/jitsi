@@ -217,8 +217,8 @@ public class PluginContainer
     protected int getComponentCount(JComponent container)
     {
         return
-            (container instanceof JMenu)
-                ? ((JMenu) container).getMenuComponentCount()
+            (container instanceof JMenu jm)
+                ? jm.getMenuComponentCount()
                 : container.getComponentCount();
     }
 

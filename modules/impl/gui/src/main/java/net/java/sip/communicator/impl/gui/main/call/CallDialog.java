@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.call;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -40,6 +41,7 @@ public class CallDialog
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -63,8 +65,8 @@ public class CallDialog
     private static Container findClosestAncestorWithSetPreferredSize(
             Component component)
     {
-        if ((component instanceof Container) && component.isPreferredSizeSet())
-            return (Container) component;
+        if ((component instanceof Container container) && component.isPreferredSizeSet())
+            return container;
         else
         {
             Container parent;

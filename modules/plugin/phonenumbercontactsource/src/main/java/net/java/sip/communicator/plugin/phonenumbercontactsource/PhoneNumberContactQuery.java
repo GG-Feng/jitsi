@@ -182,11 +182,10 @@ public class PhoneNumberContactQuery
                     break;
 
                 GenericDetail d = details.next();
-                if(d instanceof PhoneNumberDetail &&
+                if(d instanceof PhoneNumberDetail pnd &&
                     !(d instanceof PagerDetail) &&
                     !(d instanceof FaxDetail))
                 {
-                    PhoneNumberDetail pnd = (PhoneNumberDetail)d;
                     if(pnd.getNumber() != null &&
                         pnd.getNumber().length() > 0)
                     {

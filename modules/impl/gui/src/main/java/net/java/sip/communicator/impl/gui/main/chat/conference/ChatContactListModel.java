@@ -67,13 +67,13 @@ public class ChatContactListModel
                  */
                 if (chatContact0 instanceof ConferenceChatContact)
                 {
-                    if (chatContact1 instanceof ConferenceChatContact)
+                    if (chatContact1 instanceof ConferenceChatContact contact)
                     {
                         int role0
                             = ((ConferenceChatContact) chatContact0).getRole()
                                     .getRoleIndex();
                         int role1
-                            = ((ConferenceChatContact) chatContact1).getRole()
+                            = contact.getRole()
                                     .getRoleIndex();
 
                         if (role0 > role1)
@@ -106,9 +106,9 @@ public class ChatContactListModel
         // reflect it
         Object descriptor = chatSession.getDescriptor();
 
-        if(descriptor instanceof ChatRoomWrapper)
+        if(descriptor instanceof ChatRoomWrapper wrapper)
         {
-            ((ChatRoomWrapper) descriptor)
+            wrapper
                 .getChatRoom().addMemberPropertyChangeListener(this);
         }
     }
@@ -240,9 +240,9 @@ public class ChatContactListModel
     {
         Object descriptor = chatSession.getDescriptor();
 
-        if(descriptor instanceof ChatRoomWrapper)
+        if(descriptor instanceof ChatRoomWrapper wrapper)
         {
-            ((ChatRoomWrapper) descriptor)
+            wrapper
                 .getChatRoom().removeMemberPropertyChangeListener(this);
         }
     }

@@ -282,6 +282,7 @@ public class AboutWindow
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(WindowBackground.class);
@@ -426,6 +427,7 @@ public class AboutWindow
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         public void actionPerformed(ActionEvent e)

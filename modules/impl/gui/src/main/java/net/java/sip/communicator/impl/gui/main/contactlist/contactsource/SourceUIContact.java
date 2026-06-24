@@ -391,9 +391,9 @@ public class SourceUIContact
             ContactSourceService contactSource
                 = sourceContact.getContactSource();
 
-            if (contactSource instanceof PrefixedContactSourceService)
+            if (contactSource instanceof PrefixedContactSourceService service)
             {
-                String prefix = ((PrefixedContactSourceService) contactSource)
+                String prefix = service
                     .getPhoneNumberPrefix();
 
                 if (prefix != null)

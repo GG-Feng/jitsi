@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -40,6 +41,7 @@ public class SoundLevelIndicator
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private static final String SOUND_LEVEL_ACTIVE_LEFT
@@ -363,7 +365,7 @@ public class SoundLevelIndicator
         {
             Component c = getComponent(i);
 
-            if (c instanceof JLabel)
+            if (c instanceof JLabel label)
             {
                 Icon activeIcon = null;
                 Icon inactiveIcon = null;
@@ -394,7 +396,7 @@ public class SoundLevelIndicator
                     inactiveIcon = soundLevelInactiveImageMiddle;
                 }
 
-                ((JLabel) c).setIcon(
+                label.setIcon(
                         (i < activeSoundBarCount)
                             ? activeIcon
                             : inactiveIcon);

@@ -182,10 +182,8 @@ public class OperationSetDesktopSharingClientSipImpl
                         getCallId().getCallId();
                     Subscription subs = this.getSubscription(callId);
 
-                    if(subs instanceof RemoteControlNotifierSubscription)
+                    if(subs instanceof RemoteControlNotifierSubscription rcnSub)
                     {
-                        RemoteControlNotifierSubscription rcnSub
-                            = (RemoteControlNotifierSubscription)subs;
 
                         fireRemoteControlGranted(rcnSub.getCallPeer());
 
@@ -208,10 +206,10 @@ public class OperationSetDesktopSharingClientSipImpl
                     String callId = callIdHeader.getCallId();
                     Subscription ret = this.getSubscription(callId);
 
-                    if(ret instanceof RemoteControlNotifierSubscription)
+                    if(ret instanceof RemoteControlNotifierSubscription subscription)
                     {
                         fireRemoteControlRevoked(
-                            ((RemoteControlNotifierSubscription)ret).
+                            subscription.
                                 getCallPeer());
                     }
 
@@ -287,9 +285,9 @@ public class OperationSetDesktopSharingClientSipImpl
                     EventPackageNotifier.Subscription subscription)
             {
                 return
-                    (subscription instanceof RemoteControlNotifierSubscription)
+                    (subscription instanceof RemoteControlNotifierSubscription rcns)
                         && callPeer.getAddress().equals(
-                            ((RemoteControlNotifierSubscription)subscription).
+                            rcns.
                                 getCallPeer().getAddress());
 
             }
@@ -604,10 +602,8 @@ public class OperationSetDesktopSharingClientSipImpl
             {
                 CallSipImpl call = activeCalls.next();
 
-                if(call instanceof DesktopSharingCallSipImpl)
+                if(call instanceof DesktopSharingCallSipImpl dsCall)
                 {
-                    DesktopSharingCallSipImpl dsCall
-                        = (DesktopSharingCallSipImpl)call;
 
                     if( dsCall.getDesktopSharingSessionID() != null
                         && dsCall.getDesktopSharingSessionID().equals(dssid))

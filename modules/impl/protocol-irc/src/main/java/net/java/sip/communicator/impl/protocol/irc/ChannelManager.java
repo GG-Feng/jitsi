@@ -184,7 +184,7 @@ public class ChannelManager
             logger.debug("Setting ISUPPORT parameter " + param.name() + " to "
                     + value);
         }
-        return new Integer(value);
+        return Integer.valueOf(value);
     }
 
     /**
@@ -1566,9 +1566,9 @@ public class ChannelManager
                         this.chatroom, "", "", "",
                         ChatRoomMemberRole.ADMINISTRATOR, IrcStatusEnum.ONLINE);
             }
-            else if (source instanceof IRCUser)
+            else if (source instanceof IRCUser user)
             {
-                String nick = ((IRCUser) source).getNick();
+                String nick = user.getNick();
                 member =
                     (ChatRoomMemberIrcImpl) this.chatroom
                         .getChatRoomMember(nick);

@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.keybindingchooser.chooser;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -47,6 +48,7 @@ public abstract class BindingPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private ArrayList<BindingEntry> contents = new ArrayList<BindingEntry>();
@@ -404,9 +406,8 @@ public abstract class BindingPanel
             Point loc = event.getPoint();
             Component comp = getComponentAt(loc);
 
-            if (comp instanceof BindingEntry)
+            if (comp instanceof BindingEntry entry)
             {
-                BindingEntry entry = (BindingEntry) comp;
 
                 // Gets label within entry
                 int x = loc.x - entry.getLocation().x;

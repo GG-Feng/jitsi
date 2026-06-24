@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.desktoputil.wizard;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -46,6 +47,7 @@ public class SecurityPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final SecurityAccountRegistration regform;
@@ -109,6 +111,7 @@ public class SecurityPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private List<Entry> data = new ArrayList<Entry>();
@@ -188,10 +191,10 @@ public class SecurityPanel
         @Override
         public void setValueAt(Object value, int rowIndex, int columnIndex)
         {
-            if ((columnIndex == 0) && (value instanceof Boolean))
+            if ((columnIndex == 0) && (value instanceof Boolean boolean1))
             {
                 Entry e = data.get(rowIndex);
-                e.enabled = (Boolean)value;
+                e.enabled = boolean1;
                 fireTableCellUpdated(rowIndex, columnIndex);
             }
         }

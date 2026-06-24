@@ -18,6 +18,7 @@
 
 import java.io.*;
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 import junit.framework.*;
 import net.java.sip.communicator.impl.protocol.mock.*;
@@ -208,14 +209,14 @@ public class TestMetaHistoryService
 
         messagesToSend = new Message[]
             {
-                mockBImOpSet.createMessage("test message word1-" + Math.random()),
-                mockBImOpSet.createMessage("test message word2-" + Math.random()),
-                mockBImOpSet.createMessage("test message word3-" + Math.random()),
+                mockBImOpSet.createMessage("test message word1-" + ThreadLocalRandom.current().nextDouble()),
+                mockBImOpSet.createMessage("test message word2-" + ThreadLocalRandom.current().nextDouble()),
+                mockBImOpSet.createMessage("test message word3-" + ThreadLocalRandom.current().nextDouble()),
                 mockBImOpSet.createMessage(
-                    "test message word4 participant_address_4 t4 -" + Math.random()),
-                mockBImOpSet.createMessage("test message word5-" + Math.random()),
+                    "test message word4 participant_address_4 t4 -" + ThreadLocalRandom.current().nextDouble()),
+                mockBImOpSet.createMessage("test message word5-" + ThreadLocalRandom.current().nextDouble()),
                 mockBImOpSet.createMessage(
-                    "test message word6 participant_address_1 t1 -" + Math.random())
+                    "test message word6 participant_address_1 t1 -" + ThreadLocalRandom.current().nextDouble())
             };
 
         participantAddresses.add("participant_address_1");
@@ -962,13 +963,13 @@ public class TestMetaHistoryService
 
         for (Object item : rs)
         {
-            if(item instanceof MessageDeliveredEvent)
+            if(item instanceof MessageDeliveredEvent event1)
                 result.add(
-                        ((MessageDeliveredEvent)item)
+                        event1
                             .getSourceMessage().getContent());
-            else if(item instanceof MessageReceivedEvent)
+            else if(item instanceof MessageReceivedEvent event)
                 result.add(
-                        ((MessageReceivedEvent)item)
+                        event
                             .getSourceMessage().getContent());
         }
 
@@ -980,8 +981,8 @@ public class TestMetaHistoryService
         List<CallRecord> result = new Vector<CallRecord>();
 
         for (Object item : rs)
-            if (item instanceof CallRecord)
-                result.add((CallRecord) item);
+            if (item instanceof CallRecord record)
+                result.add(record);
 
         return result;
     }
@@ -991,8 +992,8 @@ public class TestMetaHistoryService
         List<FileRecord> result = new Vector<FileRecord>();
 
         for (Object item : rs)
-            if (item instanceof FileRecord)
-                result.add((FileRecord) item);
+            if (item instanceof FileRecord record)
+                result.add(record);
 
         return result;
     }

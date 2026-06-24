@@ -270,17 +270,11 @@ class SpellChecker
             try
             {
                 // Retrieves contents of the custom dictionary
-                Scanner personalDictScanner
-                    = new Scanner(personalDictLocation);
-
-                try
+                try (Scanner personalDictScanner
+                    = new Scanner(personalDictLocation))
                 {
                     while (personalDictScanner.hasNextLine())
                         personalWords.add(personalDictScanner.nextLine());
-                }
-                finally
-                {
-                    personalDictScanner.close();
                 }
             }
             catch (FileNotFoundException exc)

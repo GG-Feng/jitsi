@@ -402,9 +402,9 @@ public class OperationSetFileTransferJabberImpl
             if (si != null)
             {
                 StreamInitiation.File file = si.getFile();
-                if (file instanceof ThumbnailFile)
+                if (file instanceof ThumbnailFile thumbnailFile)
                 {
-                    Thumbnail thumbnail = ((ThumbnailFile)file).getThumbnail();
+                    Thumbnail thumbnail = thumbnailFile.getThumbnail();
                     if (thumbnail != null)
                     {
                         isThumbnailedFile = true;
@@ -553,9 +553,9 @@ public class OperationSetFileTransferJabberImpl
                         || status == FileTransferStatusChangeEvent.REFUSED)
                     {
                         if (fileTransfer instanceof
-                                OutgoingFileTransferJabberImpl)
+                                OutgoingFileTransferJabberImpl impl)
                         {
-                            ((OutgoingFileTransferJabberImpl) fileTransfer)
+                            impl
                                 .removeThumbnailHandler();
                         }
 

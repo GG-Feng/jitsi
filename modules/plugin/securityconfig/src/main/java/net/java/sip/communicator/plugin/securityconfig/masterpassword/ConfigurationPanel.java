@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.plugin.securityconfig.masterpassword;
 
+import java.io.Serial;
+
 import javax.swing.*;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
@@ -34,6 +36,7 @@ public class ConfigurationPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

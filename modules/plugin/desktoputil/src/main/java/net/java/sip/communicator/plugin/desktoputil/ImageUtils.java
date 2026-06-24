@@ -463,9 +463,9 @@ public class ImageUtils
         {
             return null;
         }
-        else if (source instanceof BufferedImage)
+        else if (source instanceof BufferedImage image)
         {
-            return (BufferedImage) source;
+            return image;
         }
 
         int width = source.getWidth(null);

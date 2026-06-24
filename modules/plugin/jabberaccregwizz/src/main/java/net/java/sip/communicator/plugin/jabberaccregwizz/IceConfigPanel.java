@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.jabberaccregwizz;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.List;
@@ -46,6 +47,7 @@ public class IceConfigPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -270,6 +272,7 @@ public class IceConfigPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**
@@ -599,6 +602,7 @@ public class IceConfigPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         // We need a place to store the color the JLabel should be returned
@@ -658,9 +662,8 @@ public class IceConfigPanel
                                                         int column)
         {
 
-            if (value instanceof StunServerDescriptor)
+            if (value instanceof StunServerDescriptor stunServer)
             {
-                StunServerDescriptor stunServer = (StunServerDescriptor) value;
 
                 this.setText(   stunServer.getAddress()
                                 + "/" + stunServer.getPort());
@@ -680,9 +683,8 @@ public class IceConfigPanel
                          : table.getBackground());
                 }
             }
-            else if(value instanceof JingleNodeDescriptor)
+            else if(value instanceof JingleNodeDescriptor jn)
             {
-                JingleNodeDescriptor jn = (JingleNodeDescriptor) value;
 
                 this.setText(jn.getJID().toString());
 
@@ -719,6 +721,7 @@ public class IceConfigPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**
@@ -1050,6 +1053,7 @@ public class IceConfigPanel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**

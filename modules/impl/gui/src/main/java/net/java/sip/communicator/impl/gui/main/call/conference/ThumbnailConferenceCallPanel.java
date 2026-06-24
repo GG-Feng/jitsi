@@ -66,15 +66,15 @@ public class ThumbnailConferenceCallPanel
     {
         CallPeerRenderer peerRenderer = getCallPeerRenderer(callPeer);
 
-        if (peerRenderer instanceof ConferencePeerPanel)
+        if (peerRenderer instanceof ConferencePeerPanel panel)
         {
-            ((ConferencePeerPanel) peerRenderer)
+            panel
                 .enableVideoIndicator(isVideo);
         }
         
-        if (peerRenderer instanceof ConferenceFocusPanel)
+        if (peerRenderer instanceof ConferenceFocusPanel panel1)
         {
-            ((ConferenceFocusPanel) peerRenderer)
+            panel1
                 .enableVideoIndicator(isVideo);
         }
     }
@@ -93,9 +93,9 @@ public class ThumbnailConferenceCallPanel
         CallPeerRenderer focusRenderer
             = getCallPeerRenderer(conferenceMember.getConferenceFocusCallPeer());
 
-        if (focusRenderer instanceof ConferenceFocusPanel)
+        if (focusRenderer instanceof ConferenceFocusPanel panel)
         {
-            ((ConferenceFocusPanel) focusRenderer)
+            panel
                 .enableVideoIndicator(conferenceMember, isVideo);
         }
     }
@@ -109,9 +109,9 @@ public class ThumbnailConferenceCallPanel
     {
         CallPeerRenderer peerRenderer = getCallPeerRenderer(null);
 
-        if (peerRenderer instanceof ConferencePeerPanel)
+        if (peerRenderer instanceof ConferencePeerPanel panel)
         {
-            ((ConferencePeerPanel) peerRenderer)
+            panel
                 .enableVideoIndicator(isVideo);
         }
     }

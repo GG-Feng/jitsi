@@ -162,8 +162,8 @@ public class ContactListTreeModel
 
         TreeNode treeNode = parentNode.getFirstChild();
 
-        if (treeNode instanceof GroupNode)
-            return findFirstContactNode((GroupNode) treeNode);
+        if (treeNode instanceof GroupNode node)
+            return findFirstContactNode(node);
         else
             return (ContactNode)treeNode;
     }

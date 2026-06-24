@@ -180,17 +180,19 @@ public class Jitsi
             switch (new JitsiLock().tryLock(args))
             {
             case JitsiLock.LOCK_ERROR:
-                System.err.println("Failed to lock Jitsi's "
-                    +"configuration directory.\n"
-                    +"Try launching with the --multiple param.");
+                System.err.println("""
+                    Failed to lock Jitsi's \
+                    configuration directory.
+                    Try launching with the --multiple param.""");
                 System.exit(JitsiLock.LOCK_ERROR);
                 break;
             case JitsiLock.ALREADY_STARTED:
                 System.out.println(
-                    "Jitsi is already running and will "
-                        +"handle your parameters (if any).\n"
-                        +"Launch with the --multiple param to override this "
-                        +"behaviour.");
+                    """
+                    Jitsi is already running and will \
+                    handle your parameters (if any).
+                    Launch with the --multiple param to override this \
+                    behaviour.""");
 
                 //we exit with success because for the user that's what it is.
                 System.exit(JitsiLock.SUCCESS);

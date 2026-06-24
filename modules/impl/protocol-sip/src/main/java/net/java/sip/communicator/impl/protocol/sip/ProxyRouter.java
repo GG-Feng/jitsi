@@ -133,10 +133,10 @@ public class ProxyRouter
         // the service which created it
         Object service  = SipApplicationData.getApplicationData(request,
                 SipApplicationData.KEY_SERVICE);
-        if (service instanceof ProtocolProviderServiceSipImpl)
+        if (service instanceof ProtocolProviderServiceSipImpl impl)
         {
             ProtocolProviderServiceSipImpl sipProvider
-                = ((ProtocolProviderServiceSipImpl) service);
+                = impl;
 
             final ProxyConnection connection = sipProvider.getConnection();
             final String proxy = connection.getOutboundProxyString();

@@ -46,6 +46,7 @@ public class CallTransferHandler
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -151,9 +152,9 @@ public class CallTransferHandler
                     logger.debug("Failed to drop meta contact.", e);
             }
 
-            if (o instanceof ContactNode)
+            if (o instanceof ContactNode node)
             {
-                UIContact uiContact = ((ContactNode) o).getContactDescriptor();
+                UIContact uiContact = node.getContactDescriptor();
                 Iterator<UIContactDetail> contactDetails
                     = uiContact
                         .getContactDetailsForOperationSet(
@@ -216,11 +217,9 @@ public class CallTransferHandler
 
             try
             {
-                BufferedReader reader
+                try (BufferedReader reader
                     = new BufferedReader(
-                            DataFlavor.stringFlavor.getReaderForText(t));
-
-                try
+                            DataFlavor.stringFlavor.getReaderForText(t)))
                 {
                     String line;
                     StringBuilder calleeBuilder = new StringBuilder();
@@ -235,10 +234,6 @@ public class CallTransferHandler
                      * associated ProtocolProviderService.
                      * CallManager.inviteToConferenceCall will accept it.
                      */
-                }
-                finally
-                {
-                    reader.close();
                 }
             }
             catch (UnsupportedFlavorException e)

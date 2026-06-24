@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.propertieseditor;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -41,6 +42,7 @@ public class WarningPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private ResourceManagementService resourceManagementService =
@@ -90,7 +92,7 @@ public class WarningPanel
             public void actionPerformed(ActionEvent e)
             {
                 confService.setProperty(Constants.SHOW_WARNING_MSG_PROP,
-                    new Boolean(checkBox.isSelected()));
+                    Boolean.valueOf(checkBox.isSelected()));
 
                 startingPanel.removeAll();
                 startingPanel.add(startingPanel.propertiesEditorPanel,

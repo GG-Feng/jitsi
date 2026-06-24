@@ -70,9 +70,9 @@ public class InviteContactListFilter
         if (filterQuery.isCanceled())
             return;
 
-        if(sourceContactList instanceof TreeContactList)
+        if(sourceContactList instanceof TreeContactList list)
         {
-            ((TreeContactList) sourceContactList).setAutoSectionAllowed(true);
+            list.setAutoSectionAllowed(true);
         }
 
         // Then we apply the filter on all its contact sources.

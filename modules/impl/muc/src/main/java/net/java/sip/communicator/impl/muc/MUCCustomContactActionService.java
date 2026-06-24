@@ -527,7 +527,7 @@ public class MUCCustomContactActionService
         @Override
         public boolean isVisible(SourceContact actionSource)
         {
-            if(actionSource instanceof ChatRoomSourceContact)
+            if(actionSource instanceof ChatRoomSourceContact contact)
             {
                 if(name.equals("leave"))
                 {
@@ -539,8 +539,6 @@ public class MUCCustomContactActionService
                 }
                 else if(name.equals("destroy_chatroom"))
                 {
-                    ChatRoomSourceContact contact
-                        = (ChatRoomSourceContact) actionSource;
                     ChatRoomWrapper room = MUCActivator.getMUCService()
                         .findChatRoomWrapperFromSourceContact(contact);
                     if(room == null || room.getChatRoom() == null)
@@ -551,8 +549,6 @@ public class MUCCustomContactActionService
                 }
                 else
                 {
-                    ChatRoomSourceContact contact
-                        = (ChatRoomSourceContact) actionSource;
                     ChatRoomWrapper room = MUCActivator.getMUCService()
                         .findChatRoomWrapperFromSourceContact(contact);
                     if(room == null)

@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.customcontrols;
 
 import java.awt.*;
+import java.io.Serial;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
 
@@ -30,6 +31,7 @@ import net.java.sip.communicator.plugin.desktoputil.*;
  */
 public class ChatToolbarButton extends SIPCommButton
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

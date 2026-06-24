@@ -299,9 +299,9 @@ public class JabberAccountRegistrationWizard
             }
             catch (Exception e)
             {
-                if (e instanceof OperationFailedException)
+                if (e instanceof OperationFailedException exception)
                 {
-                    throw (OperationFailedException) e;
+                    throw exception;
                 }
                 else
                 {

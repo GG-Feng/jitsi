@@ -133,8 +133,9 @@ public class OperationSetVideoTelephonyJabberImpl
         if (parentProvider.getConnection() == null)
         {
             throw new OperationFailedException(
-                    "Failed to create OutgoingJingleSession.\n"
-                    + "we don't have a valid XMPPConnection."
+                    """
+                    Failed to create OutgoingJingleSession.
+                    we don't have a valid XMPPConnection."""
                     , OperationFailedException.INTERNAL_ERROR);
         }
 
@@ -176,8 +177,8 @@ public class OperationSetVideoTelephonyJabberImpl
     @Override
     public QualityControl getQualityControl(CallPeer peer)
     {
-        if(peer instanceof CallPeerJabberImpl)
-            return ((CallPeerJabberImpl) peer).getMediaHandler().
+        if(peer instanceof CallPeerJabberImpl impl)
+            return impl.getMediaHandler().
                 getQualityControl();
         else
             return null;

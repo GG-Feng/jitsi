@@ -179,9 +179,9 @@ public class AutoAnswerMenu
                 for(int i = 0; i < parentMenu.getItemCount(); i++)
                 {
                     JMenuItem item = parentMenu.getItem(i);
-                    if(item instanceof AutoAnswerMenuItem)
+                    if(item instanceof AutoAnswerMenuItem menuItem)
                     {
-                        updateItem((AutoAnswerMenuItem)item, false);
+                        updateItem(menuItem, false);
                     }
                 }
             }
@@ -872,8 +872,8 @@ public class AutoAnswerMenu
                 @Override
                 public Component add(Component comp)
                 {
-                    if(comp instanceof JComponent)
-                        ((JComponent)comp).setAlignmentX(LEFT_ALIGNMENT);
+                    if(comp instanceof JComponent component)
+                        component.setAlignmentX(LEFT_ALIGNMENT);
                     return super.add(comp);
                 }
             };
@@ -945,9 +945,9 @@ public class AutoAnswerMenu
                     for(int i = 0; i < parentMenu.getItemCount(); i++)
                     {
                         JMenuItem item = parentMenu.getItem(i);
-                        if(item instanceof AutoAnswerMenuItem)
+                        if(item instanceof AutoAnswerMenuItem menuItem)
                         {
-                            updateItem((AutoAnswerMenuItem)item, false);
+                            updateItem(menuItem, false);
                         }
                     }
                 }

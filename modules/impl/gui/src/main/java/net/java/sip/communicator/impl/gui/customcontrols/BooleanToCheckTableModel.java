@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.gui.customcontrols;
 
+import java.io.Serial;
+
 import javax.swing.table.*;
 
 /**
@@ -26,6 +28,7 @@ import javax.swing.table.*;
  * @author Yana Stamcheva
  */
 public class BooleanToCheckTableModel extends DefaultTableModel {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /*

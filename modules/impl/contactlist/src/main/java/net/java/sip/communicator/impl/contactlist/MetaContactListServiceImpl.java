@@ -458,14 +458,14 @@ public class MetaContactListServiceImpl
                 , MetaContactListException.CODE_NETWORK_ERROR);
         }
 
-        if (evtRetriever.evt instanceof SubscriptionEvent &&
-            ((SubscriptionEvent)evtRetriever.evt).getEventID() ==
+        if (evtRetriever.evt instanceof SubscriptionEvent event &&
+            event.getEventID() ==
             SubscriptionEvent.SUBSCRIPTION_FAILED)
         {
             throw new MetaContactListException(
                 "Failed to create a contact with address: "
                 + contactID + " "
-                + ((SubscriptionEvent)evtRetriever.evt).getErrorReason()
+                + event.getErrorReason()
                 , null
                 , MetaContactListException.CODE_UNKNOWN_ERROR);
         }
@@ -2360,9 +2360,9 @@ public class MetaContactListServiceImpl
         for (ServiceReference<?> bundleServiceRef : allBundleServices)
         {
             Object service = bundleContext.getService(bundleServiceRef);
-            if(service instanceof ProtocolProviderFactory)
+            if(service instanceof ProtocolProviderFactory factory)
             {
-                sourceFactory = (ProtocolProviderFactory) service;
+                sourceFactory = factory;
                 break;
             }
         }
@@ -3069,22 +3069,22 @@ public class MetaContactListServiceImpl
 
         for (MetaContactListListener listener : getMetaContactListListeners())
         {
-            if (event instanceof MetaContactMovedEvent)
+            if (event instanceof MetaContactMovedEvent movedEvent)
             {
-                listener.metaContactMoved( (MetaContactMovedEvent) event);
+                listener.metaContactMoved( movedEvent);
             }
-            else if (event instanceof MetaContactRenamedEvent)
+            else if (event instanceof MetaContactRenamedEvent renamedEvent)
             {
-                listener.metaContactRenamed( (MetaContactRenamedEvent) event);
+                listener.metaContactRenamed( renamedEvent);
             }
-            else if (event instanceof MetaContactModifiedEvent)
+            else if (event instanceof MetaContactModifiedEvent modifiedEvent)
             {
-                listener.metaContactModified( (MetaContactModifiedEvent) event);
+                listener.metaContactModified( modifiedEvent);
             }
-            else if (event instanceof MetaContactAvatarUpdateEvent)
+            else if (event instanceof MetaContactAvatarUpdateEvent updateEvent)
             {
                 listener.metaContactAvatarUpdated(
-                    (MetaContactAvatarUpdateEvent) event);
+                    updateEvent);
             }
         }
     }

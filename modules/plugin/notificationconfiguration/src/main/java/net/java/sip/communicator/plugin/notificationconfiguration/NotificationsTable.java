@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.notificationconfiguration;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -39,6 +40,7 @@ public class NotificationsTable
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -259,7 +261,7 @@ public class NotificationsTable
     {
         int row = indexOfEntry(entry);
 
-        notifTable.setValueAt(new Boolean(entry.getEnabled()), row, 0);
+        notifTable.setValueAt(Boolean.valueOf(entry.getEnabled()), row, 0);
         notifTable.setValueAt((entry.getProgram()) ? ENABLED : DISABLED, row, 1);
         notifTable.setValueAt(entry.getPopup() ? ENABLED : DISABLED, row, 2);
         notifTable.setValueAt((entry.getSoundNotification())
@@ -429,6 +431,7 @@ public class NotificationsTable
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private String[] columnToolTips;
@@ -455,7 +458,7 @@ public class NotificationsTable
                 /**
                  * Serial version UID.
                  */
-                private static final long serialVersionUID = 0L;
+                @Serial private static final long serialVersionUID = 0L;
 
                 @Override
                 public String getToolTipText(MouseEvent e)
@@ -479,6 +482,7 @@ public class NotificationsTable
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**

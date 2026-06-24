@@ -123,6 +123,7 @@ public class CallPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -747,8 +748,8 @@ public class CallPanel
         {
             if(c instanceof SIPCommButton || c instanceof SIPCommToggleButton)
                 count++;
-            if(c instanceof Container)
-                count += countButtons(((Container)c).getComponents());
+            if(c instanceof Container container)
+                count += countButtons(container.getComponents());
         }
 
         return count;
@@ -809,9 +810,9 @@ public class CallPanel
 
         if (callPanel != null)
         {
-            if(callPanel instanceof BasicConferenceCallPanel)
+            if(callPanel instanceof BasicConferenceCallPanel panel)
             {
-                ((BasicConferenceCallPanel) callPanel)
+                panel
                     .removePeerViewListener(this);
             }
             ((CallRenderer) callPanel).dispose();
@@ -981,8 +982,8 @@ public class CallPanel
                     desktopSharing = true;
 
                     if(videoTelephonyIsLocalVideoStreaming
-                            && call instanceof MediaAwareCall
-                            && ((MediaAwareCall<?,?,?>) call).getMediaUseCase()
+                            && call instanceof MediaAwareCall<?,?,?> awareCall
+                            && awareCall.getMediaUseCase()
                                 == MediaUseCase.DESKTOP)
                     {
                         desktopSharingIsStreamed = true;
@@ -1059,9 +1060,8 @@ public class CallPanel
             desktopSharingButton.setSelected(desktopSharingIsStreamed);
         }
 
-        if (callPanel instanceof OneToOneCallPanel)
+        if (callPanel instanceof OneToOneCallPanel oneToOneCallPanel)
         {
-            OneToOneCallPanel oneToOneCallPanel = (OneToOneCallPanel) callPanel;
             if(desktopSharingIsStreamed)
                 oneToOneCallPanel.addDesktopSharingComponents();
             else
@@ -1129,7 +1129,7 @@ public class CallPanel
             }
             else
             {
-                if (callPanel instanceof OneToOneCallPanel)
+                if (callPanel instanceof OneToOneCallPanel panel1)
                 {
                     if (callPeer == null)
                     {
@@ -1140,13 +1140,13 @@ public class CallPanel
                             callPeer = callPeers.get(0);
                     }
                     removeCallPanel
-                        = !((OneToOneCallPanel) callPanel).getCallPeer().equals(
+                        = !panel1.getCallPeer().equals(
                                 callPeer);
                 }
                 else
                 {
-                    if( (callPanel instanceof BasicConferenceCallPanel) &&
-                        ((BasicConferenceCallPanel) callPanel)
+                    if( (callPanel instanceof BasicConferenceCallPanel panel) &&
+                        panel
                             .hasDelayedCallPeers())
                     {
                         removeCallPanel = false;
@@ -1428,8 +1428,8 @@ public class CallPanel
             transferCallButton.setIndex(5);
 
         localLevel.setIndex(6);
-        if (remoteLevel instanceof OrderedComponent)
-            ((OrderedComponent) remoteLevel).setIndex(7);
+        if (remoteLevel instanceof OrderedComponent component)
+            component.setIndex(7);
 
         if (desktopSharingButton != null)
             desktopSharingButton.setIndex(8);
@@ -1857,15 +1857,8 @@ public class CallPanel
             return;
         }
 
-        if (ev instanceof SizeChangeVideoEvent)
+        if (ev instanceof SizeChangeVideoEvent scev)
         {
-            /*
-             * If a visual Component depicting video (streaming between the
-             * local peer/user and the remote peers) changes its size, try to
-             * adjust the size of the Frame which displays it so that it appears
-             * without scaling.
-             */
-            SizeChangeVideoEvent scev = (SizeChangeVideoEvent) ev;
 
             ensureSize(
                     scev.getVisualComponent(),
@@ -1931,15 +1924,14 @@ public class CallPanel
              */
             boolean tryStopCallTimer = false;
 
-            if (ev instanceof CallPeerEvent)
+            if (ev instanceof CallPeerEvent event)
             {
                 tryStopCallTimer
                     = (CallPeerEvent.CALL_PEER_REMOVED
-                            == ((CallPeerEvent) ev).getEventID());
+                            == event.getEventID());
             }
-            else if (ev instanceof PropertyChangeEvent)
+            else if (ev instanceof PropertyChangeEvent pcev)
             {
-                PropertyChangeEvent pcev = (PropertyChangeEvent) ev;
 
                 tryStopCallTimer
                     = (CallConference.CALLS.equals(pcev.getPropertyName())
@@ -2209,11 +2201,10 @@ public class CallPanel
          */
         VideoEvent maybeEnsureSize = null;
 
-        if (arg instanceof VideoEvent)
+        if (arg instanceof VideoEvent vev)
         {
             try
             {
-                VideoEvent vev = (VideoEvent) arg;
                 int vevType = vev.getType();
 
                 if (vevType == VideoEvent.VIDEO_ADDED)
@@ -2239,8 +2230,8 @@ public class CallPanel
             }
             catch (Throwable t)
             {
-                if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
+                if (t instanceof ThreadDeath death)
+                    throw death;
                 else if (logger.isDebugEnabled())
                 {
                     logger.debug(
@@ -2266,8 +2257,8 @@ public class CallPanel
             }
             catch (Throwable t)
             {
-                if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
+                if (t instanceof ThreadDeath death1)
+                    throw death1;
                 else
                 {
                     logger.error(

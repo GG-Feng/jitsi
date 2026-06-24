@@ -93,11 +93,11 @@ public class ChatRoomConfigurationFormFieldJabberImpl
      */
     public Iterator<String> getOptions()
     {
-        if (smackFormField instanceof FormFieldWithOptions)
+        if (smackFormField instanceof FormFieldWithOptions withOptions)
         {
             List<String> options = new ArrayList<>();
             for (FormField.Option smackOption :
-                ((FormFieldWithOptions) smackFormField).getOptions())
+                withOptions.getOptions())
             {
                 options.add(smackOption.getValue().getValue().toString());
             }

@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.plugin.desktoputil;
 
+import java.io.Serial;
+
 import javax.swing.*;
 
 import org.jitsi.util.*;
@@ -27,6 +29,7 @@ import org.jitsi.util.*;
 public class SIPCommRadioButton
     extends JRadioButton
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private static final boolean setContentAreaFilled = (OSUtils.IS_WINDOWS

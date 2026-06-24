@@ -450,8 +450,8 @@ public class ChatWindow
             {
                 Component c = mainPanel.getComponent(i);
 
-                if(c instanceof ChatPanel)
-                    return (ChatPanel) c;
+                if(c instanceof ChatPanel panel)
+                    return panel;
             }
         }
         return null;
@@ -474,8 +474,8 @@ public class ChatWindow
         {
             Component c = container.getComponent(i);
 
-            if (c instanceof ChatPanel)
-                chatPanels.add((ChatPanel) c);
+            if (c instanceof ChatPanel panel)
+                chatPanels.add(panel);
         }
         return chatPanels;
     }

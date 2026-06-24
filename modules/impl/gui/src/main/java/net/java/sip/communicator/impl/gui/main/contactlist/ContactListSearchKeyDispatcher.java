@@ -150,9 +150,9 @@ public class ContactListSearchKeyDispatcher
                         || keyCode == KeyEvent.VK_PAGE_DOWN))
         {
             contactList.selectFirstContact();
-            if(contactList instanceof TreeContactList)
+            if(contactList instanceof TreeContactList list)
             {
-                ((TreeContactList) contactList).setAutoSectionAllowed(false);
+                list.setAutoSectionAllowed(false);
             }
             contactList.getComponent().requestFocus();
             return false;
@@ -165,9 +165,9 @@ public class ContactListSearchKeyDispatcher
             // Removes all current selections.
             contactList.removeSelection();
 
-            if(contactList instanceof TreeContactList)
+            if(contactList instanceof TreeContactList list1)
             {
-                ((TreeContactList) contactList).setAutoSectionAllowed(false);
+                list1.setAutoSectionAllowed(false);
             }
             if (searchField.getText() != null)
                 searchField.requestFocus();

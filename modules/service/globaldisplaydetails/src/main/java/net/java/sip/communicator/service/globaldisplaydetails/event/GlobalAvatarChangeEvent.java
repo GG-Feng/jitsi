@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.globaldisplaydetails.event;
 
+import java.io.Serial;
 import java.util.*;
 
 /**
@@ -30,6 +31,7 @@ public class GlobalAvatarChangeEvent
     /**
      * A default serial version id.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

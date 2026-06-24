@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.securityconfig.masterpassword;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -35,6 +36,7 @@ import net.java.sip.communicator.plugin.desktoputil.*;
 
 import org.jitsi.service.configuration.*;
 import org.jitsi.service.resources.*;
+
 // disambiguation
 
 /**
@@ -53,6 +55,7 @@ public class SavedPasswordsDialog
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -168,6 +171,7 @@ public class SavedPasswordsDialog
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         /**
@@ -179,6 +183,7 @@ public class SavedPasswordsDialog
             /**
              * Serial version UID.
              */
+            @Serial
             private static final long serialVersionUID = 0L;
 
             /**

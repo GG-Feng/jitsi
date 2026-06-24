@@ -20,6 +20,7 @@ package net.java.sip.communicator.plugin.desktoputil;
 import java.awt.*;
 import java.awt.image.*;
 import java.beans.*;
+import java.io.Serial;
 import java.lang.reflect.*;
 
 import javax.swing.*;
@@ -41,6 +42,7 @@ public class SIPCommScrollPane
     extends JScrollPane
     implements Skinnable
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -64,9 +66,8 @@ public class SIPCommScrollPane
     @Override
     public void setViewportView(Component view)
     {
-        if (view instanceof JComponent)
+        if (view instanceof JComponent viewAsJComponent)
         {
-            JComponent viewAsJComponent = (JComponent) view;
 
             viewAsJComponent.setBorder(
                     BorderFactory.createEmptyBorder(3, 3, 3, 3));
@@ -91,6 +92,7 @@ public class SIPCommScrollPane
         extends JViewport
         implements Skinnable
     {
+        @Serial
         private static final long serialVersionUID = 1L;
 
         private BufferedImage bgImage;
@@ -238,8 +240,8 @@ public class SIPCommScrollPane
             }
             catch(Throwable t)
             {
-                if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
+                if (t instanceof ThreadDeath death)
+                    throw death;
             }
         }
     }

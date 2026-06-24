@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.gibberishaccregwizz;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -39,6 +40,7 @@ public class FirstWizardPage
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     public static final String FIRST_PAGE_IDENTIFIER = "FirstPageIdentifier";

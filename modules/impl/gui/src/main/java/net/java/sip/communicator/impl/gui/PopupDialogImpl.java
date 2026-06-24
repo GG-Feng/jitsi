@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.gui;
 
+import java.io.Serial;
+
 import javax.swing.*;
 
 import net.java.sip.communicator.service.gui.*;
@@ -30,6 +32,7 @@ public class PopupDialogImpl
     extends JOptionPane
     implements PopupDialog
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

@@ -199,8 +199,8 @@ public class OperationSetTelephonyConferencingSipImpl
 
         CallPeer callPeer = event.getSourceCallPeer();
 
-        if (callPeer instanceof CallPeerSipImpl)
-            ((CallPeerSipImpl) callPeer).addMethodProcessorListener(this);
+        if (callPeer instanceof CallPeerSipImpl impl)
+            impl.addMethodProcessorListener(this);
     }
 
     /**
@@ -215,8 +215,8 @@ public class OperationSetTelephonyConferencingSipImpl
     {
         CallPeer callPeer = event.getSourceCallPeer();
 
-        if (callPeer instanceof CallPeerSipImpl)
-            ((CallPeerSipImpl) callPeer).removeMethodProcessorListener(this);
+        if (callPeer instanceof CallPeerSipImpl impl)
+            impl.removeMethodProcessorListener(this);
 
         super.callPeerRemoved(event);
     }
@@ -361,11 +361,10 @@ public class OperationSetTelephonyConferencingSipImpl
                         EventPackageNotifier.Subscription subscription)
                 {
                     return
-                        (subscription instanceof ConferenceNotifierSubscription)
+                        (subscription instanceof ConferenceNotifierSubscription cns)
                             && call
                                     .equals(
-                                        ((ConferenceNotifierSubscription)
-                                                subscription)
+                                        cns
                                             .getCall());
                 }
             };
@@ -475,9 +474,9 @@ public class OperationSetTelephonyConferencingSipImpl
     @Override
     protected String getLocalEntity(CallPeer callPeer)
     {
-        if (callPeer instanceof CallPeerSipImpl)
+        if (callPeer instanceof CallPeerSipImpl impl)
         {
-            Dialog dialog = ((CallPeerSipImpl)callPeer).getDialog();
+            Dialog dialog = impl.getDialog();
 
             if (dialog != null)
             {

@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.keybindingchooser;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -51,6 +52,7 @@ public class KeybindingsConfigPanel
         return (KeybindingsService) bundleContext.getService(keybindingRef);
     }
 
+    @Serial
     private static final long serialVersionUID = 0;
 
     private final HashMap<KeybindingSet, SIPChooser> choosers =
@@ -122,6 +124,7 @@ public class KeybindingsConfigPanel
     private class SIPChooser
         extends BindingChooser
     {
+        @Serial
         private static final long serialVersionUID = 0;
 
         // Provides mapping of UI labels to internal action names

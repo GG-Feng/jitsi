@@ -164,9 +164,8 @@ public class NotificationManager
 
         Chat chatPanel = null;
         byte[] contactIcon = null;
-        if (chatContact instanceof Contact)
+        if (chatContact instanceof Contact contact)
         {
-            Contact contact = (Contact) chatContact;
 
             if(uiService != null)
                 chatPanel = uiService.getChat(contact, messageUID);
@@ -179,9 +178,8 @@ public class NotificationManager
                         .getImageBytes(DEFAULT_USER_PHOTO);
             }
         }
-        else if (chatContact instanceof ChatRoom)
+        else if (chatContact instanceof ChatRoom chatRoom)
         {
-            ChatRoom chatRoom = (ChatRoom) chatContact;
 
             // For system rooms we don't want to send notification events.
             if (chatRoom.isSystem())
@@ -572,8 +570,8 @@ public class NotificationManager
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 logger.error(
@@ -656,8 +654,8 @@ public class NotificationManager
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
                 logger.error("Error notifying for secured call member", t);
         }
@@ -970,8 +968,8 @@ public class NotificationManager
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 logger.error(
@@ -1460,8 +1458,8 @@ public class NotificationManager
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 logger.error(
@@ -1503,8 +1501,8 @@ public class NotificationManager
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 logger.error(
@@ -1681,8 +1679,8 @@ public class NotificationManager
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 logger.error(
@@ -1727,8 +1725,8 @@ public class NotificationManager
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 logger.error(
@@ -1766,15 +1764,15 @@ public class NotificationManager
             = NotificationWiringActivator.bundleContext.getService(serviceRef);
 
         // we don't care if the source service is not a protocol provider
-        if (service instanceof ProtocolProviderService)
+        if (service instanceof ProtocolProviderService providerService)
         {
             switch (event.getType())
             {
                 case ServiceEvent.REGISTERED:
-                    handleProviderAdded((ProtocolProviderService) service);
+                    handleProviderAdded(providerService);
                     break;
                 case ServiceEvent.UNREGISTERING:
-                    handleProviderRemoved((ProtocolProviderService) service);
+                    handleProviderRemoved(providerService);
                     break;
             }
         }
@@ -1910,8 +1908,8 @@ public class NotificationManager
         }
         catch(Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 logger.error(

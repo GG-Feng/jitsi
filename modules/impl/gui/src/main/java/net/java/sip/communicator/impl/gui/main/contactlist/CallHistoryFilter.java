@@ -85,9 +85,8 @@ public class CallHistoryFilter
     {
         Object descriptor = uiContact.getDescriptor();
 
-        if (descriptor instanceof SourceContact)
+        if (descriptor instanceof SourceContact sourceContact)
         {
-            SourceContact sourceContact = (SourceContact) descriptor;
 
             if (sourceContact.getContactSource().getType()
                      == ContactSourceService.HISTORY_TYPE)

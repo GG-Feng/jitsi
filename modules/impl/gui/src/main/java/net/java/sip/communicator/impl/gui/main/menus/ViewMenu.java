@@ -27,6 +27,7 @@ import org.osgi.framework.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.Serial;
 
 /**
  * The <tt>ViewMenu</tt> is a menu in the main application menu bar.
@@ -37,6 +38,7 @@ public class ViewMenu
     extends SIPCommMenu
     implements PluginComponentListener
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

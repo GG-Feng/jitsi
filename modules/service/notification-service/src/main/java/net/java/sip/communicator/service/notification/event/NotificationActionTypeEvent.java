@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.notification.event;
 
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.service.notification.*;
@@ -33,6 +34,7 @@ public class NotificationActionTypeEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

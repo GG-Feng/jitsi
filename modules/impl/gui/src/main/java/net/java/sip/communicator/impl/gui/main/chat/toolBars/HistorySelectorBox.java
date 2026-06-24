@@ -153,9 +153,8 @@ public class HistorySelectorBox
         else if (menuItemName.equals("toggleHistoryPerContact"))
         {
             Object desc = chatPanel.getChatSession().getDescriptor();
-            if(desc instanceof MetaContact)
+            if(desc instanceof MetaContact currentContact)
             {
-                MetaContact currentContact = (MetaContact)desc;
                 boolean isHistoryEnabled =
                     GuiActivator.getMessageHistoryService()
                         .isHistoryLoggingEnabled(currentContact.getMetaUID());
@@ -163,9 +162,9 @@ public class HistorySelectorBox
                     .setHistoryLoggingEnabled(
                     !isHistoryEnabled, currentContact.getMetaUID());
             }
-            else if(desc instanceof ChatRoomWrapper)
+            else if(desc instanceof ChatRoomWrapper wrapper)
             {
-                ChatRoom currentChatRoom = ((ChatRoomWrapper)desc).getChatRoom();
+                ChatRoom currentChatRoom = wrapper.getChatRoom();
                 boolean isHistoryEnabled =
                     GuiActivator.getMessageHistoryService()
                         .isHistoryLoggingEnabled(
@@ -180,10 +179,10 @@ public class HistorySelectorBox
             Object desc = chatPanel.getChatSession().getDescriptor();
 
             String destination;
-            if(desc instanceof MetaContact)
-                destination = ((MetaContact)desc).getDisplayName();
-            else if(desc instanceof ChatRoomWrapper)
-                destination = ((ChatRoomWrapper)desc).getChatRoomName();
+            if(desc instanceof MetaContact contact)
+                destination = contact.getDisplayName();
+            else if(desc instanceof ChatRoomWrapper wrapper1)
+                destination = wrapper1.getChatRoomName();
             else
                 return;
 
@@ -201,23 +200,23 @@ public class HistorySelectorBox
             {
                 try
                 {
-                    if(desc instanceof MetaContact)
+                    if(desc instanceof MetaContact contact1)
                     {
                         ServiceUtils.getService(GuiActivator.bundleContext,
                             MessageHistoryService.class)
                                 .eraseLocallyStoredHistory(
-                                    (MetaContact)desc);
+                                    contact1);
                         ServiceUtils.getService(GuiActivator.bundleContext,
                             FileHistoryService.class)
                                 .eraseLocallyStoredHistory(
-                                    (MetaContact)desc);
+                                    contact1);
                     }
-                    else if(desc instanceof ChatRoomWrapper)
+                    else if(desc instanceof ChatRoomWrapper wrapper2)
                     {
                         ServiceUtils.getService(GuiActivator.bundleContext,
                             MessageHistoryService.class)
                                 .eraseLocallyStoredHistory(
-                                    ((ChatRoomWrapper)desc).getChatRoom());
+                                    wrapper2.getChatRoom());
                     }
                 }
                 catch(IOException ex)
@@ -330,17 +329,16 @@ public class HistorySelectorBox
         {
             Object desc = chatContainer.getCurrentChat()
                 .getChatSession().getDescriptor();
-            if(desc instanceof MetaContact)
+            if(desc instanceof MetaContact contact)
             {
-                MetaContact contact = (MetaContact)desc;
 
                 if(evt.getPropertyName().endsWith(contact.getMetaUID()))
                     updateMenus();
             }
-            else if(desc instanceof ChatRoomWrapper)
+            else if(desc instanceof ChatRoomWrapper wrapper)
             {
                 if(evt.getPropertyName().endsWith(
-                        ((ChatRoomWrapper)desc).getChatRoom().getIdentifier()))
+                        wrapper.getChatRoom().getIdentifier()))
                     updateMenus();
             }
         }
@@ -375,9 +373,8 @@ public class HistorySelectorBox
 
             Object desc = chatContainer.getCurrentChat()
                 .getChatSession().getDescriptor();
-            if(desc instanceof MetaContact)
+            if(desc instanceof MetaContact contact)
             {
-                MetaContact contact = (MetaContact)desc;
 
                 if(!mhs.isHistoryLoggingEnabled(
                         contact.getMetaUID()))
@@ -390,10 +387,10 @@ public class HistorySelectorBox
                 eraseHistoryPerContact.setText(
                     R.getI18NString("service.gui.HISTORY_ERASE_PER_CONTACT"));
             }
-            else if(desc instanceof ChatRoomWrapper)
+            else if(desc instanceof ChatRoomWrapper wrapper)
             {
                 if(!mhs.isHistoryLoggingEnabled(
-                        ((ChatRoomWrapper)desc).getChatRoom().getIdentifier()))
+                        wrapper.getChatRoom().getIdentifier()))
                 {
                     toggleHistoryPerContact.setSelected(true);
                 }

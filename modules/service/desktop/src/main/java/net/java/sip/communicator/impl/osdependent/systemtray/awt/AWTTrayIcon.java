@@ -44,14 +44,14 @@ public class AWTTrayIcon
     public AWTTrayIcon(Image image, String tooltip,
         Object popup)
     {
-        if (popup instanceof JPopupMenu)
+        if (popup instanceof JPopupMenu menu1)
         {
             impl = new java.awt.TrayIcon(image, tooltip);
-            impl.addMouseListener(new AWTMouseAdapter((JPopupMenu)popup));
+            impl.addMouseListener(new AWTMouseAdapter(menu1));
         }
-        else if (popup instanceof PopupMenu)
+        else if (popup instanceof PopupMenu menu)
         {
-            impl = new java.awt.TrayIcon(image, tooltip, (PopupMenu)popup);
+            impl = new java.awt.TrayIcon(image, tooltip, menu);
         }
         else if (popup == null)
         {
@@ -74,13 +74,13 @@ public class AWTTrayIcon
 
         // get the new handlers
         final ActionListener[] listeners;
-        if (menuItem instanceof JMenuItem)
+        if (menuItem instanceof JMenuItem item1)
         {
-            listeners = ((JMenuItem) menuItem).getActionListeners();
+            listeners = item1.getActionListeners();
         }
-        else if (menuItem instanceof MenuItem)
+        else if (menuItem instanceof MenuItem item)
         {
-            listeners = ((MenuItem) menuItem).getActionListeners();
+            listeners = item.getActionListeners();
         }
         else
         {

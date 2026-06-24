@@ -539,21 +539,21 @@ public class MessageSourceService
         Contact contact = null;
         ChatRoom chatRoom = null;
 
-        if(obj instanceof MessageDeliveredEvent)
+        if(obj instanceof MessageDeliveredEvent event3)
         {
-            contact = ((MessageDeliveredEvent)obj).getDestinationContact();
+            contact = event3.getDestinationContact();
         }
-        else if(obj instanceof MessageReceivedEvent)
+        else if(obj instanceof MessageReceivedEvent event2)
         {
-            contact = ((MessageReceivedEvent)obj).getSourceContact();
+            contact = event2.getSourceContact();
         }
-        else if(obj instanceof ChatRoomMessageDeliveredEvent)
+        else if(obj instanceof ChatRoomMessageDeliveredEvent event1)
         {
-            chatRoom = ((ChatRoomMessageDeliveredEvent)obj).getSourceChatRoom();
+            chatRoom = event1.getSourceChatRoom();
         }
-        else if(obj instanceof ChatRoomMessageReceivedEvent)
+        else if(obj instanceof ChatRoomMessageReceivedEvent event)
         {
-            chatRoom = ((ChatRoomMessageReceivedEvent)obj).getSourceChatRoom();
+            chatRoom = event.getSourceChatRoom();
         }
 
         for(ComparableEvtObj evt : list)
@@ -1432,9 +1432,8 @@ public class MessageSourceService
         {
             this.eventObject = source;
 
-            if(source instanceof MessageDeliveredEvent)
+            if(source instanceof MessageDeliveredEvent e)
             {
-                MessageDeliveredEvent e = (MessageDeliveredEvent)source;
 
                 this.contact = e.getDestinationContact();
 
@@ -1442,9 +1441,8 @@ public class MessageSourceService
                 this.ppService = contact.getProtocolProvider();
                 this.timestamp = e.getTimestamp();
             }
-            else if(source instanceof MessageReceivedEvent)
+            else if(source instanceof MessageReceivedEvent e)
             {
-                MessageReceivedEvent e = (MessageReceivedEvent)source;
 
                 this.contact = e.getSourceContact();
 
@@ -1452,10 +1450,8 @@ public class MessageSourceService
                 this.ppService = contact.getProtocolProvider();
                 this.timestamp = e.getTimestamp();
             }
-            else if(source instanceof ChatRoomMessageDeliveredEvent)
+            else if(source instanceof ChatRoomMessageDeliveredEvent e)
             {
-                ChatRoomMessageDeliveredEvent e
-                    = (ChatRoomMessageDeliveredEvent)source;
 
                 this.room = e.getSourceChatRoom();
 
@@ -1463,10 +1459,8 @@ public class MessageSourceService
                 this.ppService = room.getParentProvider();
                 this.timestamp = e.getTimestamp();
             }
-            else if(source instanceof ChatRoomMessageReceivedEvent)
+            else if(source instanceof ChatRoomMessageReceivedEvent e)
             {
-                ChatRoomMessageReceivedEvent e
-                    = (ChatRoomMessageReceivedEvent)source;
 
                 this.room = e.getSourceChatRoom();
 
@@ -1576,18 +1570,16 @@ public class MessageSourceService
                         && getClass() != o.getClass()))
                 return false;
 
-            if(o instanceof ComparableEvtObj)
+            if(o instanceof ComparableEvtObj that)
             {
-                ComparableEvtObj that = (ComparableEvtObj) o;
 
                 if(!address.equals(that.address))
                     return false;
                 if(!ppService.equals(that.ppService))
                     return false;
             }
-            else if(o instanceof MessageSourceContact)
+            else if(o instanceof MessageSourceContact that)
             {
-                MessageSourceContact that = (MessageSourceContact)o;
 
                 if(!address.equals(that.getContactAddress()))
                     return false;

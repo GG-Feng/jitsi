@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.gui.customcontrols.wizard;
 
+import java.io.Serial;
+
 /**
  * A <tt>RuntimeException</tt>, which is thrown if the wizard doesn't find
  * the panel corresponding to a given <tt>WizardPanelDescriptor</tt>.
@@ -26,6 +28,7 @@ package net.java.sip.communicator.impl.gui.customcontrols.wizard;
 public class WizardPanelNotFoundException
     extends RuntimeException
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     public WizardPanelNotFoundException() {

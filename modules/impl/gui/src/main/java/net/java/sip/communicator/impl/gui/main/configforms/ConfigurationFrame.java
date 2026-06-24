@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.configforms;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -46,6 +47,7 @@ public class ConfigurationFrame
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

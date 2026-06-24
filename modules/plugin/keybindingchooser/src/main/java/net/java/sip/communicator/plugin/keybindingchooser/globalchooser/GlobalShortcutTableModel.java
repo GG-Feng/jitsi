@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.plugin.keybindingchooser.globalchooser;
 
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.table.*;
@@ -32,6 +33,7 @@ public class GlobalShortcutTableModel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

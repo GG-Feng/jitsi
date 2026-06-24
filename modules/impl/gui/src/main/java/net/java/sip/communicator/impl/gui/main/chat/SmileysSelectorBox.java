@@ -291,9 +291,8 @@ public class SmileysSelectorBox
 
         for(Component c : popupMenu.getComponents())
         {
-            if(c instanceof SmileyMenuItem)
+            if(c instanceof SmileyMenuItem si)
             {
-                SmileyMenuItem si = (SmileyMenuItem)c;
                 if(si.getIcon() instanceof ImageIcon)
                 {
                     ImageIcon ii = (ImageIcon)si.getIcon();

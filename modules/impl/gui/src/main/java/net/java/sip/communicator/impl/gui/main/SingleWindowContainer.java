@@ -276,9 +276,9 @@ public class SingleWindowContainer
             {
                 Component c = tabbedPane.getComponent(i);
 
-                if(c instanceof ChatPanel)
+                if(c instanceof ChatPanel panel)
                 {
-                    chatPanels.add((ChatPanel)c);
+                    chatPanels.add(panel);
                 }
             }
         }
@@ -295,8 +295,8 @@ public class SingleWindowContainer
     {
         Component c = getCurrentConversation();
 
-        if (c instanceof ChatPanel)
-            return (ChatPanel) c;
+        if (c instanceof ChatPanel panel)
+            return panel;
 
         return null;
     }

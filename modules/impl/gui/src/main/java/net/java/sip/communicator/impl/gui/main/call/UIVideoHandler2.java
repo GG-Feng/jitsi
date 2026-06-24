@@ -488,13 +488,13 @@ public class UIVideoHandler2
                 {
                     Object oldValue = ev.getOldValue();
 
-                    if (oldValue instanceof Call)
-                        removeListeners((Call) oldValue);
+                    if (oldValue instanceof Call call)
+                        removeListeners(call);
 
                     Object newValue = ev.getNewValue();
 
-                    if (newValue instanceof Call)
-                        addListeners((Call) newValue);
+                    if (newValue instanceof Call call1)
+                        addListeners(call1);
 
                     callConferenceCallsPropertyChange(ev);
                 }

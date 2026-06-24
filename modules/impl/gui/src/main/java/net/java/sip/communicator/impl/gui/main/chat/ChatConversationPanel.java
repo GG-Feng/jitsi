@@ -1955,8 +1955,8 @@ public class ChatConversationPanel
                     return;
 
                 Object src = e.getAttributes().getAttribute(Attribute.SRC);
-                if(src != null && src instanceof String
-                    && ((String)src).endsWith("gif"))
+                if(src != null && src instanceof String string
+                    && string.endsWith("gif"))
                 {
                     imageViews.add((ImageView)view);
                 }

@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.impl.gui.main.call;
 
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.impl.gui.*;
@@ -36,6 +37,7 @@ import org.jitsi.utils.*;
 public class LocalVideoButton
     extends AbstractCallToggleButton
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

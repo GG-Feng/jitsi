@@ -242,15 +242,13 @@ public class Container
         if (obj == null)
             return false;
 
-        if (obj instanceof Container)
+        if (obj instanceof Container container)
         {
-            Container container = (Container) obj;
 
             return this.getID().equals(container.getID());
         }
-        else if (obj instanceof String)
+        else if (obj instanceof String containerID)
         {
-            String containerID = (String) obj;
 
             return this.getID().equals(containerID);
         }

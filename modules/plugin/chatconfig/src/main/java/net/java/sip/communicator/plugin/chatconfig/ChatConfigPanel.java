@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.chatconfig;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -35,6 +36,7 @@ public class ChatConfigPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

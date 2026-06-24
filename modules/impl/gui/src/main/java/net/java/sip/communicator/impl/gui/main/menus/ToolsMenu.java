@@ -256,10 +256,8 @@ public class ToolsMenu
                         : GuiActivator.getNotificationService()
                             .getActionHandlers(NotificationAction.ACTION_SOUND))
                 {
-                    if(handler instanceof SoundNotificationHandler)
+                    if(handler instanceof SoundNotificationHandler soundHandler)
                     {
-                        SoundNotificationHandler soundHandler
-                            = (SoundNotificationHandler) handler;
 
                         soundHandler.setMute(mute);
                     }

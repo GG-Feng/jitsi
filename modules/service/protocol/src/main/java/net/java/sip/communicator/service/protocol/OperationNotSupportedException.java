@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.service.protocol;
 
+import java.io.Serial;
+
 /**
  * The OperationNotSupportedException is used by telephony providers as an
  * indication that a requested operation is not supported or implemented.
@@ -30,6 +32,7 @@ public class OperationNotSupportedException
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

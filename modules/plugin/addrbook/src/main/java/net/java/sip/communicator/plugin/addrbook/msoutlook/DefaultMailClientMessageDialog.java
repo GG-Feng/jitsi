@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.addrbook.msoutlook;
 
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -35,10 +36,11 @@ import net.java.sip.communicator.plugin.desktoputil.*;
 public class DefaultMailClientMessageDialog
     extends MessageDialog
 {
-    
+
     /**
      * Serial ID.
      */
+    @Serial
     private static final long serialVersionUID = -6321186451307613417L;
     
     /**

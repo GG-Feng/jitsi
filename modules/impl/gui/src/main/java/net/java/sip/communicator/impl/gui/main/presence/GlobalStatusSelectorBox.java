@@ -649,10 +649,10 @@ public class GlobalStatusSelectorBox
     {
         for(Component c : getMenuComponents())
         {
-            if(c instanceof JCheckBoxMenuItem
+            if(c instanceof JCheckBoxMenuItem item
                 && globalStatus.getStatusName().equals(c.getName()))
             {
-                return (JCheckBoxMenuItem) c;
+                return item;
             }
         }
 

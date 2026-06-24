@@ -161,7 +161,7 @@ public class IdentityManager
             logger.debug("Setting ISUPPORT parameter "
                 + ISupport.NICKLEN.name() + " to " + value);
         }
-        return new Integer(value);
+        return Integer.valueOf(value);
     }
 
     /**

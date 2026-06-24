@@ -145,8 +145,8 @@ public class InviteUIContact
     @Override
     public ImageIcon getScaledAvatar(boolean isSelected, int width, int height)
     {
-        if (sourceUIContact instanceof UIContactImpl)
-            return ((UIContactImpl) sourceUIContact)
+        if (sourceUIContact instanceof UIContactImpl impl)
+            return impl
                 .getScaledAvatar(isSelected, width, height);
 
         return null;
@@ -160,8 +160,8 @@ public class InviteUIContact
     @Override
     public ImageIcon getStatusIcon()
     {
-        if (sourceUIContact instanceof UIContactImpl)
-            return ((UIContactImpl) sourceUIContact).getStatusIcon();
+        if (sourceUIContact instanceof UIContactImpl impl)
+            return impl.getStatusIcon();
 
         return null;
     }

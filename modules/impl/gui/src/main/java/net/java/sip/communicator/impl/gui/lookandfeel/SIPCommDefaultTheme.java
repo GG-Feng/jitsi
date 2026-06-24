@@ -417,12 +417,12 @@ public class SIPCommDefaultTheme
     {
         List<Object> buttonGradient
             = Arrays.asList(new Object[]
-               { new Float(.3f), new Float(0f), BUTTON_GRADIENT_DARK_COLOR,
+               { Float.valueOf(.3f), Float.valueOf(0f), BUTTON_GRADIENT_DARK_COLOR,
                 getWhite(), BUTTON_GRADIENT_LIGHT_COLOR });
 
         List<Object> sliderGradient
             = Arrays.asList(new Object[]
-               { new Float(.3f), new Float(.2f), SLIDER_GRADIENT_DARK_COLOR,
+               { Float.valueOf(.3f), Float.valueOf(.2f), SLIDER_GRADIENT_DARK_COLOR,
                 getWhite(), SLIDER_GRADIENT_LIGHT_COLOR });
 
         Object textFieldBorder = SIPCommBorders.getTextFieldBorder();

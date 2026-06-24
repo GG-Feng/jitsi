@@ -62,15 +62,9 @@ public class Html2Text
 
         try
         {
-            StringReader in = new StringReader(html);
-
-            try
+            try (StringReader in = new StringReader(html))
             {
                 return parser.parse(in);
-            }
-            finally
-            {
-                in.close();
             }
         }
         catch (Exception ex)

@@ -424,8 +424,8 @@ public class MediaAwareCallConference
                 int mediaTypeIndex = MediaType.AUDIO.ordinal();
                 MediaDevice mixer = mixers[mediaTypeIndex];
                 MediaDevice oldValue
-                    = (mixer instanceof MediaDeviceWrapper)
-                        ? ((MediaDeviceWrapper) mixer).getWrappedDevice()
+                    = (mixer instanceof MediaDeviceWrapper mdw)
+                        ? mdw.getWrappedDevice()
                         : null;
                 MediaDevice newValue = devices[mediaTypeIndex];
 
@@ -479,8 +479,8 @@ public class MediaAwareCallConference
          */
         MediaDevice mixer = mixers[mediaTypeIndex];
 
-        if (mixer instanceof MediaDeviceWrapper)
-            oldValue = ((MediaDeviceWrapper) mixer).getWrappedDevice();
+        if (mixer instanceof MediaDeviceWrapper wrapper)
+            oldValue = wrapper.getWrappedDevice();
 
         MediaDevice newValue = devices[mediaTypeIndex] = device;
 

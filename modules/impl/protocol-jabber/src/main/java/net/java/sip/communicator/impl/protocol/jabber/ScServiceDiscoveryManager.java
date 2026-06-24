@@ -275,8 +275,8 @@ public class ScServiceDiscoveryManager
         // will use this information to decide if we're going to send
         // the discover info request.
         boolean online
-            = (packet instanceof Presence)
-                && ((Presence) packet).isAvailable();
+            = (packet instanceof Presence p)
+                && p.isAvailable();
 
         CapsExtension ext =  packet.getExtension(
             CapsExtension.ELEMENT, CapsExtension.NAMESPACE);

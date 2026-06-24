@@ -63,6 +63,7 @@ public class MetaContactRightButtonMenu
     /**
      * An eclipse generated serial version unique ID
      */
+    @Serial
     private static final long serialVersionUID = 3033031652970285857L;
 
     /**
@@ -1202,10 +1203,10 @@ public class MetaContactRightButtonMenu
         }
         else if (itemName.startsWith(removeContactPrefix))
         {
-            if(menuItem instanceof ContactMenuItem)
+            if(menuItem instanceof ContactMenuItem item)
             {
                 MetaContactListManager.removeContact(
-                    ((ContactMenuItem) menuItem).getContact());
+                    item.getContact());
             }
             else
             {
@@ -1235,9 +1236,9 @@ public class MetaContactRightButtonMenu
                 });
             this.moveDialog.setVisible(true);
 
-            if(menuItem instanceof ContactMenuItem)
+            if(menuItem instanceof ContactMenuItem item1)
             {
-                this.contactToMove = ((ContactMenuItem) menuItem).getContact();
+                this.contactToMove = item1.getContact();
             }
             else
             {
@@ -1246,9 +1247,8 @@ public class MetaContactRightButtonMenu
         }
         else if (itemName.startsWith(callContactPrefix))
         {
-            if(menuItem instanceof ContactMenuItem)
+            if(menuItem instanceof ContactMenuItem contactItem)
             {
-                ContactMenuItem contactItem = (ContactMenuItem) menuItem;
 
                 call(false, false, false,
                     contactItem.getContact(), contactItem.getContactResource());
@@ -1259,9 +1259,8 @@ public class MetaContactRightButtonMenu
         }
         else if (itemName.startsWith(videoCallPrefix))
         {
-            if(menuItem instanceof ContactMenuItem)
+            if(menuItem instanceof ContactMenuItem contactItem)
             {
-                ContactMenuItem contactItem = (ContactMenuItem) menuItem;
 
                 call(true, false, false, contactItem.getContact(),
                        contactItem.getContactResource());
@@ -1272,9 +1271,8 @@ public class MetaContactRightButtonMenu
         }
         else if (itemName.startsWith(fullDesktopSharingPrefix))
         {
-            if(menuItem instanceof ContactMenuItem)
+            if(menuItem instanceof ContactMenuItem contactItem)
             {
-                ContactMenuItem contactItem = (ContactMenuItem) menuItem;
 
                 call(true, true, false, contactItem.getContact(),
                     contactItem.getContactResource());
@@ -1286,9 +1284,8 @@ public class MetaContactRightButtonMenu
         }
         else if (itemName.startsWith(regionDesktopSharingPrefix))
         {
-            if(menuItem instanceof ContactMenuItem)
+            if(menuItem instanceof ContactMenuItem contactItem)
             {
-                ContactMenuItem contactItem = (ContactMenuItem) menuItem;
 
                 call(true, true, true, contactItem.getContact(),
                     contactItem.getContactResource());
@@ -1300,9 +1297,9 @@ public class MetaContactRightButtonMenu
         }
         else if (itemName.startsWith(requestAuthPrefix))
         {
-            if(menuItem instanceof ContactMenuItem)
+            if(menuItem instanceof ContactMenuItem item2)
             {
-                contact = ((ContactMenuItem) menuItem).getContact();
+                contact = item2.getContact();
             }
             else
                 contact = getContactFromMetaContact(

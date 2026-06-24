@@ -173,9 +173,9 @@ public class RegistrationState
     @Override
     public boolean equals(Object obj)
     {
-        return obj instanceof RegistrationState
+        return obj instanceof RegistrationState rs
                && obj != null
-               && statusString.equals(((RegistrationState)obj).statusString);
+               && statusString.equals(rs.statusString);
     }
 
     @Override

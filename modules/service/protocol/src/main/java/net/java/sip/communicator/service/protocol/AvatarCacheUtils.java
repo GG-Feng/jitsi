@@ -192,7 +192,7 @@ public class AvatarCacheUtils
                     = new FileInputStream(avatarFile);
                 byte[] bs = null;
 
-                try
+                try (avatarInputStream)
                 {
                     int available = avatarInputStream.available();
 
@@ -201,10 +201,6 @@ public class AvatarCacheUtils
                         bs = new byte[available];
                         avatarInputStream.read(bs);
                     }
-                }
-                finally
-                {
-                    avatarInputStream.close();
                 }
                 if (bs != null)
                     return bs;
@@ -330,16 +326,10 @@ public class AvatarCacheUtils
                 }
             }
 
-            FileOutputStream fileOutStream = new FileOutputStream(avatarFile);
-
-            try
+            try (FileOutputStream fileOutStream = new FileOutputStream(avatarFile))
             {
                 fileOutStream.write(avatarBytes);
                 fileOutStream.flush();
-            }
-            finally
-            {
-                fileOutStream.close();
             }
         }
         catch (Exception ex)

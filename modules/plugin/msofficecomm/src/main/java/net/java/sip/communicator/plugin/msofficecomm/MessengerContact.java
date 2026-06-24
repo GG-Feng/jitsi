@@ -73,10 +73,10 @@ public class MessengerContact
              * didn't, it would still not use a Logger instance to describe the
              * exception. So describe it on the Java side and rethrow it.
              */
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
-            else if (t instanceof OutOfMemoryError)
-                throw (OutOfMemoryError) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
+            else if (t instanceof OutOfMemoryError error)
+                throw error;
             else
             {
                 logger.error(
@@ -109,10 +109,10 @@ public class MessengerContact
              * didn't, it would still not use a Logger instance to describe the
              * exception. So describe it on the Java side and rethrow it.
              */
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
-            else if (t instanceof OutOfMemoryError)
-                throw (OutOfMemoryError) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
+            else if (t instanceof OutOfMemoryError error)
+                throw error;
             else
             {
                 logger.error(

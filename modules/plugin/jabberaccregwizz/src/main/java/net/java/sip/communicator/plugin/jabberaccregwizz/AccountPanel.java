@@ -19,12 +19,14 @@ package net.java.sip.communicator.plugin.jabberaccregwizz;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
 import net.java.sip.communicator.service.protocol.*;
+
 /**
  * @author Yana Stamcheva
  */
@@ -36,6 +38,7 @@ public class AccountPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(AccountPanel.class);

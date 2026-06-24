@@ -56,8 +56,7 @@ public class StreamUtils
         {
             throw new IllegalArgumentException("Input parameter can't be null");
         }
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try
+        try (ByteArrayOutputStream out = new ByteArrayOutputStream())
         {
             byte[] buffer = new byte[BUFFER_SIZE];
             int bytesRead;
@@ -70,7 +69,6 @@ public class StreamUtils
         finally
         {
             source.close();
-            out.close();
         }
     }
 }

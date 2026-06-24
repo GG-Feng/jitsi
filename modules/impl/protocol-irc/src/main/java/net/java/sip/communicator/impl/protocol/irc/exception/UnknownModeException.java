@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.protocol.irc.exception;
 
+import java.io.Serial;
+
 /**
  * (Checked) Exception for unknown mode symbols.
  *
@@ -27,6 +29,7 @@ public class UnknownModeException extends Exception
     /**
      * Serialization id.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

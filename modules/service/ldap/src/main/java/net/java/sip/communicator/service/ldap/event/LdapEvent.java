@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.ldap.event;
 
+import java.io.Serial;
 import java.util.*;
 
 /**
@@ -36,6 +37,7 @@ public class LdapEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

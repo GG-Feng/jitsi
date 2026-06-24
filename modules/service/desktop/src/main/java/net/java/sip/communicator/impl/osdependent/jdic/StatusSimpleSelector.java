@@ -72,12 +72,12 @@ public class StatusSimpleSelector
     private void createMenuItem(String textKey, String name)
     {
         String text = Resources.getString(textKey);
-        if (menu instanceof JMenu)
+        if (menu instanceof JMenu jMenu)
         {
             JCheckBoxMenuItem menuItem = new JCheckBoxMenuItem(text);
             menuItem.setName(name);
             menuItem.addActionListener(this);
-            ((JMenu) menu).add(menuItem);
+            jMenu.add(menuItem);
         }
         else
         {
@@ -110,8 +110,8 @@ public class StatusSimpleSelector
     private void changeStatus(Object source)
     {
         String itemName;
-        if (source instanceof Component)
-            itemName = ((Component) source).getName();
+        if (source instanceof Component component)
+            itemName = component.getName();
         else
             itemName = ((MenuComponent) source).getName();
 
@@ -129,7 +129,7 @@ public class StatusSimpleSelector
 
     public void updateStatus()
     {
-        if (menu instanceof AbstractButton)
+        if (menu instanceof AbstractButton button)
         {
             byte[] iconBytes
                 = provider
@@ -144,41 +144,39 @@ public class StatusSimpleSelector
                         = new ImageIcon(
                                 LightGrayFilter
                                     .createDisabledImage(icon.getImage()));
-                ((AbstractButton) menu).setIcon(icon);
+                button.setIcon(icon);
             }
         }
 
         String onlineText = Resources.getString("service.gui.ONLINE");
         String offlineText = Resources.getString("service.gui.OFFLINE");
-        if(menu instanceof Menu)
+        if(menu instanceof Menu theMenu)
         {
-            Menu theMenu = (Menu) menu;
             for(int i =0; i < theMenu.getItemCount(); i++)
             {
                 MenuItem item = theMenu.getItem(i);
 
-                if(item instanceof CheckboxMenuItem)
+                if(item instanceof CheckboxMenuItem menuItem)
                 {
                     if(item.getLabel().equals(onlineText))
                     {
                         if(provider.isRegistered())
-                            ((CheckboxMenuItem)item).setState(true);
+                            menuItem.setState(true);
                         else
-                            ((CheckboxMenuItem)item).setState(false);
+                            menuItem.setState(false);
                     }
                     else if(item.getLabel().equals(offlineText))
                     {
                         if(provider.isRegistered())
-                            ((CheckboxMenuItem)item).setState(false);
+                            menuItem.setState(false);
                         else
-                            ((CheckboxMenuItem)item).setState(true);
+                            menuItem.setState(true);
                     }
                 }
             }
         }
-        else if(menu instanceof JMenu)
+        else if(menu instanceof JMenu theMenu)
         {
-            JMenu theMenu = (JMenu) menu;
             for(int i =0; i < theMenu.getItemCount(); i++)
             {
                 JMenuItem item = theMenu.getItem(i);
@@ -220,9 +218,9 @@ public class StatusSimpleSelector
         }
         else if(e.getStateChange() == ItemEvent.DESELECTED)
         {
-            if(soutceItem instanceof CheckboxMenuItem)
+            if(soutceItem instanceof CheckboxMenuItem item)
             {
-                ((CheckboxMenuItem)soutceItem).setState(true);
+                item.setState(true);
             }
         }
     }

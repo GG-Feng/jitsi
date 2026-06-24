@@ -494,11 +494,10 @@ public class SipMessageFactory
 
         //the jain-sip semantics allow the application to "forget" attaching a
         //To tag to a response so let's make sure we do this here
-        if(message instanceof Response)
+        if(message instanceof Response response)
         {
             FromHeader from = (FromHeader)message.getHeader(From.NAME);
             String fromTag = (from == null) ? null : from.getTag();
-            Response response = (Response)message;
 
             //if there's a from tag and this is a non-failure response,
             //that still doesn't have a To tag, then we are adding a to tag.
@@ -516,10 +515,10 @@ public class SipMessageFactory
 
         // If this is a SIP request (other than ACK) then let's try to
         // pre-authenticate it.
-        if(message instanceof Request
-           && !Request.ACK.equals(((Request)message).getMethod()))
+        if(message instanceof Request request
+           && !Request.ACK.equals(request.getMethod()))
         {
-            preAuthenticateRequest((Request)message);
+            preAuthenticateRequest(request);
         }
 
         // User Agent
@@ -559,9 +558,8 @@ public class SipMessageFactory
      */
     private Message attachContactHeader(Message message)
     {
-        if(message instanceof Request)
+        if(message instanceof Request request)
         {
-            Request request = (Request)message;
 
             SipURI requestURI = (SipURI)request.getRequestURI();
 

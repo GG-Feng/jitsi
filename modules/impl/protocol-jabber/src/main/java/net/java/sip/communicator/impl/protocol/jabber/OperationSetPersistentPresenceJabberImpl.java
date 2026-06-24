@@ -1234,8 +1234,8 @@ public class OperationSetPersistentPresenceJabberImpl
                                  boolean removeUnavailable)
     {
         if (!contact.isResolved()
-            || (contact instanceof VolatileContactJabberImpl
-                && ((VolatileContactJabberImpl)contact)
+            || (contact instanceof VolatileContactJabberImpl impl
+                && impl
                         .isPrivateMessagingContact()))
             return false;
 

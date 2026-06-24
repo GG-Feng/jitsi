@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.call.conference;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -46,6 +47,7 @@ public class CallPeerMenu
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final CallPeer callPeer;
@@ -205,9 +207,8 @@ public class CallPeerMenu
         Component[] components = getComponents();
         for(Component component : components)
         {
-            if(component instanceof Skinnable)
+            if(component instanceof Skinnable skinnableComponent)
             {
-                Skinnable skinnableComponent = (Skinnable) component;
                 skinnableComponent.loadSkin();
             }
         }

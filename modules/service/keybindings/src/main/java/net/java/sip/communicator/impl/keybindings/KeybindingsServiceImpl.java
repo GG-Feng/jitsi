@@ -288,9 +288,8 @@ class KeybindingsServiceImpl
      */
     public void update(Observable obs, Object arg)
     {
-        if (obs instanceof KeybindingSetImpl)
+        if (obs instanceof KeybindingSetImpl changedBindings)
         {
-            KeybindingSetImpl changedBindings = (KeybindingSetImpl) obs;
 
             // Attempts to avoid lock if unwritable (this works since bindings
             // can't become re-writable)

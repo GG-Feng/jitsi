@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.impl.gui.event;
 
+import java.io.Serial;
 import java.util.EventObject;
 
 import net.java.sip.communicator.impl.gui.main.call.ConferenceCallPeerRenderer;
@@ -35,6 +36,7 @@ public class ConferencePeerViewEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

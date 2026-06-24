@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.lang.reflect.*;
 
 import javax.swing.*;
@@ -40,6 +41,7 @@ public class MessageDialog
     implements  ActionListener,
                 Skinnable
 {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private JButton cancelButton = new JButton(

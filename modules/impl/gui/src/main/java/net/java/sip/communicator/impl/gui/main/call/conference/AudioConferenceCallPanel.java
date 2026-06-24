@@ -171,9 +171,9 @@ public class AudioConferenceCallPanel
             List<Call> calls = callConference.getCalls();
             Call call = calls.isEmpty() ? null : calls.get(0);
 
-            if (callPeerPanel instanceof ConferencePeerPanel)
+            if (callPeerPanel instanceof ConferencePeerPanel panel)
             {
-                if (!((ConferencePeerPanel) callPeerPanel).getCall().equals(
+                if (!panel.getCall().equals(
                         call))
                     callPeerPanel = null;
             }
@@ -289,8 +289,8 @@ public class AudioConferenceCallPanel
 
             if (view == null)
                 return;
-            else if (view instanceof Scrollable)
-                scrollableView = (Scrollable) view;
+            else if (view instanceof Scrollable scrollable)
+                scrollableView = scrollable;
 
             /* All of the dimensions below are in view coordinates, except
              * vpSize which we're converting.

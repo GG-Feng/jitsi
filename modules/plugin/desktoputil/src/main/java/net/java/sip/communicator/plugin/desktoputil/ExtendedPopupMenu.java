@@ -21,6 +21,7 @@ import net.java.sip.communicator.util.skin.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.Serial;
 import java.util.List;
 
 /**
@@ -36,6 +37,7 @@ public class ExtendedPopupMenu
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -140,9 +142,8 @@ public class ExtendedPopupMenu
         Component[] components = getComponents();
         for(Component component : components)
         {
-            if(component instanceof Skinnable)
+            if(component instanceof Skinnable skinnableComponent)
             {
-                Skinnable skinnableComponent = (Skinnable) component;
                 skinnableComponent.loadSkin();
             }
         }

@@ -86,35 +86,32 @@ public class MetaHistoryServiceImpl
         {
             Class<?> name = services[i];
             Object serv = getService(name);
-            if(serv instanceof MessageHistoryService)
+            if(serv instanceof MessageHistoryService mhs)
             {
-                MessageHistoryService mhs =
-                    (MessageHistoryService)serv;
                 listenWrapper.setIx(i);
                 mhs.addSearchProgressListener(listenWrapper);
 
-                if(descriptor instanceof MetaContact)
+                if(descriptor instanceof MetaContact contact)
                 {
                     result.addAll(
-                        mhs.findByStartDate((MetaContact)descriptor, startDate));
+                        mhs.findByStartDate(contact, startDate));
                 }
-                else if(descriptor instanceof ChatRoom)
+                else if(descriptor instanceof ChatRoom room)
                 {
                     result.addAll(
-                        mhs.findByStartDate((ChatRoom)descriptor, startDate));
+                        mhs.findByStartDate(room, startDate));
                 }
                 mhs.removeSearchProgressListener(listenWrapper);
             }
-            else if(serv instanceof FileHistoryService
-                    && descriptor instanceof MetaContact)
+            else if(serv instanceof FileHistoryService service
+                    && descriptor instanceof MetaContact contact1)
             {
                 result.addAll(
-                    ((FileHistoryService)serv).findByStartDate(
-                        (MetaContact)descriptor, startDate));
+                    service.findByStartDate(
+                        contact1, startDate));
             }
-            else if(serv instanceof CallHistoryService)
+            else if(serv instanceof CallHistoryService chs)
             {
-                CallHistoryService chs = (CallHistoryService)serv;
                 listenWrapper.setIx(i);
                 chs.addSearchProgressListener(listenWrapper);
                 result.addAll(chs.findByStartDate(startDate));
@@ -150,35 +147,32 @@ public class MetaHistoryServiceImpl
         {
             Class<?> name = services[i];
             Object serv = getService(name);
-            if(serv instanceof MessageHistoryService)
+            if(serv instanceof MessageHistoryService mhs)
             {
-                MessageHistoryService mhs =
-                    (MessageHistoryService)serv;
                 listenWrapper.setIx(i);
                 mhs.addSearchProgressListener(listenWrapper);
 
-                if(descriptor instanceof MetaContact)
+                if(descriptor instanceof MetaContact contact)
                 {
                     result.addAll(
-                        mhs.findByEndDate((MetaContact)descriptor, endDate));
+                        mhs.findByEndDate(contact, endDate));
                 }
-                else if(descriptor instanceof ChatRoom)
+                else if(descriptor instanceof ChatRoom room)
                 {
                     result.addAll(
-                        mhs.findByEndDate((ChatRoom)descriptor, endDate));
+                        mhs.findByEndDate(room, endDate));
                 }
                 mhs.removeSearchProgressListener(listenWrapper);
             }
-            else if(serv instanceof FileHistoryService
-                    && descriptor instanceof MetaContact)
+            else if(serv instanceof FileHistoryService service
+                    && descriptor instanceof MetaContact contact1)
             {
                 result.addAll(
-                    ((FileHistoryService)serv).findByEndDate(
-                        (MetaContact)descriptor, endDate));
+                    service.findByEndDate(
+                        contact1, endDate));
             }
-            else if(serv instanceof CallHistoryService)
+            else if(serv instanceof CallHistoryService chs)
             {
-                CallHistoryService chs = (CallHistoryService)serv;
                 listenWrapper.setIx(i);
                 chs.addSearchProgressListener(listenWrapper);
                 result.addAll(
@@ -216,37 +210,34 @@ public class MetaHistoryServiceImpl
         {
             Class<?> name = services[i];
             Object serv = getService(name);
-            if(serv instanceof MessageHistoryService)
+            if(serv instanceof MessageHistoryService mhs)
             {
-                MessageHistoryService mhs =
-                    (MessageHistoryService)serv;
                 listenWrapper.setIx(i);
                 mhs.addSearchProgressListener(listenWrapper);
 
-                if(descriptor instanceof MetaContact)
+                if(descriptor instanceof MetaContact contact)
                 {
                     result.addAll(
                         mhs.findByPeriod(
-                            (MetaContact)descriptor, startDate, endDate));
+                            contact, startDate, endDate));
                 }
-                else if(descriptor instanceof ChatRoom)
+                else if(descriptor instanceof ChatRoom room)
                 {
                     result.addAll(
                         mhs.findByPeriod(
-                            (ChatRoom)descriptor, startDate, endDate));
+                            room, startDate, endDate));
                 }
                 mhs.removeSearchProgressListener(listenWrapper);
             }
-            else if(serv instanceof FileHistoryService
-                    && descriptor instanceof MetaContact)
+            else if(serv instanceof FileHistoryService service
+                    && descriptor instanceof MetaContact contact1)
             {
                 result.addAll(
-                    ((FileHistoryService)serv).findByPeriod(
-                        (MetaContact)descriptor, startDate, endDate));
+                    service.findByPeriod(
+                        contact1, startDate, endDate));
             }
-            else if(serv instanceof CallHistoryService)
+            else if(serv instanceof CallHistoryService chs)
             {
-                CallHistoryService chs = (CallHistoryService)serv;
                 listenWrapper.setIx(i);
                 chs.addSearchProgressListener(listenWrapper);
                 result.addAll(
@@ -311,43 +302,40 @@ public class MetaHistoryServiceImpl
         {
             Class<?> name = services[i];
             Object serv = getService(name);
-            if(serv instanceof MessageHistoryService)
+            if(serv instanceof MessageHistoryService mhs)
             {
-                MessageHistoryService mhs =
-                    (MessageHistoryService)serv;
                 listenWrapper.setIx(i);
                 mhs.addSearchProgressListener(listenWrapper);
 
-                if(descriptor instanceof MetaContact)
+                if(descriptor instanceof MetaContact contact)
                 {
                     result.addAll(
                         mhs.findByPeriod(
-                            (MetaContact)descriptor,
+                            contact,
                             startDate, endDate,
                             keywords, caseSensitive));
                 }
-                else if(descriptor instanceof ChatRoom)
+                else if(descriptor instanceof ChatRoom room)
                 {
                     result.addAll(
                         mhs.findByPeriod(
-                            (ChatRoom)descriptor,
+                            room,
                             startDate, endDate,
                             keywords, caseSensitive));
                 }
                 mhs.removeSearchProgressListener(listenWrapper);
             }
-            else if(serv instanceof FileHistoryService
-                    && descriptor instanceof MetaContact)
+            else if(serv instanceof FileHistoryService service
+                    && descriptor instanceof MetaContact contact1)
             {
                 result.addAll(
-                    ((FileHistoryService)serv).findByPeriod(
-                        (MetaContact)descriptor,
+                    service.findByPeriod(
+                        contact1,
                         startDate, endDate,
                         keywords, caseSensitive));
             }
-            else if(serv instanceof CallHistoryService)
+            else if(serv instanceof CallHistoryService chs)
             {
-                CallHistoryService chs = (CallHistoryService)serv;
                 listenWrapper.setIx(i);
                 chs.addSearchProgressListener(listenWrapper);
                 Collection<CallRecord> cs =
@@ -454,39 +442,36 @@ public class MetaHistoryServiceImpl
         {
             Class<?> name = services[i];
             Object serv = getService(name);
-            if(serv instanceof MessageHistoryService)
+            if(serv instanceof MessageHistoryService mhs)
             {
-                MessageHistoryService mhs =
-                    (MessageHistoryService)serv;
                 listenWrapper.setIx(i);
                 mhs.addSearchProgressListener(listenWrapper);
 
-                if(descriptor instanceof MetaContact)
+                if(descriptor instanceof MetaContact contact)
                 {
                     result.addAll(
                         mhs.findByKeywords(
-                            (MetaContact)descriptor, keywords, caseSensitive));
+                            contact, keywords, caseSensitive));
                 }
-                else if(descriptor instanceof ChatRoom)
+                else if(descriptor instanceof ChatRoom room)
                 {
                     result.addAll(
                         mhs.findByKeywords(
-                            (ChatRoom)descriptor,
+                            room,
                             keywords, caseSensitive));
                 }
                 mhs.removeSearchProgressListener(listenWrapper);
             }
-            else if(serv instanceof FileHistoryService
-                    && descriptor instanceof MetaContact)
+            else if(serv instanceof FileHistoryService service
+                    && descriptor instanceof MetaContact contact1)
             {
                 result.addAll(
-                    ((FileHistoryService)serv).findByKeywords(
-                        (MetaContact)descriptor,
+                    service.findByKeywords(
+                        contact1,
                         keywords, caseSensitive));
             }
-            else if(serv instanceof CallHistoryService)
+            else if(serv instanceof CallHistoryService chs)
             {
-                CallHistoryService chs = (CallHistoryService)serv;
                 listenWrapper.setIx(i);
                 chs.addSearchProgressListener(listenWrapper);
 
@@ -535,40 +520,37 @@ public class MetaHistoryServiceImpl
         {
             Class<?> name = services[i];
             Object serv = getService(name);
-            if(serv instanceof MessageHistoryService)
+            if(serv instanceof MessageHistoryService mhs)
             {
-                MessageHistoryService mhs =
-                    (MessageHistoryService)serv;
                 listenWrapper.setIx(i);
                 mhs.addSearchProgressListener(listenWrapper);
 
-                if(descriptor instanceof MetaContact)
+                if(descriptor instanceof MetaContact contact)
                 {
                     result.addAll(
                         mhs.findLast(
-                            (MetaContact)descriptor,
+                            contact,
                             count));
                 }
-                else if(descriptor instanceof ChatRoom)
+                else if(descriptor instanceof ChatRoom room)
                 {
                     result.addAll(
                         mhs.findLast(
-                            (ChatRoom)descriptor,
+                            room,
                             count));
                 }
                 mhs.removeSearchProgressListener(listenWrapper);
             }
-            else if(serv instanceof FileHistoryService
-                    && descriptor instanceof MetaContact)
+            else if(serv instanceof FileHistoryService service
+                    && descriptor instanceof MetaContact contact1)
             {
                 result.addAll(
-                    ((FileHistoryService)serv).findLast(
-                        (MetaContact)descriptor,
+                    service.findLast(
+                        contact1,
                         count));
             }
-            else if(serv instanceof CallHistoryService)
+            else if(serv instanceof CallHistoryService chs)
             {
-                CallHistoryService chs = (CallHistoryService)serv;
                 listenWrapper.setIx(i);
                 chs.addSearchProgressListener(listenWrapper);
                 result.addAll(
@@ -612,43 +594,40 @@ public class MetaHistoryServiceImpl
         {
             Class<?> name = services[i];
             Object serv = getService(name);
-            if(serv instanceof MessageHistoryService)
+            if(serv instanceof MessageHistoryService mhs)
             {
-                MessageHistoryService mhs =
-                    (MessageHistoryService)serv;
                 listenWrapper.setIx(i);
                 mhs.addSearchProgressListener(listenWrapper);
 
-                if(descriptor instanceof MetaContact)
+                if(descriptor instanceof MetaContact contact)
                 {
                     result.addAll(
                         mhs.findFirstMessagesAfter(
-                            (MetaContact)descriptor,
+                            contact,
                             date,
                             count));
                 }
-                else if(descriptor instanceof ChatRoom)
+                else if(descriptor instanceof ChatRoom room)
                 {
                     result.addAll(
                         mhs.findFirstMessagesAfter(
-                            (ChatRoom)descriptor,
+                            room,
                             date,
                             count));
                 }
                 mhs.removeSearchProgressListener(listenWrapper);
             }
-            else if(serv instanceof FileHistoryService
-                    && descriptor instanceof MetaContact)
+            else if(serv instanceof FileHistoryService service
+                    && descriptor instanceof MetaContact contact1)
             {
                 result.addAll(
-                    ((FileHistoryService)serv).findFirstRecordsAfter(
-                        (MetaContact)descriptor,
+                    service.findFirstRecordsAfter(
+                        contact1,
                         date,
                         count));
             }
-            else if(serv instanceof CallHistoryService)
+            else if(serv instanceof CallHistoryService chs)
             {
-                CallHistoryService chs = (CallHistoryService)serv;
                 listenWrapper.setIx(i);
                 chs.addSearchProgressListener(listenWrapper);
 
@@ -701,43 +680,40 @@ public class MetaHistoryServiceImpl
         {
             Class<?> name = services[i];
             Object serv = getService(name);
-            if(serv instanceof MessageHistoryService)
+            if(serv instanceof MessageHistoryService mhs)
             {
-                MessageHistoryService mhs =
-                    (MessageHistoryService)serv;
                 listenWrapper.setIx(i);
                 mhs.addSearchProgressListener(listenWrapper);
 
-                if(descriptor instanceof MetaContact)
+                if(descriptor instanceof MetaContact contact)
                 {
                     result.addAll(
                         mhs.findLastMessagesBefore(
-                            (MetaContact)descriptor,
+                            contact,
                             date,
                             count));
                 }
-                else if(descriptor instanceof ChatRoom)
+                else if(descriptor instanceof ChatRoom room)
                 {
                     result.addAll(
                         mhs.findLastMessagesBefore(
-                            (ChatRoom)descriptor,
+                            room,
                             date,
                             count));
                 }
                 mhs.removeSearchProgressListener(listenWrapper);
             }
-            else if(serv instanceof FileHistoryService
-                    && descriptor instanceof MetaContact)
+            else if(serv instanceof FileHistoryService service
+                    && descriptor instanceof MetaContact contact1)
             {
                 result.addAll(
-                    ((FileHistoryService)serv).findLastRecordsBefore(
-                        (MetaContact)descriptor,
+                    service.findLastRecordsBefore(
+                        contact1,
                         date,
                         count));
             }
-            else if(serv instanceof CallHistoryService)
+            else if(serv instanceof CallHistoryService chs)
             {
-                CallHistoryService chs = (CallHistoryService)serv;
                 listenWrapper.setIx(i);
                 chs.addSearchProgressListener(listenWrapper);
 
@@ -915,18 +891,18 @@ public class MetaHistoryServiceImpl
         private Date getDate(Object o)
         {
             Date date = new Date(0);
-            if(o instanceof MessageDeliveredEvent)
-                date = ((MessageDeliveredEvent)o).getTimestamp();
-            else if(o instanceof MessageReceivedEvent)
-                date = ((MessageReceivedEvent)o).getTimestamp();
-            else if(o instanceof ChatRoomMessageDeliveredEvent)
-                date = ((ChatRoomMessageDeliveredEvent)o).getTimestamp();
-            else if(o instanceof ChatRoomMessageReceivedEvent)
-                date = ((ChatRoomMessageReceivedEvent)o).getTimestamp();
-            else if(o instanceof CallRecord)
-                date = ((CallRecord)o).getStartTime();
-            else if(o instanceof FileRecord)
-                date = ((FileRecord)o).getDate();
+            if(o instanceof MessageDeliveredEvent event3)
+                date = event3.getTimestamp();
+            else if(o instanceof MessageReceivedEvent event2)
+                date = event2.getTimestamp();
+            else if(o instanceof ChatRoomMessageDeliveredEvent event1)
+                date = event1.getTimestamp();
+            else if(o instanceof ChatRoomMessageReceivedEvent event)
+                date = event.getTimestamp();
+            else if(o instanceof CallRecord record1)
+                date = record1.getStartTime();
+            else if(o instanceof FileRecord record)
+                date = record.getDate();
 
             return date;
         }

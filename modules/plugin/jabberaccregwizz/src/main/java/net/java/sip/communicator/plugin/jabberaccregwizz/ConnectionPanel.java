@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.jabberaccregwizz;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -42,6 +43,7 @@ public class ConnectionPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private final static long serialVersionUID = 0L;
 
     private final TransparentPanel mainPanel = new TransparentPanel();

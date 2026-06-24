@@ -42,6 +42,7 @@ public class ErrorDialog
                 HyperlinkListener,
                 Skinnable
 {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

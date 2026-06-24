@@ -306,8 +306,8 @@ public abstract class MUCService
         OperationSet opSet
             = protocolProvider.getOperationSet(OperationSetMultiUserChat.class);
 
-        return (opSet instanceof OperationSetMultiUserChat)
-            ? (OperationSetMultiUserChat) opSet
+        return (opSet instanceof OperationSetMultiUserChat osmuc)
+            ? osmuc
             : null;
     }
 

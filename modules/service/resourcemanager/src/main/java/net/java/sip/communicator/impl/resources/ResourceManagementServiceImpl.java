@@ -162,9 +162,9 @@ public class ResourceManagementServiceImpl
             {
                 colorPack = resourcePack;
             }
-            else if(resourcePack instanceof ImagePack && imagePack == null)
+            else if(resourcePack instanceof ImagePack pack1 && imagePack == null)
             {
-                imagePack = (ImagePack) resourcePack;
+                imagePack = pack1;
             }
             else if(resourcePack instanceof SoundPack && soundPack == null)
             {
@@ -174,10 +174,10 @@ public class ResourceManagementServiceImpl
             {
                 settingsPack = resourcePack;
             }
-            else if(resourcePack instanceof LanguagePack
+            else if(resourcePack instanceof LanguagePack pack
                 && languagePack == null)
             {
-                languagePack = (LanguagePack) resourcePack;
+                languagePack = pack;
                 languageLocale = Locale.getDefault();
                 languageResources = resourcePack.getResources();
             }

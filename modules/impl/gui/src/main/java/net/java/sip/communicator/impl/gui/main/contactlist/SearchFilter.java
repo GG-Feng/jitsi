@@ -121,9 +121,9 @@ public class SearchFilter
         if (filterQuery.isCanceled())
             return;
 
-        if(sourceContactList instanceof TreeContactList)
+        if(sourceContactList instanceof TreeContactList list)
         {
-            ((TreeContactList) sourceContactList).setAutoSectionAllowed(true);
+            list.setAutoSectionAllowed(true);
         }
 
         // Then we apply the filter on all its contact sources.
@@ -181,9 +181,9 @@ public class SearchFilter
             = contactSource.getContactSourceService();
 
         ContactQuery contactQuery;
-        if (sourceService instanceof ExtendedContactSourceService)
+        if (sourceService instanceof ExtendedContactSourceService service)
             contactQuery
-                = ((ExtendedContactSourceService) sourceService)
+                = service
                     .createContactQuery(filterPattern);
         else
             contactQuery = sourceService.createContactQuery(filterString);

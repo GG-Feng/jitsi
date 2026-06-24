@@ -261,8 +261,9 @@ public class OperationSetDesktopStreamingJabberImpl
         if (parentProvider.getConnection() == null)
         {
             throw new OperationFailedException(
-                    "Failed to create OutgoingJingleSession.\n"
-                    + "we don't have a valid XMPPConnection."
+                    """
+                    Failed to create OutgoingJingleSession.
+                    we don't have a valid XMPPConnection."""
                     , OperationFailedException.INTERNAL_ERROR);
         }
 

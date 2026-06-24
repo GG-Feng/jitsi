@@ -56,9 +56,8 @@ public class ChatRoomContactListTransferHandler
      */
     public Transferable createTransferable(JComponent component)
     {
-        if (component instanceof JList)
+        if (component instanceof JList list)
         {
-            JList list = (JList) component;
             return new ContactListTransferable(
                 list.getSelectedIndex(), list.getSelectedValue());
         }
@@ -125,20 +124,18 @@ public class ChatRoomContactListTransferHandler
             }
 
             if (o instanceof ChatContact
-                && comp instanceof ChatRoomContactList)
+                && comp instanceof ChatRoomContactList list)
             {
                 ChatContact<? extends Contact> chatContact
                     = (ChatContact<? extends Contact>) o;
                 Contact transferredContact = chatContact.getDescriptor();
-                ChatRoomContactList list = (ChatRoomContactList) comp;
 
                 Object dest = list.getSelectedValue();
 
                 if (transferredContact != null)
                 {
-                    if (dest instanceof MetaContact)
+                    if (dest instanceof MetaContact destContact)
                     {
-                        MetaContact destContact = (MetaContact) dest;
                         if (transferredContact != destContact)
                         {
                             MetaContactListManager.moveContactToMetaContact(
@@ -146,9 +143,8 @@ public class ChatRoomContactListTransferHandler
                         }
                         return true;
                     }
-                    else if (dest instanceof MetaContactGroup)
+                    else if (dest instanceof MetaContactGroup destGroup)
                     {
-                        MetaContactGroup destGroup = (MetaContactGroup) dest;
                         MetaContactListManager.moveContactToGroup(
                             transferredContact, destGroup);
                         return true;
@@ -173,9 +169,9 @@ public class ChatRoomContactListTransferHandler
     {
         ChatContactCellRenderer renderer = null;
 
-        if (t instanceof ContactListTransferable)
+        if (t instanceof ContactListTransferable listTransferable)
         {
-            ContactListTransferable transferable = ((ContactListTransferable) t);
+            ContactListTransferable transferable = listTransferable;
 
             try
             {
@@ -268,8 +264,8 @@ public class ChatRoomContactListTransferHandler
             }
             else if (DataFlavor.stringFlavor.equals(flavor))
             {
-                if (transferredObject instanceof ChatContact)
-                    return ((ChatContact) transferredObject).getUID();
+                if (transferredObject instanceof ChatContact contact)
+                    return contact.getUID();
             }
             else
                 throw new UnsupportedFlavorException(flavor);

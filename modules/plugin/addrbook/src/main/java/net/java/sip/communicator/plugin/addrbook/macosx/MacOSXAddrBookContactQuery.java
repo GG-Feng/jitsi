@@ -590,9 +590,8 @@ public class MacOSXAddrBookContactQuery
             int property = i;
             Object value = values[property];
 
-            if (value instanceof String)
+            if (value instanceof String stringValue)
             {
-                String stringValue = (String) value;
 
                 if (stringValue.length() != 0)
                 {
@@ -612,10 +611,10 @@ public class MacOSXAddrBookContactQuery
                                     property));
                 }
             }
-            else if (value instanceof Object[])
+            else if (value instanceof Object[] objects)
             {
                 parseMultiDetails(contactDetails,
-                                  (Object[]) value,
+                                  objects,
                                   property,
                                   null,
                                   id);
@@ -647,9 +646,8 @@ public class MacOSXAddrBookContactQuery
         {
             Object subValue = multiValue[multiValueIndex];
 
-            if (subValue instanceof String)
+            if (subValue instanceof String stringSubValue)
             {
-                String stringSubValue = (String) subValue;
 
                 if (stringSubValue.length() != 0)
                 {
@@ -673,16 +671,16 @@ public class MacOSXAddrBookContactQuery
                                     property));
                 }
             }
-            else if (subValue instanceof Object[])
+            else if (subValue instanceof Object[] objects)
             {
                 String l = null;
 
                 Object lObject = multiValue[multiValueIndex + 1];
-                if(lObject instanceof String)
-                    l = (String)lObject;
+                if(lObject instanceof String string)
+                    l = string;
 
                 parseMultiDetails(contactDetails,
-                                  (Object[]) subValue,
+                                  objects,
                                   property,
                                   l,
                                   id);
@@ -703,53 +701,53 @@ public class MacOSXAddrBookContactQuery
     private static String getDisplayName(Object[] values)
     {
         long personFlags
-            = (values[kABPersonFlags] instanceof Long)
-                ? ((Long) values[kABPersonFlags]).longValue()
+            = (values[kABPersonFlags] instanceof Long l)
+                ? l.longValue()
                 : 0;
         String displayName;
 
         if ((personFlags & kABShowAsMask) == kABShowAsCompany)
         {
             displayName
-                = (values[kABOrganizationProperty] instanceof String)
-                    ? (String) values[kABOrganizationProperty]
+                = (values[kABOrganizationProperty] instanceof String s)
+                    ? s
                     : "";
             if (displayName.length() != 0)
                 return displayName;
         }
 
         displayName
-            = (values[kABNicknameProperty] instanceof String)
-                ? (String) values[kABNicknameProperty]
+            = (values[kABNicknameProperty] instanceof String s)
+                ? s
                 : "";
         if (displayName.length() != 0)
             return displayName;
 
         String firstName
-            = (values[kABFirstNameProperty] instanceof String)
-                ? (String) values[kABFirstNameProperty]
+            = (values[kABFirstNameProperty] instanceof String s)
+                ? s
                 : "";
 
         if ((firstName.length() == 0)
-                && (values[kABFirstNamePhoneticProperty] instanceof String))
+                && (values[kABFirstNamePhoneticProperty] instanceof String string))
         {
-            firstName = (String) values[kABFirstNamePhoneticProperty];
+            firstName = string;
         }
 
         String lastName
-            = (values[kABLastNameProperty] instanceof String)
-                ? (String) values[kABLastNameProperty]
+            = (values[kABLastNameProperty] instanceof String s)
+                ? s
                 : "";
 
         if ((lastName.length() == 0)
-                && (values[kABLastNamePhoneticProperty] instanceof String))
-            lastName = (String) values[kABLastNamePhoneticProperty];
+                && (values[kABLastNamePhoneticProperty] instanceof String string1))
+            lastName = string1;
         if ((lastName.length() == 0)
-                && (values[kABMiddleNameProperty] instanceof String))
-            lastName = (String) values[kABMiddleNameProperty];
+                && (values[kABMiddleNameProperty] instanceof String string2))
+            lastName = string2;
         if ((lastName.length() == 0)
-                && (values[kABMiddleNamePhoneticProperty] instanceof String))
-            lastName = (String) values[kABMiddleNamePhoneticProperty];
+                && (values[kABMiddleNamePhoneticProperty] instanceof String string3))
+            lastName = string3;
 
         if (firstName.length() == 0)
             displayName = lastName;
@@ -767,9 +765,8 @@ public class MacOSXAddrBookContactQuery
         {
             Object value = values[i];
 
-            if (value instanceof String)
+            if (value instanceof String stringValue)
             {
-                String stringValue = (String) value;
 
                 if (stringValue.length() != 0)
                 {
@@ -777,9 +774,8 @@ public class MacOSXAddrBookContactQuery
                     break;
                 }
             }
-            else if (value instanceof Object[])
+            else if (value instanceof Object[] multiValue)
             {
-                Object[] multiValue = (Object[]) value;
 
                 for (int multiValueIndex = 0;
                         multiValueIndex < multiValue.length;
@@ -787,9 +783,8 @@ public class MacOSXAddrBookContactQuery
                 {
                     Object subValue = multiValue[multiValueIndex];
 
-                    if (subValue instanceof String)
+                    if (subValue instanceof String stringSubValue)
                     {
-                        String stringSubValue = (String) subValue;
 
                         if (stringSubValue.length() != 0)
                         {
@@ -815,14 +810,14 @@ public class MacOSXAddrBookContactQuery
     {
         String organization = "";
         long personFlags
-            = (values[kABPersonFlags] instanceof Long)
-                ? ((Long) values[kABPersonFlags]).longValue()
+            = (values[kABPersonFlags] instanceof Long l)
+                ? l.longValue()
                 : 0;
 
         if ((personFlags & kABShowAsMask) != kABShowAsCompany)
         {
-            organization = (values[kABOrganizationProperty] instanceof String)
-                ? (String) values[kABOrganizationProperty]
+            organization = (values[kABOrganizationProperty] instanceof String s)
+                ? s
                 : "";
         }
 
@@ -1093,22 +1088,21 @@ public class MacOSXAddrBookContactQuery
 
         for (Object value : values)
         {
-            if (value instanceof String)
+            if (value instanceof String string1)
             {
-                if (matches(property, (String) value))
+                if (matches(property, string1))
                     return true;
             }
-            else if (value instanceof Object[])
+            else if (value instanceof Object[] multiValue)
             {
-                Object[] multiValue = (Object[]) value;
 
                 for (int multiValueIndex = 0;
                         multiValueIndex < multiValue.length;
                         multiValueIndex += 2)
                 {
                     Object subValue = multiValue[multiValueIndex];
-                    if ((subValue instanceof String)
-                            && matches(property, (String) subValue))
+                    if ((subValue instanceof String string)
+                            && matches(property, string))
                         return true;
                 }
             }
@@ -1252,16 +1246,13 @@ public class MacOSXAddrBookContactQuery
         SourceContact sourceContact =
             findSourceContactByID(ABRecord_uniqueId(person));
         if(sourceContact != null
-            && sourceContact instanceof MacOSXAddrBookSourceContact)
+            && sourceContact instanceof MacOSXAddrBookSourceContact editableSourceContact)
         {
             // let's update the the details
             Object[] values
                 = ABRecord_valuesForProperties(person, ABPERSON_PROPERTIES);
             String displayName = getDisplayName(values);
             final String id = ABRecord_uniqueId(person);
-
-            MacOSXAddrBookSourceContact editableSourceContact
-                = (MacOSXAddrBookSourceContact)sourceContact;
 
             editableSourceContact.setDisplayName(displayName);
             editableSourceContact.setDisplayDetails(getOrganization(values));

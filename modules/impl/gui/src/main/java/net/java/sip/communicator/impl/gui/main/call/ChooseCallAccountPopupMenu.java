@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.gui.main.call;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -50,6 +51,7 @@ public class ChooseCallAccountPopupMenu
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -163,11 +165,11 @@ public class ChooseCallAccountPopupMenu
 
         for (Object o : telephonyObjects)
         {
-            if (o instanceof UIContactDetailImpl)
+            if (o instanceof UIContactDetailImpl impl)
                 this.addTelephonyContactItem(
-                    (UIContactDetailImpl) o, opSetClass);
-            else if (o instanceof ChatTransport)
-                this.addTelephonyChatTransportItem((ChatTransport) o,
+                    impl, opSetClass);
+            else if (o instanceof ChatTransport transport)
+                this.addTelephonyChatTransportItem(transport,
                         opSetClass);
         }
     }
@@ -327,8 +329,8 @@ public class ChooseCallAccountPopupMenu
         else
         {
             Component lastComp = getComponent(getComponentCount() - 1);
-            if (lastComp instanceof ContactMenuItem)
-                category = ((ContactMenuItem) lastComp).getCategory();
+            if (lastComp instanceof ContactMenuItem item)
+                category = item.getCategory();
 
             if (category != null
                 && category.equals(ContactDetail.Category.Phone))
@@ -350,9 +352,9 @@ public class ChooseCallAccountPopupMenu
         {
             Component c = getComponent(i);
 
-            if (c instanceof ContactMenuItem)
+            if (c instanceof ContactMenuItem item)
             {
-                String category = ((ContactMenuItem) c).getCategory();
+                String category = item.getCategory();
                 if (category == null
                     || !category.equals(ContactDetail.Category.Phone))
                 continue;
@@ -526,6 +528,7 @@ public class ChooseCallAccountPopupMenu
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private final ProtocolProviderService protocolProvider;
@@ -569,6 +572,7 @@ public class ChooseCallAccountPopupMenu
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private final UIContactDetailImpl contact;
@@ -639,6 +643,7 @@ public class ChooseCallAccountPopupMenu
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private final ChatTransport chatTransport;
@@ -680,9 +685,8 @@ public class ChooseCallAccountPopupMenu
         Component[] components = getComponents();
         for(Component component : components)
         {
-            if(component instanceof Skinnable)
+            if(component instanceof Skinnable skinnableComponent)
             {
-                Skinnable skinnableComponent = (Skinnable) component;
                 skinnableComponent.loadSkin();
             }
         }

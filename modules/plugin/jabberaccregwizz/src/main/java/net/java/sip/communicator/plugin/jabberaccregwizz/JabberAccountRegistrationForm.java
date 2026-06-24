@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.jabberaccregwizz;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -42,6 +43,7 @@ public class JabberAccountRegistrationForm
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final AccountPanel accountPanel;

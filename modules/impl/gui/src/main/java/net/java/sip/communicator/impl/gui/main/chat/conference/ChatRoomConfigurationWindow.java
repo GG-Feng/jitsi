@@ -370,9 +370,9 @@ public class ChatRoomConfigurationWindow
                 }
 
                 JComponent c = uiFieldsTable.get(formField.getName());
-                if (c instanceof JTextComponent)
+                if (c instanceof JTextComponent component)
                 {
-                    String newValue = ((JTextComponent) c).getText();
+                    String newValue = component.getText();
 
                     if (formField.getType().equals(
                         ChatRoomConfigurationFormField.TYPE_ID_MULTI))
@@ -390,14 +390,14 @@ public class ChatRoomConfigurationWindow
                         formField.addValue(newValue);
                     }
                 }
-                else if (c instanceof AbstractButton)
+                else if (c instanceof AbstractButton abstractButton)
                 {
-                    boolean isSelected = ((AbstractButton) c).isSelected();
+                    boolean isSelected = abstractButton.isSelected();
                     formField.addValue(isSelected);
                 }
-                else if (c instanceof JComboBox)
+                else if (c instanceof JComboBox box)
                 {
-                    Object selectedObject = ((JComboBox) c).getSelectedItem();
+                    Object selectedObject = box.getSelectedItem();
                     formField.addValue(selectedObject);
                 }
                 else if (c instanceof JPanel)

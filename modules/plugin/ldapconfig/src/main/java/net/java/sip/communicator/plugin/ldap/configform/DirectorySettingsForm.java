@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.ldap.configform;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -31,6 +32,7 @@ import net.java.sip.communicator.service.ldap.LdapConstants.Auth;
 import net.java.sip.communicator.service.ldap.LdapConstants.Encryption;
 import net.java.sip.communicator.service.ldap.LdapConstants.Scope;
 import net.java.sip.communicator.plugin.desktoputil.*;
+
 //disambiguation
 
 /**
@@ -46,6 +48,7 @@ public class DirectorySettingsForm
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -802,12 +805,12 @@ public class DirectorySettingsForm
 
         if(settings.getPort() != 0)
         {
-            this.portModel.setValue(new Integer(settings.getPort()));
+            this.portModel.setValue(Integer.valueOf(settings.getPort()));
         }
         else
         {
             this.portModel.setValue(
-                    new Integer(settings.getEncryption().defaultPort()));
+                Integer.valueOf(settings.getEncryption().defaultPort()));
         }
 
         this.bindDNField.setText(settings.getBindDN());
@@ -964,16 +967,14 @@ public class DirectorySettingsForm
             {
                 if(port == LdapConstants.Encryption.CLEAR.defaultPort())
                 {
-                    portSpinner.setValue(new Integer(
-                            LdapConstants.Encryption.SSL.defaultPort()));
+                    portSpinner.setValue(Integer.valueOf(LdapConstants.Encryption.SSL.defaultPort()));
                 }
             }
             else
             {
                 if(port == LdapConstants.Encryption.SSL.defaultPort())
                 {
-                    portSpinner.setValue(new Integer(
-                            LdapConstants.Encryption.CLEAR.defaultPort()));
+                    portSpinner.setValue(Integer.valueOf(LdapConstants.Encryption.CLEAR.defaultPort()));
                 }
             }
         }

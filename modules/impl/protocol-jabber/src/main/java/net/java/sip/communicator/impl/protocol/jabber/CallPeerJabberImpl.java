@@ -387,10 +387,10 @@ public class CallPeerJabberImpl
                 {
                     reason.setOtherExtension(reasonOtherExtension);
                 }
-                else if(reasonOtherExtension instanceof ReasonPacketExtension)
+                else if(reasonOtherExtension instanceof ReasonPacketExtension extension)
                 {
                     responseIQ.setReason(
-                        (ReasonPacketExtension)reasonOtherExtension);
+                        extension);
                 }
             }
 

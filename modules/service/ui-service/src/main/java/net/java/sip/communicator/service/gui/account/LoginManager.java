@@ -369,7 +369,7 @@ public class LoginManager
 
         if (status == null
             || status.equals(GlobalStatusEnum.ONLINE_STATUS)
-            || ((status instanceof PresenceStatus) && (((PresenceStatus) status)
+            || ((status instanceof PresenceStatus presenceStatus) && (presenceStatus
                 .getStatus() >= PresenceStatus.ONLINE_THRESHOLD)))
         {
             login(protocolProvider);

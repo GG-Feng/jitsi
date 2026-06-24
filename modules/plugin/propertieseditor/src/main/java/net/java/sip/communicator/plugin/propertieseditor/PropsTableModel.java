@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.propertieseditor;
 
 import java.beans.*;
+import java.io.Serial;
 
 import javax.swing.table.*;
 
@@ -34,6 +35,7 @@ public class PropsTableModel
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private final ConfigurationService confService

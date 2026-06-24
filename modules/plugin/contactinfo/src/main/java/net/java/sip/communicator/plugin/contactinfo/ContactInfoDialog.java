@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.contactinfo;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
@@ -37,6 +38,7 @@ public class ContactInfoDialog
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

@@ -48,6 +48,7 @@ public class ThunderbirdConfigForm
                DocumentListener
 {
     /** Serial version UID. */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /** Resource service */

@@ -18,7 +18,8 @@
 package net.java.sip.communicator.impl.configuration;
 
 import java.io.*;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.attribute.*;
 import java.util.*;
 import lombok.extern.slf4j.*;
@@ -148,7 +149,7 @@ public class ConfigurationActivator
                     add(PosixFilePermission.OWNER_EXECUTE);
                 }};
                 Files.setPosixFilePermissions(
-                    Paths.get(homeFolder.getAbsolutePath()), perms);
+                    Path.of(homeFolder.getAbsolutePath()), perms);
 
             String fileName = cs.getConfigurationFilename();
             if(fileName != null)
@@ -162,7 +163,7 @@ public class ConfigurationActivator
                             add(PosixFilePermission.OWNER_WRITE);
                         }};
                     Files.setPosixFilePermissions(
-                        Paths.get(cf.getAbsolutePath()), perms);
+                        Path.of(cf.getAbsolutePath()), perms);
                 }
             }
         }

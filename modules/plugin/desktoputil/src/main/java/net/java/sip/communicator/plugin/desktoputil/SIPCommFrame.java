@@ -20,6 +20,7 @@ package net.java.sip.communicator.plugin.desktoputil;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.*;
+import java.io.Serial;
 import java.net.*;
 import java.util.*;
 import java.util.List;
@@ -46,6 +47,7 @@ public class SIPCommFrame
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -146,7 +148,7 @@ public class SIPCommFrame
         {
             List<Image> logos = new ArrayList<Image>(6)
             {
-                private static final long serialVersionUID = 0L;
+                @Serial private static final long serialVersionUID = 0L;
                 {
                     add(DesktopUtilActivator.getImage(
                         "service.gui.SIP_COMMUNICATOR_LOGO"));
@@ -214,6 +216,7 @@ public class SIPCommFrame
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         public void actionPerformed(ActionEvent e)
@@ -233,6 +236,7 @@ public class SIPCommFrame
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         public void actionPerformed(ActionEvent e)
@@ -644,9 +648,8 @@ public class SIPCommFrame
      */
     public void update(Observable obs, Object arg)
     {
-        if (obs instanceof KeybindingSet)
+        if (obs instanceof KeybindingSet changedBindings)
         {
-            KeybindingSet changedBindings = (KeybindingSet) obs;
 
             resetInputMap();
             for (Map.Entry<KeyStroke, String> key2action : changedBindings
@@ -666,6 +669,7 @@ public class SIPCommFrame
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private boolean isColorBgEnabled;
@@ -735,7 +739,7 @@ public class SIPCommFrame
                 DesktopUtilActivator.getResources();
 
             isColorBgEnabled =
-                new Boolean(resources.getSettingsString(
+                Boolean.valueOf(resources.getSettingsString(
                     "impl.gui.IS_WINDOW_COLOR_BACKGROUND_ENABLED"))
                     .booleanValue();
 
@@ -754,7 +758,7 @@ public class SIPCommFrame
             }
 
             isImageBgEnabled =
-                new Boolean(resources.getSettingsString(
+                Boolean.valueOf(resources.getSettingsString(
                     "impl.gui.IS_WINDOW_IMAGE_BACKGROUND_ENABLED"))
                     .booleanValue();
 

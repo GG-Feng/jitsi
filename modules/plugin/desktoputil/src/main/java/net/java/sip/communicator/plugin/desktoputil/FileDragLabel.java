@@ -40,6 +40,7 @@ public class FileDragLabel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(FileDragLabel.class);
@@ -160,6 +161,7 @@ public class FileDragLabel
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         final static int FILE = 0;

@@ -89,9 +89,9 @@ public class OutgoingFileTransferJabberImpl
 
         // Add this outgoing transfer as a packet interceptor in
         // order to manage thumbnails.
-        if (file instanceof ThumbnailedFile
-             && ((ThumbnailedFile) file).getThumbnailData() != null
-             && ((ThumbnailedFile) file).getThumbnailData().length > 0)
+        if (file instanceof ThumbnailedFile thumbnailedFile
+             && thumbnailedFile.getThumbnailData() != null
+             && thumbnailedFile.getThumbnailData().length > 0)
         {
             try
             {

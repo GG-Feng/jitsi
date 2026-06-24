@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.customcontrols;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.table.*;
@@ -38,6 +39,7 @@ public class LabelTableCellRenderer
     extends JLabel
     implements TableCellRenderer
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     public LabelTableCellRenderer()
@@ -51,22 +53,18 @@ public class LabelTableCellRenderer
             boolean isSelected, boolean hasFocus, int row, int column)
     {
 
-        if(value instanceof JLabel) {
-            JLabel labelValue = (JLabel)value;
+        if(value instanceof JLabel labelValue) {
 
             this.setText(labelValue.getText());
             this.setIcon(labelValue.getIcon());
         }
-        else if (value instanceof ProtocolProviderService) {
-            ProtocolProviderService pps = (ProtocolProviderService)value;
+        else if (value instanceof ProtocolProviderService pps) {
             this.setText(pps.getAccountID().getDisplayName());
         }
-        else if (value instanceof MetaContactGroup) {
-            MetaContactGroup group = (MetaContactGroup) value;
+        else if (value instanceof MetaContactGroup group) {
             this.setText(group.getGroupName());
         }
-        else if (value instanceof ChatRoomProviderWrapper) {
-            ChatRoomProviderWrapper provider = (ChatRoomProviderWrapper) value;
+        else if (value instanceof ChatRoomProviderWrapper provider) {
             this.setText(
                 provider.getProtocolProvider().getAccountID().getDisplayName());
         } else {

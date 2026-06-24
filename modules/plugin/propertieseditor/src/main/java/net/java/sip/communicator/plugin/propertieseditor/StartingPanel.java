@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.propertieseditor;
 
 import java.awt.*;
+import java.io.Serial;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
 
@@ -36,6 +37,7 @@ public class StartingPanel
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private ConfigurationService confService = PropertiesEditorActivator

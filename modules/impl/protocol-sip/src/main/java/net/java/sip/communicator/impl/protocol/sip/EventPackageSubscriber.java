@@ -157,8 +157,9 @@ public class EventPackageSubscriber
         catch (TransactionUnavailableException ex)
         {
             logger.error(
-                "Failed to create subscriptionTransaction.\n"
-                + "This is most probably a network connection error."
+                """
+                Failed to create subscriptionTransaction.
+                This is most probably a network connection error."""
                 , ex);
             throw new OperationFailedException(
                     "Failed to create the subscription transaction",
@@ -308,8 +309,9 @@ public class EventPackageSubscriber
         catch (TransactionUnavailableException ex)
         {
             logger.error(
-                "Failed to create subscribe transaction.\n"
-                + "This is most probably a network connection error.",
+                """
+                Failed to create subscribe transaction.
+                This is most probably a network connection error.""",
                 ex);
             throw new OperationFailedException(
                     "Failed to create the subscription transaction",

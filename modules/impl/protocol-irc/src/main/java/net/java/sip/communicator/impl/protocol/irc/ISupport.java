@@ -88,7 +88,7 @@ public enum ISupport
         {
             String chanTypes = matcher.group(1);
             String limitValue = matcher.group(2);
-            Integer limit = new Integer(limitValue);
+            Integer limit = Integer.valueOf(limitValue);
             for (char c : chanTypes.toCharArray())
             {
                 destination.put(c, limit);

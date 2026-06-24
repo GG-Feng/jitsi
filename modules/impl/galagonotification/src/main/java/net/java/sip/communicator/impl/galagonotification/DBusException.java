@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.impl.galagonotification;
 
+import java.io.Serial;
+
 /**
  * Implements <tt>Exception</tt> for D-Bus errors reported through the native
  * <tt>DBusError</tt> structure.
@@ -31,6 +33,7 @@ public class DBusException
      * Silences a serialization warning. Besides, we don't have fields of our
      * own so the default serialization routine will always work for us.
      */
+    @Serial
     private static final long serialVersionUID = 0;
 
     /**

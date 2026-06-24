@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.protocol.sip;
 import java.net.URI;
 import java.text.*;
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 import javax.sip.*;
 import javax.sip.address.*;
@@ -136,8 +137,8 @@ public class OperationSetPresenceSipImpl
      * The id used in <tt><tuple></tt>  and <tt><person></tt> elements
      * of pidf documents.
      */
-    private static final String TUPLE_ID = "t" + (long)(Math.random() * 10000);
-    private static final String PERSON_ID = "p" + (long)(Math.random() * 10000);
+    private static final String TUPLE_ID = "t" + (long)(ThreadLocalRandom.current().nextDouble() * 10000);
+    private static final String PERSON_ID = "p" + (long)(ThreadLocalRandom.current().nextDouble() * 10000);
 
     /**
      * XML documents types.
@@ -2310,7 +2311,7 @@ public class OperationSetPresenceSipImpl
 
                  if (tmpContact != null)
                  {
-                     sipcontact.add(new Object[] { tmpContact, new Float(0f) });
+                     sipcontact.add(new Object[] { tmpContact, Float.valueOf(0f) });
                  }
              }
              else
@@ -2347,7 +2348,7 @@ public class OperationSetPresenceSipImpl
                      {
                          if (prioStr == null || prioStr.length() == 0)
                          {
-                             prio = new Float(0f);
+                             prio = Float.valueOf(0f);
                          }
                          else
                          {
@@ -2359,18 +2360,18 @@ public class OperationSetPresenceSipImpl
                          if (logger.isDebugEnabled())
                              logger.debug("contact priority is not a valid float",
                                      e);
-                         prio = new Float(0f);
+                         prio = Float.valueOf(0f);
                      }
 
                      // 0 <= priority <= 1 according to rfc
                      if (prio.floatValue() < 0)
                      {
-                         prio = new Float(0f);
+                         prio = Float.valueOf(0f);
                      }
 
                      if (prio.floatValue() > 1)
                      {
-                         prio = new Float(1f);
+                         prio = Float.valueOf(1f);
                      }
 
                      tab[0] = tmpContact;
@@ -2879,7 +2880,7 @@ public class OperationSetPresenceSipImpl
              // insert the new entry
              curStatus.add(
                  pos,
-                 new Object[] { contact, new Float(priority), presenceState });
+                 new Object[] { contact, Float.valueOf(priority), presenceState });
          }
 
          return curStatus;

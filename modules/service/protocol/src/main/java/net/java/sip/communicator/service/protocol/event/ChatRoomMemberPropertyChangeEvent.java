@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.service.protocol.event;
 
+import java.io.Serial;
+
 import net.java.sip.communicator.service.protocol.*;
 
 /**
@@ -34,6 +36,7 @@ public class ChatRoomMemberPropertyChangeEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

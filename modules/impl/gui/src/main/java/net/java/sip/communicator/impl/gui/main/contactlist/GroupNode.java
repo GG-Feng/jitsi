@@ -403,26 +403,26 @@ public class GroupNode
         {
             TreeNode treeNode = getChildAt(i);
 
-            if (treeNode instanceof ContactNode)
+            if (treeNode instanceof ContactNode node1)
             {
                 UIContactImpl  contact
-                    = ((ContactNode) treeNode).getContactDescriptor();
+                    = node1.getContactDescriptor();
                 synchronized (contact)
                 {
                     contact.setContactNode(null);
                 }
 
             }
-            else if (treeNode instanceof GroupNode)
+            else if (treeNode instanceof GroupNode node)
             {
                 UIGroupImpl group
-                    = ((GroupNode) treeNode).getGroupDescriptor();
+                    = node.getGroupDescriptor();
                 synchronized (group)
                 {
                     group.setGroupNode(null);
                 }
 
-                ((GroupNode) treeNode).clear();
+                node.clear();
             }
         }
         if (children != null)
@@ -541,9 +541,8 @@ public class GroupNode
         JTree tree = treeModel.getParentTree();
         TreeUI treeUI = tree.getUI();
 
-        if (treeUI instanceof SIPCommTreeUI)
+        if (treeUI instanceof SIPCommTreeUI sipCommTreeUI)
         {
-            SIPCommTreeUI sipCommTreeUI = (SIPCommTreeUI) treeUI;
             TreePath oldSelectionPath = tree.getPathForRow(lastSelectedIndex);
             TreePath newSelectionPath = tree.getPathForRow(newSelectedIndex);
 

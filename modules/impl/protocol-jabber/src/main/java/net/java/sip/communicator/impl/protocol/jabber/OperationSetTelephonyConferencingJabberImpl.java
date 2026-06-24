@@ -498,10 +498,10 @@ public class OperationSetTelephonyConferencingJabberImpl
         ConferenceInfoDocument confInfo
                 = super.getCurrentConferenceInfo(callPeer);
 
-        if (callPeer instanceof CallPeerJabberImpl
+        if (callPeer instanceof CallPeerJabberImpl impl
                 && confInfo != null)
         {
-            confInfo.setSid(((CallPeerJabberImpl)callPeer).getSID());
+            confInfo.setSid(impl.getSID());
         }
         return confInfo;
     }

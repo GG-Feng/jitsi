@@ -124,8 +124,8 @@ public class DesktopUtilActivator
                 {
                     ImageIcon imageIcon = null;
 
-                    if(icon instanceof ImageIcon)
-                        imageIcon = (ImageIcon)icon;
+                    if(icon instanceof ImageIcon imageIcon1)
+                        imageIcon = imageIcon1;
 
                     AuthenticationWindowCreator creator
                         = new AuthenticationWindowCreator(

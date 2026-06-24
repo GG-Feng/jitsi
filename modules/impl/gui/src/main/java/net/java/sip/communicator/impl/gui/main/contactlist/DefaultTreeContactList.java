@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.contactlist;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.tree.*;
@@ -42,6 +43,7 @@ public class DefaultTreeContactList
     extends JTree
     implements Skinnable
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -158,13 +160,12 @@ public class DefaultTreeContactList
                 = findTreeCellComponent(currentMouseLocation);
 
             // If we're over a button we show the button tool tip.
-            if (cellComponent instanceof SIPCommButton
-                && ( (((SIPCommButton) cellComponent).getToolTipText() != null
-                        && ((SIPCommButton) cellComponent)
+            if (cellComponent instanceof SIPCommButton button
+                && ( (button.getToolTipText() != null
+                        && button
                             .getToolTipText().length() > 0)
-                    || ((SIPCommButton) cellComponent).getTooltip() != null))
+                    || button.getTooltip() != null))
             {
-                SIPCommButton button = (SIPCommButton)cellComponent;
 
                 tip = (SwingExtendedTooltip) button.getTooltip();
                 if(tip == null)
@@ -192,13 +193,13 @@ public class DefaultTreeContactList
                 = findTreeCellComponent(currentMouseLocation);
 
             // If we're over a button we show the button tool tip.
-            if (cellComponent instanceof SIPCommButton
-                && ((SIPCommButton) cellComponent).getToolTipText() != null
-                && ((SIPCommButton) cellComponent)
+            if (cellComponent instanceof SIPCommButton button1
+                && button1.getToolTipText() != null
+                && button1
                     .getToolTipText().length() > 0)
             {
                 tip = new SwingExtendedTooltip(true);
-                tip.setTitle(((SIPCommButton)cellComponent).getToolTipText());
+                tip.setTitle(button1.getToolTipText());
             }
             else
             {
@@ -209,9 +210,8 @@ public class DefaultTreeContactList
                 tip.setTitle(group.getDisplayName());
             }
         }
-        else if (element instanceof ChatContact<?>)
+        else if (element instanceof ChatContact<?> chatContact)
         {
-            ChatContact<?> chatContact = (ChatContact<?>) element;
 
             ImageIcon avatarImage = chatContact.getAvatar();
 

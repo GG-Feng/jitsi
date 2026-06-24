@@ -71,8 +71,8 @@ public abstract class AbstractQualityControlWrapper<
 
         MediaStream stream = peer.getMediaHandler().getStream(MediaType.VIDEO);
 
-        if(stream instanceof VideoMediaStream)
-            qualityControl = ((VideoMediaStream)stream).getQualityControl();
+        if(stream instanceof VideoMediaStream mediaStream)
+            qualityControl = mediaStream.getQualityControl();
 
         return qualityControl;
     }

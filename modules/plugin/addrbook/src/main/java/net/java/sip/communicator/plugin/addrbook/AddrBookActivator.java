@@ -433,8 +433,8 @@ public class AddrBookActivator
         {
             if (css != null)
             {
-                if (css instanceof AsyncContactSourceService)
-                    ((AsyncContactSourceService) css).stop();
+                if (css instanceof AsyncContactSourceService service)
+                    service.stop();
 
                 if (logger.isInfoEnabled())
                 {

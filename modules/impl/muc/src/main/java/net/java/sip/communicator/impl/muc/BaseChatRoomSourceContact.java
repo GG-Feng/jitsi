@@ -148,8 +148,8 @@ public class BaseChatRoomSourceContact
      */
     public int getIndex()
     {
-        if(parentQuery instanceof ServerChatRoomQuery)
-            return ((ServerChatRoomQuery)parentQuery).indexOf(this);
+        if(parentQuery instanceof ServerChatRoomQuery query)
+            return query.indexOf(this);
         return -1;
     }
 }

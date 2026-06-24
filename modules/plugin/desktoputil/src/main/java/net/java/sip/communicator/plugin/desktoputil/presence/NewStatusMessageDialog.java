@@ -265,9 +265,8 @@ public class NewStatusMessageDialog
         {
             for(Component component : messagePanel.getComponents())
             {
-                if(component instanceof ImageCanvas)
+                if(component instanceof ImageCanvas cmp)
                 {
-                    ImageCanvas cmp = (ImageCanvas)component;
                     cmp.setImage(
                             DesktopUtilActivator.getImage(RENAME_DIALOG_ICON));
                 }

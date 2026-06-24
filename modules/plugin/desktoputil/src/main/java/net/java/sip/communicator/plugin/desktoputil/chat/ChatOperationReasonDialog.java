@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil.chat;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -31,6 +32,7 @@ import net.java.sip.communicator.plugin.desktoputil.*;
  */
 public class ChatOperationReasonDialog extends MessageDialog
 {
+    @Serial
     private static final long serialVersionUID = 3290030744711759011L;
 
     private final JTextField reasonField = new JTextField();

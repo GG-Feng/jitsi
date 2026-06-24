@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.chatroomslist.createforms;
 
 import java.awt.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -41,6 +42,7 @@ public class SelectAccountPanel
     /**
      *
      */
+    @Serial
     private static final long serialVersionUID = 7709876019954774312L;
 
     private final JScrollPane tablePane = new JScrollPane(
@@ -220,9 +222,8 @@ public class SelectAccountPanel
         for (int i = 0; i < accountsTable.getRowCount(); i ++) {
             Object value = model.getValueAt(i, 0);
 
-            if (value instanceof JRadioButton)
+            if (value instanceof JRadioButton radioButton)
             {
-                JRadioButton radioButton = (JRadioButton) value;
 
                 if(radioButton.isSelected())
                     return true;
@@ -242,8 +243,7 @@ public class SelectAccountPanel
         for (int i = 0; i < accountsTable.getRowCount(); i ++) {
             Object value = model.getValueAt(i, 0);
 
-            if (value instanceof JRadioButton) {
-                JRadioButton radioButton = (JRadioButton)value;
+            if (value instanceof JRadioButton radioButton) {
                 if(radioButton.isSelected()){
                     newChatRoom.setProtocolProvider(
                         (ProtocolProviderService)model.getValueAt(i, 1));

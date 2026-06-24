@@ -62,7 +62,7 @@ public class CertificateServiceImpl
             { ".dll", ".so" }, false),
         new KeyStoreType("PKCS12", new String[]
             { ".p12", ".pfx" }, true),
-        new KeyStoreType(KeyStore.getDefaultType(), new String[]
+        new KeyStoreType("jks", new String[]
             { ".ks", ".jks" }, true)
     );
 
@@ -346,7 +346,7 @@ public class CertificateServiceImpl
         {
             KeyStore ks =
                 KeyStore.getInstance(System.getProperty(
-                    "javax.net.ssl.keyStoreType", KeyStore.getDefaultType()));
+                    "javax.net.ssl.keyStoreType","jks"));
             KeyManagerFactory kmFactory =
                 KeyManagerFactory.getInstance(KeyManagerFactory
                     .getDefaultAlgorithm());
@@ -629,9 +629,9 @@ public class CertificateServiceImpl
         tmFactory.init(ks);
         for (TrustManager m : tmFactory.getTrustManagers())
         {
-            if (m instanceof X509ExtendedTrustManager)
+            if (m instanceof X509ExtendedTrustManager manager)
             {
-                defaultTm = (X509ExtendedTrustManager) m;
+                defaultTm = manager;
                 break;
             }
         }

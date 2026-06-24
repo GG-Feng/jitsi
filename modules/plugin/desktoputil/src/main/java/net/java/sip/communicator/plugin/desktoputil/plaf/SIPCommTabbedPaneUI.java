@@ -661,9 +661,9 @@ public class SIPCommTabbedPaneUI
         int cropx = 0;
         int cropy = 0;
 
-        if (g instanceof Graphics2D)
+        if (g instanceof Graphics2D graphics2D)
         {
-            g2 = (Graphics2D) g;
+            g2 = graphics2D;
 
             AntialiasingManager.activateAntialiasing(g2);
 
@@ -1088,13 +1088,13 @@ public class SIPCommTabbedPaneUI
         {
             JTabbedPane pane = null;
             Object src = e.getSource();
-            if (src instanceof JTabbedPane)
+            if (src instanceof JTabbedPane tabbedPane)
             {
-                pane = (JTabbedPane) src;
+                pane = tabbedPane;
             }
-            else if (src instanceof ScrollableTabButton)
+            else if (src instanceof ScrollableTabButton button)
             {
-                pane = (JTabbedPane) ((ScrollableTabButton) src).getParent();
+                pane = (JTabbedPane) button.getParent();
             }
             else
             {
@@ -1115,13 +1115,13 @@ public class SIPCommTabbedPaneUI
         {
             JTabbedPane pane = null;
             Object src = e.getSource();
-            if (src instanceof JTabbedPane)
+            if (src instanceof JTabbedPane tabbedPane)
             {
-                pane = (JTabbedPane) src;
+                pane = tabbedPane;
             }
-            else if (src instanceof ScrollableTabButton)
+            else if (src instanceof ScrollableTabButton button)
             {
-                pane = (JTabbedPane) ((ScrollableTabButton) src).getParent();
+                pane = (JTabbedPane) button.getParent();
             }
             else
             {
@@ -1258,10 +1258,8 @@ public class SIPCommTabbedPaneUI
                             child.setBounds(tx, ty, vw, vh);
 
                         }
-                        else if (child instanceof ScrollableTabButton)
+                        else if (child instanceof ScrollableTabButton scrollbutton)
                         {
-                            ScrollableTabButton scrollbutton =
-                                (ScrollableTabButton) child;
                             Dimension bsize = scrollbutton.getPreferredSize();
                             int bx = 0;
                             int by = 0;

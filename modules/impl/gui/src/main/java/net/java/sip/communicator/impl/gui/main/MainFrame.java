@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.gui.main;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -70,6 +71,7 @@ public class MainFrame
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -423,7 +425,7 @@ public class MainFrame
                 && callButtonEnabledString.length() > 0)
         {
             isCallButtonEnabled
-                = new Boolean(callButtonEnabledString).booleanValue();
+                = Boolean.valueOf(callButtonEnabledString).booleanValue();
         }
 
         CallHistoryButton historyButton = new CallHistoryButton();
@@ -1059,8 +1061,8 @@ public class MainFrame
         OperationSet opSet
             = protocolProvider.getOperationSet(OperationSetWebContactInfo.class);
 
-        return (opSet instanceof OperationSetWebContactInfo)
-            ? (OperationSetWebContactInfo) opSet
+        return (opSet instanceof OperationSetWebContactInfo oswci)
+            ? oswci
             : null;
     }
 
@@ -1078,8 +1080,8 @@ public class MainFrame
         OperationSet opSet
             = protocolProvider.getOperationSet(OperationSetBasicTelephony.class);
 
-        return (opSet instanceof OperationSetBasicTelephony<?>)
-            ? (OperationSetBasicTelephony<?>) opSet
+        return (opSet instanceof OperationSetBasicTelephony<?> osbt)
+            ? osbt
             : null;
     }
 
@@ -1098,8 +1100,8 @@ public class MainFrame
             = protocolProvider.getOperationSet(
                     OperationSetAdHocMultiUserChat.class);
 
-        return (opSet instanceof OperationSetAdHocMultiUserChat)
-            ? (OperationSetAdHocMultiUserChat) opSet
+        return (opSet instanceof OperationSetAdHocMultiUserChat osahmuc)
+            ? osahmuc
             : null;
     }
 

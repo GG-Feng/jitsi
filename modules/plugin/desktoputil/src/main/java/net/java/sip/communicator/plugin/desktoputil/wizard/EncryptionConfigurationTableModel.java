@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.plugin.desktoputil.wizard;
 
+import java.io.Serial;
 import java.util.*;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
@@ -34,6 +35,7 @@ public class EncryptionConfigurationTableModel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -107,10 +109,10 @@ public class EncryptionConfigurationTableModel
     @Override
     public void setValueAt(Object value, int rowIndex, int columnIndex)
     {
-        if ((columnIndex == 0) && (value instanceof Boolean))
+        if ((columnIndex == 0) && (value instanceof Boolean boolean1))
         {
             this.encryptionProtocolStatus[rowIndex]
-                = ((Boolean) value).booleanValue();
+                = boolean1.booleanValue();
 
             // We fire the update event before setting the configuration
             // property in order to have more reactive user interface.
@@ -173,7 +175,7 @@ public class EncryptionConfigurationTableModel
         {
             encryptionProtocolMap.put(
                     this.encryptionProtocols[i],
-                    new Integer(i));
+                Integer.valueOf(i));
         }
         return encryptionProtocolMap;
     }
@@ -192,7 +194,7 @@ public class EncryptionConfigurationTableModel
         {
             encryptionProtocolStatusMap.put(
                     encryptionProtocols[i],
-                    new Boolean(encryptionProtocolStatus[i]));
+                Boolean.valueOf(encryptionProtocolStatus[i]));
         }
         return encryptionProtocolStatusMap;
     }

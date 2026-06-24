@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.keybindingchooser.globalchooser;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -42,6 +43,7 @@ public class GlobalShortcutConfigForm
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

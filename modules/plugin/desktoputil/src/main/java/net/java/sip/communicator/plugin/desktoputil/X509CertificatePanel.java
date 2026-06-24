@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
+import java.io.Serial;
 import java.security.*;
 import java.security.cert.*;
 import java.security.cert.Certificate;
@@ -41,6 +42,7 @@ import org.jitsi.service.resources.*;
 public class X509CertificatePanel
     extends TransparentPanel
 {
+    @Serial
     private static final long serialVersionUID = -8368302061995971947L;
 
     private final JEditorPane infoTextPane = new JEditorPane();
@@ -104,13 +106,13 @@ public class X509CertificatePanel
             {
                 JLabel component = (JLabel) super.getTreeCellRendererComponent(
                         tree, value, sel, expanded, leaf, row, hasFocus);
-                if (value instanceof DefaultMutableTreeNode)
+                if (value instanceof DefaultMutableTreeNode node)
                 {
-                    Object o = ((DefaultMutableTreeNode) value).getUserObject();
-                    if (o instanceof X509Certificate)
+                    Object o = node.getUserObject();
+                    if (o instanceof X509Certificate certificate)
                     {
                         component.setText(
-                                getSimplifiedName((X509Certificate) o));
+                                getSimplifiedName(certificate));
                     }
                     else
                     {
@@ -146,9 +148,9 @@ public class X509CertificatePanel
 
         // Certificate details pane
         Caret caret = infoTextPane.getCaret();
-        if (caret instanceof DefaultCaret)
+        if (caret instanceof DefaultCaret defaultCaret)
         {
-            ((DefaultCaret) caret).setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
+            defaultCaret.setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
         }
 
         /*
@@ -179,9 +181,9 @@ public class X509CertificatePanel
         final StringBuilder sb = new StringBuilder();
         sb.append("<html><body>\n");
 
-        if (certificate instanceof X509Certificate)
+        if (certificate instanceof X509Certificate x509Certificate)
         {
-            renderX509(sb, (X509Certificate) certificate);
+            renderX509(sb, x509Certificate);
         }
         else
         {
@@ -222,9 +224,8 @@ public class X509CertificatePanel
                 final String value;
                 Object nameValue = name.getValue();
 
-                if (nameValue instanceof byte[])
+                if (nameValue instanceof byte[] nameValueAsByteArray)
                 {
-                    byte[] nameValueAsByteArray = (byte[]) nameValue;
 
                     value
                         = getHex(nameValueAsByteArray) + " ("
@@ -258,9 +259,8 @@ public class X509CertificatePanel
                 final String value;
                 Object nameValue = name.getValue();
 
-                if (nameValue instanceof byte[])
+                if (nameValue instanceof byte[] nameValueAsByteArray)
                 {
-                    byte[] nameValueAsByteArray = (byte[]) nameValue;
 
                     value
                         = getHex(nameValueAsByteArray) + " ("
@@ -449,15 +449,10 @@ public class X509CertificatePanel
             return null;
 
         StringBuilder hex = new StringBuilder(2 * raw.length);
-        Formatter f = new Formatter(hex);
-        try
+        try (Formatter f = new Formatter(hex))
         {
             for (byte b : raw)
                 f.format("%02X:", b);
-        }
-        finally
-        {
-            f.close();
         }
         return hex.substring(0, hex.length() - 1);
     }
@@ -486,15 +481,10 @@ public class X509CertificatePanel
 
         byte[] encodedCert = cert.getEncoded();
         StringBuilder sb = new StringBuilder(encodedCert.length * 2);
-        Formatter f = new Formatter(sb);
-        try
+        try (Formatter f = new Formatter(sb))
         {
             for (byte b : digest.digest(encodedCert))
                 f.format("%02X:", b);
-        }
-        finally
-        {
-            f.close();
         }
 
         return sb.substring(0, sb.length() - 1);
@@ -551,9 +541,8 @@ public class X509CertificatePanel
     private void valueChangedPerformed(TreeSelectionEvent e)
     {
         Object o = e.getNewLeadSelectionPath().getLastPathComponent();
-        if (o instanceof DefaultMutableTreeNode)
+        if (o instanceof DefaultMutableTreeNode node)
         {
-            DefaultMutableTreeNode node = (DefaultMutableTreeNode) o;
             infoTextPane.setText(toString(node.getUserObject()));
         }
     }

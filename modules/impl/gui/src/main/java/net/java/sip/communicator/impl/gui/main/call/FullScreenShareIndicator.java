@@ -66,9 +66,9 @@ public class FullScreenShareIndicator
     {
         this.call = call;
 
-        if(call instanceof MediaAwareCall)
+        if(call instanceof MediaAwareCall awareCall)
         {
-            ((MediaAwareCall)call).addVideoPropertyChangeListener(this);
+            awareCall.addVideoPropertyChangeListener(this);
         }
         call.addCallChangeListener(this);
     }
@@ -84,8 +84,8 @@ public class FullScreenShareIndicator
     {
         if(!evt.getPropertyName()
             .equals(OperationSetVideoTelephony.LOCAL_VIDEO_STREAMING)
-            || (call instanceof MediaAwareCall
-            && ((MediaAwareCall)call).getMediaUseCase()
+            || (call instanceof MediaAwareCall awareCall
+            && awareCall.getMediaUseCase()
             != MediaUseCase.DESKTOP))
             return;
 
@@ -129,9 +129,9 @@ public class FullScreenShareIndicator
         {
             ev.getSourceCall().removeCallChangeListener(this);
 
-            if(call instanceof MediaAwareCall)
+            if(call instanceof MediaAwareCall awareCall)
             {
-                ((MediaAwareCall)call)
+                awareCall
                     .removeVideoPropertyChangeListener(this);
             }
 

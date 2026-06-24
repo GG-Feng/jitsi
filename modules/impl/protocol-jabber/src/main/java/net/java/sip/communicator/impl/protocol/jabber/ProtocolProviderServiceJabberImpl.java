@@ -2307,9 +2307,9 @@ public class ProtocolProviderServiceJabberImpl
 
             int reason = RegistrationStateChangeEvent.REASON_NOT_SPECIFIED;
 
-            if(exception instanceof XMPPException.StreamErrorException)
+            if(exception instanceof XMPPException.StreamErrorException errorException)
             {
-                StreamError err = ((XMPPException.StreamErrorException)exception).getStreamError();
+                StreamError err = errorException.getStreamError();
 
                 if(err != null && err.getCondition() == StreamError.Condition.conflict)
                 {
@@ -2926,7 +2926,7 @@ public class ProtocolProviderServiceJabberImpl
     {
         final Socket socket = getSocket();
 
-        return (socket instanceof SSLSocket) ? (SSLSocket) socket : null;
+        return (socket instanceof SSLSocket ssls) ? ssls : null;
     }
 
     /**

@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.propertieseditor;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.table.*;
@@ -40,6 +41,7 @@ public class ButtonsPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private final ConfigurationService confService

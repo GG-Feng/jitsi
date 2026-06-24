@@ -114,10 +114,10 @@ public class MsOutlookAddrBookSourceContact
 
             for(ContactDetail contactDetail: this.contactDetails)
             {
-                if(contactDetail instanceof MsOutlookAddrBookContactDetail)
+                if(contactDetail instanceof MsOutlookAddrBookContactDetail detail)
                 {
                     outlookContactDetail
-                        = (MsOutlookAddrBookContactDetail) contactDetail;
+                        = detail;
                     for(Long propId: outlookContactDetail.getOutlookPropId())
                     {
                         MsOutlookAddrBookContactQuery.IMAPIProp_SetPropString(
@@ -592,10 +592,10 @@ public class MsOutlookAddrBookSourceContact
 
             for(ContactDetail contactDetail: this.contactDetails)
             {
-                if(contactDetail instanceof MsOutlookAddrBookContactDetail)
+                if(contactDetail instanceof MsOutlookAddrBookContactDetail detail)
                 {
                     outlookContactDetail
-                        = (MsOutlookAddrBookContactDetail) contactDetail;
+                        = detail;
                     for(Long propId: outlookContactDetail.getOutlookPropId())
                     {
                         if(propId.longValue() == detailPropId)

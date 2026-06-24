@@ -17,6 +17,8 @@
  */
 package net.java.sip.communicator.plugin.desktoputil;
 
+import java.io.Serial;
+
 import javax.swing.*;
 
 /**
@@ -32,6 +34,7 @@ public abstract class UIAction
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
 }

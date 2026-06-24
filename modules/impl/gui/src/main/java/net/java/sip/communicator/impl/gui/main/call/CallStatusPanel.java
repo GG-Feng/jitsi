@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.call;
 
 import java.awt.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -35,6 +36,7 @@ public class CallStatusPanel
      * the instances of the class, there're no fields so the default
      * serialization routine will work.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

@@ -41,6 +41,7 @@ public class InviteContactTransferHandler
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -119,9 +120,9 @@ public class InviteContactTransferHandler
         if (type != SOURCE_TRANSFER_HANDLER)
             return null;
 
-        if (component instanceof ContactList)
+        if (component instanceof ContactList list)
         {
-            List<UIContact> c = ((ContactList) component).getSelectedContacts();
+            List<UIContact> c = list.getSelectedContacts();
 
             if (c != null)
                 return new UIContactTransferable(c);
@@ -198,18 +199,18 @@ public class InviteContactTransferHandler
                     logger.debug("Failed to drop meta contact.", e);
             }
 
-            if (o instanceof Collection)
+            if (o instanceof Collection<?> collection)
             {
-                Iterator<?> c = ((Collection<?>) o).iterator();
+                Iterator<?> c = collection.iterator();
 
                 while (c.hasNext())
                 {
                     Object nextO = c.next();
 
-                    if (nextO instanceof UIContact)
+                    if (nextO instanceof UIContact contact)
                     {
                         contactList.addContact(
-                            new InviteUIContact((UIContact) nextO,
+                            new InviteUIContact(contact,
                                                 backupProvider),
                             null, false, false);
                     }
@@ -217,18 +218,18 @@ public class InviteContactTransferHandler
 
                 return true;
             }
-            else if (o instanceof UIContact)
+            else if (o instanceof UIContact contact1)
             {
                 contactList.addContact(
-                    new InviteUIContact((UIContact) o,
+                    new InviteUIContact(contact1,
                                         backupProvider),
                     null, false, false);
 
                 return true;
             }
-            else if (o instanceof ContactNode)
+            else if (o instanceof ContactNode node)
             {
-                UIContact uiContact = ((ContactNode) o).getContactDescriptor();
+                UIContact uiContact = node.getContactDescriptor();
 
                 if (uiContact != null)
                 {

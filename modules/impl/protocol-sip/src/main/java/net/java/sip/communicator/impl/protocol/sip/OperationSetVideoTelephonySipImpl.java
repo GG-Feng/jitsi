@@ -302,9 +302,8 @@ public class OperationSetVideoTelephonySipImpl
             String xml;
             if (content instanceof String)
                 xml = content.toString();
-            else if (content instanceof byte[])
+            else if (content instanceof byte[] bytes)
             {
-                byte[] bytes = (byte[]) content;
                 try
                 {
                     xml = new String(bytes, "UTF-8");

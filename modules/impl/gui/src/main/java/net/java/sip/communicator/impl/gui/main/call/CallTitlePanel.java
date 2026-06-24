@@ -18,6 +18,7 @@
 package net.java.sip.communicator.impl.gui.main.call;
 
 import java.awt.*;
+import java.io.Serial;
 
 import net.java.sip.communicator.plugin.desktoputil.*;
 
@@ -31,6 +32,7 @@ import net.java.sip.communicator.plugin.desktoputil.*;
 public class CallTitlePanel
     extends TransparentPanel
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private Color backgroundColor;

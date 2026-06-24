@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.customcontrols;
 
 import java.awt.*;
 import java.awt.image.*;
+import java.io.Serial;
 
 import javax.swing.*;
 
@@ -50,6 +51,7 @@ import net.java.sip.communicator.plugin.desktoputil.*;
  * @author Yana Stamcheva
  */
 public class TransparentBackground extends JComponent {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private BufferedImage background;

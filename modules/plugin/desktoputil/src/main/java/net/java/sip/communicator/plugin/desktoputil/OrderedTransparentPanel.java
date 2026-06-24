@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.desktoputil;
 
 import java.awt.*;
+import java.io.Serial;
 
 /**
  * Ordered transparent panel. Components added to the panel
@@ -29,6 +30,7 @@ import java.awt.*;
 public class OrderedTransparentPanel
     extends TransparentPanel
 {
+    @Serial
     private static final long serialVersionUID = 0L;
 
     @Override
@@ -63,9 +65,9 @@ public class OrderedTransparentPanel
         {
             Component c = cs[i];
 
-            if(c instanceof OrderedComponent)
+            if(c instanceof OrderedComponent component)
             {
-                int cIndex = ((OrderedComponent) c).getIndex();
+                int cIndex = component.getIndex();
 
                 if(orederIndex < cIndex)
                     return super.add(comp, i);

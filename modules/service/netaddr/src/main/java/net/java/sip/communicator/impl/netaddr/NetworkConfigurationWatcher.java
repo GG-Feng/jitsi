@@ -231,7 +231,7 @@ public class NetworkConfigurationWatcher
         Object sService = NetaddrActivator.getBundleContext()
                 .getService(serviceRef);
 
-        if(sService instanceof SystemActivityNotificationsService)
+        if(sService instanceof SystemActivityNotificationsService service)
         {
             switch (serviceEvent.getType())
             {
@@ -240,10 +240,10 @@ public class NetworkConfigurationWatcher
                         break;
 
                     handleNewSystemActivityNotificationsService(
-                        (SystemActivityNotificationsService)sService);
+                        service);
                     break;
                 case ServiceEvent.UNREGISTERING:
-                    ((SystemActivityNotificationsService)sService)
+                    service
                         .removeSystemActivityChangeListener(this);
                     break;
             }

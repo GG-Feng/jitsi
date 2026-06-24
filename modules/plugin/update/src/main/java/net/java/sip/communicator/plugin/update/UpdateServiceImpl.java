@@ -114,15 +114,15 @@ public class UpdateServiceImpl
         {
             Document document = editorPane.getDocument();
 
-            if (document instanceof AbstractDocument)
-                ((AbstractDocument) document).setAsynchronousLoadPriority(0);
+            if (document instanceof AbstractDocument abstractDocument)
+                abstractDocument.setAsynchronousLoadPriority(0);
 
             editorPane.setPage(new URL(url));
         }
         catch (Throwable t)
         {
-            if (t instanceof ThreadDeath)
-                throw (ThreadDeath) t;
+            if (t instanceof ThreadDeath death)
+                throw death;
             else
             {
                 logger.error(

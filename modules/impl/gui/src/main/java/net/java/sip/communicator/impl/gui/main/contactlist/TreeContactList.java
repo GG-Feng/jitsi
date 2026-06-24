@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.contactlist;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -61,6 +62,7 @@ public class TreeContactList
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -627,9 +629,8 @@ public class TreeContactList
             // under a contact group.
             groupNode = treeModel.getRoot();
         }
-        else if (group instanceof UIGroupImpl)
+        else if (group instanceof UIGroupImpl contactImpl)
         {
-            UIGroupImpl contactImpl = (UIGroupImpl) group;
 
             synchronized (contactImpl)
             {
@@ -1493,17 +1494,17 @@ public class TreeContactList
         if ((e.getModifiers() & InputEvent.BUTTON1_MASK) == 0)
             return;
 
-        if (lastComponent instanceof ContactNode)
+        if (lastComponent instanceof ContactNode node1)
         {
             fireContactListEvent(
-                ((ContactNode) lastComponent).getContactDescriptor(),
+                node1.getContactDescriptor(),
                 ContactListEvent.CONTACT_CLICKED, e.getClickCount());
             setAutoSectionAllowed(false);
         }
-        else if (lastComponent instanceof GroupNode)
+        else if (lastComponent instanceof GroupNode node)
         {
             fireContactListEvent(
-                ((GroupNode) lastComponent).getGroupDescriptor(),
+                node.getGroupDescriptor(),
                 ContactListEvent.GROUP_CLICKED, e.getClickCount());
             setAutoSectionAllowed(false);
         }
@@ -1556,10 +1557,10 @@ public class TreeContactList
         if (isRightButtonMenuEnabled)
         {
             // Open right button menu when right mouse is pressed.
-            if (lastComponent instanceof ContactNode)
+            if (lastComponent instanceof ContactNode node1)
             {
                 UIContact uiContact
-                    = ((ContactNode) lastComponent).getContactDescriptor();
+                    = node1.getContactDescriptor();
 
                 if ((e.getModifiers() & InputEvent.BUTTON3_MASK) != 0
                         || (e.isControlDown() && !e.isMetaDown()))
@@ -1569,10 +1570,10 @@ public class TreeContactList
                     openRightButtonMenu(e.getPoint());
                 }
             }
-            else if (lastComponent instanceof GroupNode)
+            else if (lastComponent instanceof GroupNode node)
             {
                 UIGroup uiGroup
-                    = ((GroupNode) lastComponent).getGroupDescriptor();
+                    = node.getGroupDescriptor();
 
                 if ((e.getModifiers() & InputEvent.BUTTON3_MASK) != 0
                         || (e.isControlDown() && !e.isMetaDown()))
@@ -1640,8 +1641,8 @@ public class TreeContactList
 
         SwingUtilities.convertPointToScreen(contactListPoint, this);
 
-        if (rightButtonMenu instanceof JPopupMenu)
-            ((JPopupMenu) rightButtonMenu).setInvoker(this);
+        if (rightButtonMenu instanceof JPopupMenu menu)
+            menu.setInvoker(this);
 
         rightButtonMenu.setLocation(contactListPoint.x, contactListPoint.y);
         rightButtonMenu.setVisible(true);
@@ -1694,9 +1695,8 @@ public class TreeContactList
 
         Object lastComponent = path.getLastPathComponent();
 
-        if(lastComponent instanceof GroupNode)
+        if(lastComponent instanceof GroupNode gn)
         {
-            GroupNode gn = (GroupNode)lastComponent;
 
             UIGroupImpl uiGroup = gn.getGroupDescriptor();
 
@@ -1729,10 +1729,9 @@ public class TreeContactList
 
         // For now we only save the group state only if we're in presence
         // filter mode.
-        if (collapsedNode instanceof GroupNode
+        if (collapsedNode instanceof GroupNode groupNode
                 && currentFilter.equals(presenceFilter))
         {
-            GroupNode groupNode = (GroupNode) collapsedNode;
             String id = groupNode.getGroupDescriptor().getId();
             if (id != null)
                 ConfigurationUtils
@@ -1751,10 +1750,9 @@ public class TreeContactList
 
         // For now we only save the group state only if we're in presence
         // filter mode.
-        if (collapsedNode instanceof GroupNode
+        if (collapsedNode instanceof GroupNode groupNode
                 && currentFilter.equals(presenceFilter))
         {
-            GroupNode groupNode = (GroupNode) collapsedNode;
             String id = groupNode.getGroupDescriptor().getId();
             if (id != null)
                 ConfigurationUtils
@@ -1819,7 +1817,7 @@ public class TreeContactList
                 translatedY);
         }
 
-        if (mouseComponent instanceof SIPCommButton)
+        if (mouseComponent instanceof SIPCommButton button)
         {
             MouseEvent evt = new MouseEvent(mouseComponent,
                                             event.getID(),
@@ -1830,7 +1828,7 @@ public class TreeContactList
                                             event.getClickCount(),
                                             event.isPopupTrigger());
 
-            ((SIPCommButton) mouseComponent).getModel()
+            button.getModel()
                 .setRollover(event.getID() == MouseEvent.MOUSE_MOVED);
 
             // when clicking on buttons, make sure we do not
@@ -1872,7 +1870,7 @@ public class TreeContactList
         amap.put("main-rename", new RenameAction());
         amap.put("enter", new AbstractAction()
         {
-            private static final long serialVersionUID = 0L;
+            @Serial private static final long serialVersionUID = 0L;
 
             public void actionPerformed(ActionEvent e)
             {
@@ -1882,7 +1880,7 @@ public class TreeContactList
 
         amap.put("openGroup", new AbstractAction()
         {
-            private static final long serialVersionUID = 0L;
+            @Serial private static final long serialVersionUID = 0L;
 
             public void actionPerformed(ActionEvent e)
             {
@@ -1901,7 +1899,7 @@ public class TreeContactList
 
         amap.put("closeGroup", new AbstractAction()
         {
-            private static final long serialVersionUID = 0L;
+            @Serial private static final long serialVersionUID = 0L;
 
             public void actionPerformed(ActionEvent e)
             {
@@ -2414,16 +2412,17 @@ public class TreeContactList
     private class RenameAction
         extends AbstractAction
     {
+        @Serial
         private static final long serialVersionUID = 0L;
 
         public void actionPerformed(ActionEvent e)
         {
             Object selectedObject = getSelectedValue();
 
-            if (selectedObject instanceof ContactNode)
+            if (selectedObject instanceof ContactNode node1)
             {
                 UIContact uiContact
-                    = ((ContactNode) selectedObject).getContactDescriptor();
+                    = node1.getContactDescriptor();
 
                 if (!(uiContact instanceof MetaUIContact))
                     return;
@@ -2444,10 +2443,10 @@ public class TreeContactList
 
                 dialog.requestFocusInFiled();
             }
-            else if (selectedObject instanceof GroupNode)
+            else if (selectedObject instanceof GroupNode node)
             {
                 UIGroup uiGroup
-                    = ((GroupNode) selectedObject).getGroupDescriptor();
+                    = node.getGroupDescriptor();
 
                 if (!(uiGroup instanceof MetaUIGroup))
                     return;

@@ -121,14 +121,13 @@ public class UIFilterQuery
 
             List<SourceContact> queryResults = new ArrayList<SourceContact>();
 
-            if (contactQuery instanceof ContactQuery)
+            if (contactQuery instanceof ContactQuery externalQuery)
             {
-                ContactQuery externalQuery = (ContactQuery) contactQuery;
 
                 externalQuery.addContactQueryListener(this);
             }
-            else if (contactQuery instanceof MetaContactQuery)
-                ((MetaContactQuery) contactQuery).addContactQueryListener(this);
+            else if (contactQuery instanceof MetaContactQuery query)
+                query.addContactQueryListener(this);
 
             isRunning = true;
             filterQueries.put(contactQuery, queryResults);
@@ -315,9 +314,8 @@ public class UIFilterQuery
      */
     private void cancelQuery(Object query)
     {
-        if (query instanceof ContactQuery)
+        if (query instanceof ContactQuery contactQuery)
         {
-            ContactQuery contactQuery = (ContactQuery) query;
             contactQuery.cancel();
             contactQuery.removeContactQueryListener(contactList);
             if (!isSucceeded && contactQuery.getQueryResults().size() > 0)
@@ -331,9 +329,8 @@ public class UIFilterQuery
                 showMoreContact.setContactNode(null);
             }
         }
-        else if (query instanceof MetaContactQuery)
+        else if (query instanceof MetaContactQuery metaContactQuery)
         {
-            MetaContactQuery metaContactQuery = (MetaContactQuery) query;
             metaContactQuery.cancel();
             metaContactQuery.removeContactQueryListener(contactList);
             if (!isSucceeded && metaContactQuery.getResultCount() > 0)

@@ -91,8 +91,8 @@ public class ParanoiaTimerSecurityPanel<T extends SrtpControl>
         add(counter, constraints);
 
         ZrtpControl zrtpControl = null;
-        if (securityControl instanceof ZrtpControl)
-            zrtpControl = (ZrtpControl) securityControl;
+        if (securityControl instanceof ZrtpControl control)
+            zrtpControl = control;
 
         long initialSeconds = 0;
 

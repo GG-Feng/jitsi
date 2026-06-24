@@ -496,8 +496,9 @@ public class OperationSetTypingNotificationsSipImpl
         catch(TransactionUnavailableException ex)
         {
             logger.error(
-                "Failed to create messageTransaction.\n"
-                + "This is most probably a network connection error."
+                """
+                Failed to create messageTransaction.
+                This is most probably a network connection error."""
                 , ex);
             return;
         }

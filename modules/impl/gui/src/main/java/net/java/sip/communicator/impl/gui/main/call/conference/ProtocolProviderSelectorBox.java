@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.call.conference;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -49,6 +50,7 @@ public class ProtocolProviderSelectorBox
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -248,6 +250,7 @@ public class ProtocolProviderSelectorBox
 
     private class SelectorMenu extends SIPCommMenu
     {
+        @Serial
         private static final long serialVersionUID = 0L;
 
         Image image = ImageLoader.getImage(ImageLoader.DOWN_ARROW_ICON);

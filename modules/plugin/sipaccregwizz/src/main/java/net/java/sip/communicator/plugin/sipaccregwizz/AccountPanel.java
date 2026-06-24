@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.sipaccregwizz;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -39,6 +40,7 @@ public class AccountPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     private final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(AccountPanel.class);

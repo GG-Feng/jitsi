@@ -249,16 +249,13 @@ public class AdHocConferenceChatSession
 
             Object o = i.next();
 
-            if(o instanceof MessageDeliveredEvent)
+            if(o instanceof MessageDeliveredEvent evt)
             {
-                MessageDeliveredEvent evt
-                    = (MessageDeliveredEvent)o;
 
                 startHistoryDate = evt.getTimestamp();
             }
-            else if(o instanceof MessageReceivedEvent)
+            else if(o instanceof MessageReceivedEvent evt)
             {
-                MessageReceivedEvent evt = (MessageReceivedEvent)o;
 
                 startHistoryDate = evt.getTimestamp();
             }
@@ -298,16 +295,13 @@ public class AdHocConferenceChatSession
 
             Object o1 = i1.next();
 
-            if(o1 instanceof MessageDeliveredEvent)
+            if(o1 instanceof MessageDeliveredEvent evt)
             {
-                MessageDeliveredEvent evt
-                    = (MessageDeliveredEvent)o1;
 
                 endHistoryDate = evt.getTimestamp();
             }
-            else if(o1 instanceof MessageReceivedEvent)
+            else if(o1 instanceof MessageReceivedEvent evt)
             {
-                MessageReceivedEvent evt = (MessageReceivedEvent)o1;
 
                 endHistoryDate = evt.getTimestamp();
             }

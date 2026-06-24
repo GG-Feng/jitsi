@@ -19,6 +19,7 @@ package net.java.sip.communicator.impl.gui.main.call.conference;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.*;
@@ -56,6 +57,7 @@ public class ConferencePeerPanel
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -330,10 +332,8 @@ public class ConferencePeerPanel
             = callPeer.getCurrentSecuritySettings();
 
         if (securityEvent != null
-            && securityEvent instanceof CallPeerSecurityOnEvent)
+            && securityEvent instanceof CallPeerSecurityOnEvent securityOnEvt)
         {
-            CallPeerSecurityOnEvent securityOnEvt
-                = (CallPeerSecurityOnEvent) securityEvent;
 
             securityOn(securityOnEvt);
         }
@@ -571,8 +571,8 @@ public class ConferencePeerPanel
             GuiActivator.getResources().getSettingsString(
                 "impl.gui.I_DONT_CARE_THAT_MUCH_ABOUT_SECURITY"));
 
-        if (srtpControl instanceof ZrtpControl
-            && !((ZrtpControl) srtpControl).isSecurityVerified()
+        if (srtpControl instanceof ZrtpControl control
+            && !control.isSecurityVerified()
             && !isSecurityLowPriority)
         {
             setSecurityPanelVisible(true);

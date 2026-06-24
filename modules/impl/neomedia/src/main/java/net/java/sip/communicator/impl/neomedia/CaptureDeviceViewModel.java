@@ -79,10 +79,10 @@ public class CaptureDeviceViewModel
         else
         {
             s = info.getName();
-            if (info instanceof CaptureDeviceInfo2)
+            if (info instanceof CaptureDeviceInfo2 info2)
             {
                 String transportType
-                    = ((CaptureDeviceInfo2) info).getTransportType();
+                    = info2.getTransportType();
 
                 if (transportType != null)
                 {

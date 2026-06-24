@@ -975,8 +975,8 @@ public class CallManager
                     }
                     catch (Throwable t)
                     {
-                        if (t instanceof ThreadDeath)
-                            throw (ThreadDeath) t;
+                        if (t instanceof ThreadDeath death)
+                            throw death;
                     }
                 }
                 if (preferredTelephonyProvider == null)
@@ -2572,8 +2572,8 @@ public class CallManager
             }
             catch (Throwable t)
             {
-                if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
+                if (t instanceof ThreadDeath death)
+                    throw death;
 
                 logger.error("The call could not be created: ", t);
 
@@ -3416,10 +3416,10 @@ public class CallManager
                 CallPeer callPeer = peers.next();
                 boolean putOffHold = true;
 
-                if(callPeer instanceof MediaAwareCallPeer)
+                if(callPeer instanceof MediaAwareCallPeer<?,?,?> peer)
                 {
                     putOffHold
-                        = ((MediaAwareCallPeer<?,?,?>) callPeer)
+                        = peer
                             .getMediaHandler()
                                 .isLocallyOnHold();
                 }
@@ -4043,9 +4043,9 @@ public class CallManager
                             Point location)
     {
         UIContactImpl uiContactImpl = null;
-        if(uiContact instanceof UIContactImpl)
+        if(uiContact instanceof UIContactImpl impl)
         {
-            uiContactImpl = (UIContactImpl) uiContact;
+            uiContactImpl = impl;
         }
 
         List<UIContactDetail> telephonyContacts
@@ -4146,10 +4146,10 @@ public class CallManager
                     continue;
 
                 ContactQuery query;
-                if(css instanceof ExtendedContactSourceService)
+                if(css instanceof ExtendedContactSourceService service)
                 {
                     // use the pattern method of (ExtendedContactSourceService)
-                    query = ((ExtendedContactSourceService)css)
+                    query = service
                         .createContactQuery(pattern);
                 }
                 else

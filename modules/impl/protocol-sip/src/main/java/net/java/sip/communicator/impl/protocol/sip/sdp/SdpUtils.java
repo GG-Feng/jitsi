@@ -421,9 +421,9 @@ public class SdpUtils
 
             // a=rtpmap:
             String numChannelsStr = "";
-            if (format instanceof AudioMediaFormat)
+            if (format instanceof AudioMediaFormat mediaFormat)
             {
-                int channels = ((AudioMediaFormat) format).getChannels();
+                int channels = mediaFormat.getChannels();
                 if (channels > 1)
                     numChannelsStr = "/" + channels;
             }
@@ -1780,9 +1780,8 @@ public class SdpUtils
             {
                 for (Object o : mds)
                 {
-                    if (o instanceof MediaDescription)
+                    if (o instanceof MediaDescription md)
                     {
-                        MediaDescription md = (MediaDescription) o;
 
                         // consider medias with port 0 inactive
                         if (md.getMedia().getMediaPort() != 0)
@@ -1804,11 +1803,11 @@ public class SdpUtils
         for (Iterator i = attributes.iterator(); i.hasNext();)
         {
             Object o = i.next();
-            if (o instanceof Attribute)
+            if (o instanceof Attribute attribute)
             {
                 try
                 {
-                    String name = ((Attribute) o).getName();
+                    String name = attribute.getName();
                     if ("inactive".equals(name)
                             || "recvonly".equals(name)
                             || "sendonly".equals(name)

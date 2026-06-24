@@ -85,8 +85,8 @@ public abstract class SwingWorker
                     }
                     catch (final Throwable t)
                     {
-                        if (t instanceof ThreadDeath)
-                            throw (ThreadDeath) t;
+                        if (t instanceof ThreadDeath death)
+                            throw death;
                         else
                         {
                             // catchException

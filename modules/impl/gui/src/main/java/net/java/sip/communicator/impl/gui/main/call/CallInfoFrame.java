@@ -105,9 +105,9 @@ public class CallInfoFrame
 
         infoTextPane = createGeneralInfoPane();
         Caret caret = infoTextPane.getCaret();
-        if (caret instanceof DefaultCaret)
+        if (caret instanceof DefaultCaret defaultCaret)
         {
-            ((DefaultCaret) caret).setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
+            defaultCaret.setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
         }
         scrollPane.getViewport().add(infoTextPane);
 
@@ -276,9 +276,9 @@ public class CallInfoFrame
     {
         for (CallPeer callPeer : callConference.getCallPeers())
         {
-            if(callPeer instanceof MediaAwareCallPeer)
+            if(callPeer instanceof MediaAwareCallPeer<?,?,?> peer)
             {
-                ((MediaAwareCallPeer<?,?,?>) callPeer)
+                peer
                     .getMediaHandler()
                         .addPropertyChangeListener(this);
             }
@@ -308,10 +308,10 @@ public class CallInfoFrame
                                     System.currentTimeMillis())));
         }
 
-        if(callPeer instanceof MediaAwareCallPeer)
+        if(callPeer instanceof MediaAwareCallPeer<?,?,?> peer)
         {
             CallPeerMediaHandler<?> callPeerMediaHandler
-                = ((MediaAwareCallPeer<?,?,?>) callPeer).getMediaHandler();
+                = peer.getMediaHandler();
 
             if(callPeerMediaHandler != null)
             {
@@ -776,9 +776,9 @@ public class CallInfoFrame
         if(srtpControl != null)
         {
             String info;
-            if (srtpControl instanceof ZrtpControl)
+            if (srtpControl instanceof ZrtpControl control)
             {
-                info = "ZRTP " + ((ZrtpControl)srtpControl).getCipherString();
+                info = "ZRTP " + control.getCipherString();
             }
             else
             {

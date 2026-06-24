@@ -92,9 +92,9 @@ public class AWTUtilitiesWrapper
         try
         {
             Object ret = method.invoke(null, kind);
-            if (ret instanceof Boolean)
+            if (ret instanceof Boolean boolean1)
             {
-                return ((Boolean)ret).booleanValue();
+                return boolean1.booleanValue();
             }
         }
         catch (IllegalAccessException ex)

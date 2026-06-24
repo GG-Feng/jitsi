@@ -19,6 +19,7 @@ package net.java.sip.communicator.plugin.ldap.configform;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.Serial;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -44,6 +45,7 @@ public class LdapConfigForm
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

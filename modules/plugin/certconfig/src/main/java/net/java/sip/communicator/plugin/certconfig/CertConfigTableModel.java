@@ -18,6 +18,7 @@
 package net.java.sip.communicator.plugin.certconfig;
 
 import java.beans.*;
+import java.io.Serial;
 import java.util.*;
 
 import javax.swing.table.*;
@@ -36,6 +37,7 @@ public class CertConfigTableModel
     extends AbstractTableModel
     implements PropertyChangeListener
 {
+    @Serial
     private static final long serialVersionUID = -6369348252411082340L;
     private CertificateService cvs;
     private List<CertificateConfigEntry> model;

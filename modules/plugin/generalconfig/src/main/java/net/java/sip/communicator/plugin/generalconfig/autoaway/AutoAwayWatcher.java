@@ -334,14 +334,14 @@ public class AutoAwayWatcher
                     serviceEvent.getServiceReference());
 
         // we don't care if the source service is not a protocol provider
-        if (service instanceof ProtocolProviderService)
+        if (service instanceof ProtocolProviderService providerService)
         {
             int serviceEventType = serviceEvent.getType();
 
             if (serviceEventType == ServiceEvent.REGISTERED)
-                handleProviderAdded((ProtocolProviderService) service);
+                handleProviderAdded(providerService);
             else if (serviceEventType == ServiceEvent.UNREGISTERING)
-                handleProviderRemoved((ProtocolProviderService) service);
+                handleProviderRemoved(providerService);
         }
     }
 

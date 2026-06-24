@@ -20,6 +20,7 @@ package net.java.sip.communicator.impl.gui.main.contactlist;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.*;
+import java.io.Serial;
 import java.util.*;
 import java.util.List;
 
@@ -47,6 +48,7 @@ public class ChooseUIContactDetailPopupMenu
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**
@@ -73,8 +75,8 @@ public class ChooseUIContactDetailPopupMenu
 
         for (UIContactDetail detail : contactDetails)
         {
-            if (detail instanceof UIContactDetailImpl)
-                this.addContactDetailItem((UIContactDetailImpl) detail, action);
+            if (detail instanceof UIContactDetailImpl impl)
+                this.addContactDetailItem(impl, action);
         }
     }
 
@@ -179,6 +181,7 @@ public class ChooseUIContactDetailPopupMenu
         /**
          * Serial version UID.
          */
+        @Serial
         private static final long serialVersionUID = 0L;
 
         private final UIContactDetailImpl contact;
@@ -237,9 +240,8 @@ public class ChooseUIContactDetailPopupMenu
         Component[] components = getComponents();
         for(Component component : components)
         {
-            if(component instanceof Skinnable)
+            if(component instanceof Skinnable skinnableComponent)
             {
-                Skinnable skinnableComponent = (Skinnable) component;
                 skinnableComponent.loadSkin();
             }
         }

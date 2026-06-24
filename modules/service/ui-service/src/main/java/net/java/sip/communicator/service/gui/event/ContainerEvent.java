@@ -17,6 +17,7 @@
  */
 package net.java.sip.communicator.service.gui.event;
 
+import java.io.Serial;
 import java.util.*;
 
 /**
@@ -29,6 +30,7 @@ public class ContainerEvent
     /**
      * Serial version UID.
      */
+    @Serial
     private static final long serialVersionUID = 0L;
 
     /**

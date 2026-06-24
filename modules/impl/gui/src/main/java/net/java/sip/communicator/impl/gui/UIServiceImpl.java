@@ -906,8 +906,8 @@ public class UIServiceImpl
             }
             catch (Throwable t)
             {
-                if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
+                if (t instanceof ThreadDeath death)
+                    throw death;
             }
         }
 
@@ -1264,11 +1264,11 @@ public class UIServiceImpl
                 Window w = focusManager.getActiveWindow();
                 JRootPane rpane = null;
 
-                if(w instanceof JFrame)
-                    rpane = ((JFrame)w).getRootPane();
+                if(w instanceof JFrame frame)
+                    rpane = frame.getRootPane();
 
-                if(w instanceof JDialog)
-                    rpane = ((JDialog)w).getRootPane();
+                if(w instanceof JDialog dialog)
+                    rpane = dialog.getRootPane();
 
                 if(rpane == null)
                     return false;
@@ -1282,9 +1282,9 @@ public class UIServiceImpl
 
                 Object actObj = rpane.getActionMap().get(binding);
 
-                if(actObj != null && actObj instanceof UIAction)
+                if(actObj != null && actObj instanceof UIAction action)
                 {
-                    ((UIAction)actObj).actionPerformed(
+                    action.actionPerformed(
                         new ActionEvent(w, -1, (String)binding));
                     return true;
                 }
@@ -1317,8 +1317,8 @@ public class UIServiceImpl
     {
         Object contact = ((ChatPanel) chat).getChatSession().getDescriptor();
         // If it is a one on one conversation this would be a MetaContact
-        if (contact instanceof MetaContact)
-            return (MetaContact) contact;
+        if (contact instanceof MetaContact metaContact)
+            return metaContact;
         // If not, we are talking to more then one person and we return null
         else
             return null;
@@ -1429,8 +1429,8 @@ public class UIServiceImpl
      */
     private void reloadComponents(Window window)
     {
-        if (window instanceof Skinnable)
-            ((Skinnable) window).loadSkin();
+        if (window instanceof Skinnable skinnable)
+            skinnable.loadSkin();
 
         reloadComponents((java.awt.Container) window);
     }
@@ -1446,37 +1446,37 @@ public class UIServiceImpl
         {
             Component c = container.getComponent(i);
 
-            if (c instanceof Skinnable)
-                ((Skinnable) c).loadSkin();
+            if (c instanceof Skinnable skinnable)
+                skinnable.loadSkin();
 
-            if (c instanceof JComponent)
+            if (c instanceof JComponent component)
             {
-                JPopupMenu jpm = ((JComponent) c).getComponentPopupMenu();
+                JPopupMenu jpm = component.getComponentPopupMenu();
                 if(jpm != null && jpm.isVisible()
                         && jpm.getInvoker() == c)
                 {
-                    if (jpm instanceof Skinnable)
-                        ((Skinnable) jpm).loadSkin();
+                    if (jpm instanceof Skinnable skinnable1)
+                        skinnable1.loadSkin();
 
                     reloadComponents(jpm);
                 }
             }
 
-            if (c instanceof JMenu)
+            if (c instanceof JMenu menu)
             {
                 Component[] children = null;
-                children = ((JMenu)c).getMenuComponents();
+                children = menu.getMenuComponents();
                 for(int ii = 0; ii < children.length; ii++)
                 {
-                    if (children[ii] instanceof Skinnable)
-                        ((Skinnable) children[ii]).loadSkin();
+                    if (children[ii] instanceof Skinnable skinnable2)
+                        skinnable2.loadSkin();
 
-                    if (children[ii] instanceof java.awt.Container)
-                        reloadComponents((java.awt.Container) children[ii]);
+                    if (children[ii] instanceof java.awt.Container container1)
+                        reloadComponents(container1);
                 }
             }
-            else if (c instanceof java.awt.Container)
-                reloadComponents((java.awt.Container) c);
+            else if (c instanceof java.awt.Container container11)
+                reloadComponents(container11);
         }
     }
 

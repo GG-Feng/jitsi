@@ -120,8 +120,8 @@ public class WindowUtils
             }
 
             return
-                (windows instanceof Window[])
-                    ? (Window[]) windows
+                (windows instanceof Window[] ws)
+                    ? ws
                     : new Window[0];
         }
         else
